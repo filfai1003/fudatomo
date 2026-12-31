@@ -1,0 +1,37 @@
+{
+  "name": "fudatomo-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b --noEmit",
+    "generate:types": "node scripts/generate-types.mjs",
+    "check:dto": "node scripts/check-dto-contract.mjs",
+    "dto": "cd ../backend && cargo run --quiet --bin export_dto > ../frontend/src/types/dto.schema.json && cd ../frontend && node scripts/generate-types.mjs && node scripts/check-dto-contract.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.3",
+    "@fontsource-variable/karla": "^6.0.1",
+    "@fontsource-variable/nunito-sans": "^5.1.0",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/shippori-mincho": "^5.1.0",
+    "idb-keyval": "^6.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^2.1.8"
+  }
+}

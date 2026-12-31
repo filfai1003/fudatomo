@@ -1,0 +1,28 @@
+# Fudatomo — avvio facile con Docker (SQLite, nessuna configurazione).
+#
+#   docker compose up -d --build      →  http://localhost:8080
+#   docker compose logs -f            →  log
+#   docker compose down               →  arresto (i dati restano nel volume fudatomo_data)
+#
+# Il database SQLite vive nel volume Docker "fudatomo_data" (persistente tra riavvii e aggiornamenti).
+# Per la modalità server con PostgreSQL:  docker compose -f docker-compose.postgres.yml up -d --build
+services:
+  fudatomo:
+    build: .
+    image: fudatomo:latest
+    container_name: fudatomo
+    restart: unless-stopped
+    environment:
+      FUDATOMO_DB: sqlite
+      DATABASE_URL: sqlite://data/fudatomo.db?mode=rwc
+      HOST: 0.0.0.0
+      PORT: 8080
+      STATIC_DIR: /app/static
+      SESSION_TTL_DAYS: 30
+    ports:
+      - "${FUDATOMO_PORT:-8080}:8080"
+    volumes:
+      - fudatomo_data:/app/data
+
+volumes:
+  fudatomo_data:

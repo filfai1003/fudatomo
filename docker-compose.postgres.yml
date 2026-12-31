@@ -1,0 +1,42 @@
+# Fudatomo — deploy web/server con PostgreSQL 16.
+#
+#   POSTGRES_PASSWORD='password-lunga-e-casuale' docker compose -f docker-compose.postgres.yml up -d --build
+#   →  http://localhost:8080
+#
+# Il backend applica da solo le migrazioni PostgreSQL e il seed dei contenuti al primo avvio.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fudatomo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fudatomo}
+      POSTGRES_DB: fudatomo
+    volumes:
+      - fudatomo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fudatomo -d fudatomo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  fudatomo:
+    build: .
+    image: fudatomo:latest
+    container_name: fudatomo
+    restart: unless-stopped
+    environment:
+      FUDATOMO_DB: postgres
+      DATABASE_URL: postgres://fudatomo:${POSTGRES_PASSWORD:-fudatomo}@db:5432/fudatomo
+      HOST: 0.0.0.0
+      PORT: 8080
+      STATIC_DIR: /app/static
+      SESSION_TTL_DAYS: 30
+    ports:
+      - "${FUDATOMO_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  fudatomo_pgdata:

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fudatomo — 3 proposte di stile</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#141414;color:#f2f2f2;padding:32px 24px 60px}
+  h1{font-size:26px;margin-bottom:6px}
+  .sub{color:#9a9a9a;margin-bottom:28px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1500px;margin:0 auto}
+  @media (max-width:1000px){.grid{grid-template-columns:1fr}}
+  .card{background:#1c1c1c;border:1px solid #2e2e2e;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .head{padding:16px 18px 12px}
+  .letter{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
+  .name{font-size:20px;font-weight:700;margin-top:2px}
+  .desc{font-size:13px;color:#a8a8a8;line-height:1.5;margin-top:6px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tags span{font-size:11px;padding:3px 8px;border-radius:999px;background:#2a2a2a;color:#cfcfcf}
+  .shot{background:#0a0a0a;padding:10px;display:flex;justify-content:center}
+  .shot img{width:100%;max-width:446px;display:block;border-radius:8px}
+  .foot{padding:12px 18px 16px;font-size:12px;color:#8a8a8a}
+</style>
+</head>
+<body>
+  <h1>Fudatomo — 3 proposte di stile</h1>
+  <p class="sub">Stessa schermata (Home + carta di studio) resa in tre direzioni diverse. Scegli quella che ti piace e la applico a tutta l'app.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="head">
+        <div class="letter">Stile A</div>
+        <div class="name">Sumi Ink</div>
+        <p class="desc">Galerie d'inchiostro: nero sumi, osso e un solo vermiglio. Serif elegante, filetti sottili, tanto spazio negativo, cerchio enso per la capacità. Sobrio, notturno, lussuoso.</p>
+        <div class="tags"><span>dark minimal</span><span>serif editoriale</span><span>1 accento vermiglio</span><span>hairline</span></div>
+      </div>
+      <div class="shot"><img src="style-a-sumi.png" alt="Stile A Sumi Ink"></div>
+      <div class="foot">File: style-a-sumi.png</div>
+    </div>
+    <div class="card">
+      <div class="head">
+        <div class="letter">Stile B</div>
+        <div class="name">Neo-Tokyo Arcade</div>
+        <p class="desc">Terminale cyberpunk: griglia, mono, ciano/magenta/lime, barre a segmenti, angoli tagliati, etichette [LOCKED], bracket e cursori. Tecnologico, notturno, eccentric.</p>
+        <div class="tags"><span>dark tech</span><span>monospace</span><span>neon ciano/magenta</span><span>sharp corners</span></div>
+      </div>
+      <div class="shot"><img src="style-b-neotokyo.png" alt="Stile B Neo-Tokyo Arcade"></div>
+      <div class="foot">File: style-b-neotokyo.png</div>
+    </div>
+    <div class="card">
+      <div class="head">
+        <div class="letter">Stile C</div>
+        <div class="name">Showa Pop</div>
+        <p class="desc">Manifesto giapponese anni '60: crema, teal, senape, pomodoro e cobalto; forme piene, bordo nero spesso, ombre dure, sticker ruotati, punti halftone. Solare, giocoso, colorato.</p>
+        <div class="tags"><span>light colorato</span><span>retro poster</span><span>blocchi pieni</span><span>rounded</span></div>
+      </div>
+      <div class="shot"><img src="style-c-showa.png" alt="Stile C Showa Pop"></div>
+      <div class="foot">File: style-c-showa.png</div>
+    </div>
+  </div>
+</body>
+</html>

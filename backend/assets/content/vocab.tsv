@@ -1,0 +1,500 @@
+人	ひと	人	persona	sostantivo	あの人は先生です。	Quella persona è un'insegnante.	1
+男	おとこ	男	uomo	sostantivo	あの男の人はだれですか。	Chi è quell'uomo?	1
+女	おんな	女	donna	sostantivo	あの女の人は母です。	Quella donna è mia madre.	1
+子供	こども	子供	bambino	sostantivo	子供が公園で遊んでいます。	I bambini giocano al parco.	1
+友達	ともだち	友達	amico	sostantivo	友達と映画を見ました。	Ho visto un film con un amico.	1
+先生	せんせい	先生	insegnante	sostantivo	先生はとても親切です。	L'insegnante è molto gentile.	1
+学生	がくせい	学生	studente	sostantivo	私は大学の学生です。	Sono uno studente universitario.	1
+学校	がっこう	学校	scuola	sostantivo	毎日学校へ行きます。	Vado a scuola ogni giorno.	1
+教室	きょうしつ	教室	aula	sostantivo	教室に学生がいます。	Nell'aula ci sono studenti.	2
+大学	だいがく	大学	università	sostantivo	兄は東京の大学に行っています。	Mio fratello maggiore frequenta l'università di Tokyo.	2
+病院	びょういん	病院	ospedale	sostantivo	病院は駅の近くです。	L'ospedale è vicino alla stazione.	2
+駅	えき	駅	stazione	sostantivo	駅で友達を待ちます。	Aspetto un amico alla stazione.	1
+電車	でんしゃ	電車	treno	sostantivo	電車で学校へ行きます。	Vado a scuola in treno.	1
+車	くるま	車	auto	sostantivo	父は車を運転します。	Mio padre guida l'auto.	1
+自転車	じてんしゃ	自転車	bicicletta	sostantivo	自転車で公園へ行きます。	Vado al parco in bicicletta.	2
+道	みち	道	strada	sostantivo	この道をまっすぐ行ってください。	Vada dritto per questa strada.	2
+家	いえ	家	casa	sostantivo	私の家は小さいです。	La mia casa è piccola.	1
+部屋	へや	部屋	stanza	sostantivo	部屋に机といすがあります。	Nella stanza ci sono una scrivania e una sedia.	1
+台所	だいどころ	台所	cucina	sostantivo	母は台所で料理をしています。	Mia madre cucina in cucina.	2
+風呂	ふろ	風呂	bagno	sostantivo	毎晩お風呂に入ります。	Faccio il bagno ogni sera.	2
+窓	まど	窓	finestra	sostantivo	窓を開けてください。	Apra la finestra, per favore.	1
+机	つくえ	机	scrivania	sostantivo	机の上に本があります。	Sulla scrivania c'è un libro.	1
+椅子	いす	椅子	sedia	sostantivo	椅子に座ってください。	Si sieda sulla sedia, per favore.	1
+本	ほん	本	libro	sostantivo	図書館で本を借りました。	Ho preso in prestito un libro in biblioteca.	1
+辞書	じしょ	辞書	dizionario	sostantivo	辞書で言葉を調べます。	Cerco una parola sul dizionario.	2
+新聞	しんぶん	新聞	giornale	sostantivo	父は毎朝新聞を読みます。	Mio padre legge il giornale ogni mattina.	2
+雑誌	ざっし	雑誌	rivista	sostantivo	この雑誌はおもしろいです。	Questa rivista è interessante.	2
+手紙	てがみ	手紙	lettera	sostantivo	友達に手紙を書きました。	Ho scritto una lettera a un amico.	2
+写真	しゃしん	写真	foto	sostantivo	ここで写真を撮りましょう。	Facciamo una foto qui.	1
+音楽	おんがく	音楽	musica	sostantivo	音楽を聞くのが好きです。	Mi piace ascoltare la musica.	2
+映画	えいが	映画	film	sostantivo	昨日映画を見ました。	Ieri ho visto un film.	1
+料理	りょうり	料理	cucina	sostantivo	日本の料理が好きです。	Mi piace la cucina giapponese.	2
+食べ物	たべもの	食べ物	cibo	sostantivo	おいしい食べ物を食べたいです。	Voglio mangiare del cibo buono.	2
+飲み物	のみもの	飲み物	bevanda	sostantivo	飲み物は何にしますか。	Cosa prende da bere?	2
+水	みず	水	acqua	sostantivo	水を一杯ください。	Un bicchiere d'acqua, per favore.	1
+お茶	おちゃ	お茶	tè	sostantivo	お茶を飲みましょう。	Beviamo del tè.	1
+ご飯	ごはん	ご飯	riso	sostantivo	ご飯はもう食べましたか。	Hai già mangiato il riso?	1
+肉	にく	肉	carne	sostantivo	この肉はおいしいです。	Questa carne è buona.	1
+魚	さかな	魚	pesce	sostantivo	魚を焼いて食べます。	Arrostisco il pesce e lo mangio.	1
+野菜	やさい	野菜	verdura	sostantivo	毎日野菜を食べます。	Mangio verdure ogni giorno.	2
+果物	くだもの	果物	frutta	sostantivo	果物は体にいいです。	La frutta fa bene al corpo.	2
+卵	たまご	卵	uovo	sostantivo	卵を二つ買いました。	Ho comprato due uova.	2
+牛乳	ぎゅうにゅう	牛乳	latte	sostantivo	朝、牛乳を飲みます。	La mattina bevo il latte.	2
+お菓子	おかし	お菓子	dolci	sostantivo	子供はお菓子が好きです。	I bambini amano i dolci.	2
+朝ご飯	あさごはん	朝ご飯	colazione	sostantivo	朝ご飯はパンです。	A colazione mangio il pane.	2
+昼ご飯	ひるごはん	昼ご飯	pranzo	sostantivo	昼ご飯は何を食べますか。	Cosa mangi a pranzo?	2
+晩ご飯	ばんごはん	晩ご飯	cena	sostantivo	晩ご飯は家族と食べます。	Ceno con la famiglia.	2
+店	みせ	店	negozio	sostantivo	あの店は安いです。	Quel negozio è economico.	2
+市場	いちば	市場	mercato	sostantivo	市場で魚を買いました。	Ho comprato il pesce al mercato.	3
+銀行	ぎんこう	銀行	banca	sostantivo	銀行は午後三時に閉まります。	La banca chiude alle tre del pomeriggio.	2
+郵便局	ゆうびんきょく	郵便局	ufficio postale	sostantivo	郵便局で切手を買います。	Compro francobolli all'ufficio postale.	3
+公園	こうえん	公園	parco	sostantivo	公園で散歩しましょう。	Facciamo una passeggiata al parco.	1
+図書館	としょかん	図書館	biblioteca	sostantivo	図書館は静かです。	La biblioteca è silenziosa.	2
+美術館	びじゅつかん	美術館	museo	sostantivo	日曜日に美術館へ行きます。	Domenica vado al museo.	3
+動物園	どうぶつえん	動物園	zoo	sostantivo	動物園でパンダを見ました。	Ho visto il panda allo zoo.	2
+神社	じんじゃ	神社	santuario	sostantivo	正月に神社へ行きます。	A Capodanno vado al santuario.	3
+寺	てら	寺	tempio	sostantivo	京都には古い寺が多いです。	A Kyoto ci sono molti templi antichi.	3
+山	やま	山	montagna	sostantivo	夏に山に登ります。	In estate salgo in montagna.	1
+川	かわ	川	fiume	sostantivo	川で泳ぎました。	Ho nuotato nel fiume.	1
+海	うみ	海	mare	sostantivo	夏休みに海へ行きます。	Vado al mare per le vacanze estive.	1
+空	そら	空	cielo	sostantivo	今日は空が青いです。	Oggi il cielo è azzurro.	2
+雨	あめ	雨	pioggia	sostantivo	明日は雨が降るでしょう。	Domani pioverà.	1
+雪	ゆき	雪	neve	sostantivo	冬は雪がたくさん降ります。	In inverno nevica molto.	1
+風	かぜ	風	vento	sostantivo	今日は風が強いです。	Oggi c'è molto vento.	2
+天気	てんき	天気	tempo	sostantivo	明日の天気はどうですか。	Che tempo farà domani?	1
+花	はな	花	fiore	sostantivo	庭に花が咲いています。	In giardino ci sono fiori in fiore.	1
+木	き	木	albero	sostantivo	公園に大きな木があります。	Nel parco c'è un grande albero.	1
+森	もり	森	bosco	sostantivo	森を歩くのが好きです。	Mi piace camminare nel bosco.	2
+石	いし	石	pietra	sostantivo	道に石があります。	Sulla strada c'è una pietra.	2
+犬	いぬ	犬	cane	sostantivo	犬と散歩します。	Passeggio con il cane.	1
+猫	ねこ	猫	gatto	sostantivo	猫がソファで寝ています。	Il gatto dorme sul divano.	1
+鳥	とり	鳥	uccello	sostantivo	木の上に鳥がいます。	Sull'albero c'è un uccello.	1
+虫	むし	虫	insetto	sostantivo	夏は虫が多いです。	In estate ci sono molti insetti.	2
+馬	うま	馬	cavallo	sostantivo	馬に乗ったことがあります。	Ho montato a cavallo una volta.	2
+体	からだ	体	corpo	sostantivo	体に気をつけてください。	Si riguardi la salute.	2
+頭	あたま	頭	testa	sostantivo	頭が痛いです。	Mi fa male la testa.	1
+目	め	目	occhio	sostantivo	彼女は目が大きいです。	Lei ha gli occhi grandi.	1
+耳	みみ	耳	orecchio	sostantivo	耳が痛いです。	Mi fa male l'orecchio.	1
+口	くち	口	bocca	sostantivo	口を閉じてください。	Chiuda la bocca, per favore.	1
+鼻	はな	鼻	naso	sostantivo	彼は鼻が大きいです。	Lui ha il naso grande.	2
+手	て	手	mano	sostantivo	手を洗ってください。	Si lavi le mani, per favore.	1
+足	あし	足	piede	sostantivo	足が疲れました。	Ho le gambe stanche.	1
+心	こころ	心	cuore	sostantivo	彼は心が優しいです。	Lui ha un cuore gentile.	2
+声	こえ	声	voce	sostantivo	彼女の声はきれいです。	La sua voce è bella.	2
+名前	なまえ	名前	nome	sostantivo	お名前は何ですか。	Come si chiama?	1
+時間	じかん	時間	tempo	sostantivo	時間がありません。	Non ho tempo.	1
+お金	おかね	お金	denaro	sostantivo	お金を少し貸してください。	Mi presti un po' di denaro?	1
+切符	きっぷ	切符	biglietto	sostantivo	駅で切符を買います。	Compro il biglietto alla stazione.	2
+財布	さいふ	財布	portafoglio	sostantivo	財布をなくしました。	Ho perso il portafoglio.	2
+時計	とけい	時計	orologio	sostantivo	この時計は高いです。	Questo orologio è caro.	1
+傘	かさ	傘	ombrello	sostantivo	雨なので傘を持って行きます。	Poiché piove, porto l'ombrello.	1
+鞄	かばん	鞄	borsa	sostantivo	鞄の中に本があります。	Nella borsa c'è un libro.	1
+服	ふく	服	vestiti	sostantivo	新しい服を買いました。	Ho comprato vestiti nuovi.	1
+靴	くつ	靴	scarpe	sostantivo	靴を脱いでください。	Si tolga le scarpe, per favore.	1
+帽子	ぼうし	帽子	cappello	sostantivo	この帽子は似合いますか。	Mi sta bene questo cappello?	2
+眼鏡	めがね	眼鏡	occhiali	sostantivo	眼鏡をかけて本を読みます。	Leggo il libro con gli occhiali.	2
+鍵	かぎ	鍵	chiave	sostantivo	鍵を忘れました。	Ho dimenticato la chiave.	2
+地図	ちず	地図	mappa	sostantivo	地図で場所を確認します。	Controllo il posto sulla mappa.	2
+旅行	りょこう	旅行	viaggio	sostantivo	来月、日本へ旅行に行きます。	Il mese prossimo vado in viaggio in Giappone.	2
+休み	やすみ	休み	giorno di riposo	sostantivo	休みの日に本を読みます。	Nei giorni di riposo leggo libri.	2
+言葉	ことば	言葉	parola	sostantivo	この言葉の意味が分かりません。	Non capisco il significato di questa parola.	2
+意味	いみ	意味	significato	sostantivo	この言葉の意味は何ですか。	Qual è il significato di questa parola?	2
+質問	しつもん	質問	domanda	sostantivo	先生に質問をしました。	Ho fatto una domanda all'insegnante.	2
+答え	こたえ	答え	risposta	sostantivo	答えはノートに書いてください。	Scriva la risposta sul quaderno.	2
+問題	もんだい	問題	problema	sostantivo	この問題は難しいです。	Questo problema è difficile.	2
+宿題	しゅくだい	宿題	compiti	sostantivo	宿題はもう終わりました。	I compiti sono già finiti.	2
+試験	しけん	試験	esame	sostantivo	明日、日本語の試験があります。	Domani c'è l'esame di giapponese.	2
+授業	じゅぎょう	授業	lezione	sostantivo	授業は九時に始まります。	La lezione inizia alle nove.	2
+練習	れんしゅう	練習	esercizio	sostantivo	毎日漢字の練習をします。	Ogni giorno faccio pratica con i kanji.	2
+説明	せつめい	説明	spiegazione	sostantivo	先生の説明は分かりやすいです。	La spiegazione dell'insegnante è facile da capire.	3
+意見	いけん	意見	opinione	sostantivo	あなたの意見を聞かせてください。	Mi dica la sua opinione.	3
+話	はなし	話	racconto	sostantivo	昨日の話はおもしろかったです。	La storia di ieri era interessante.	2
+物語	ものがたり	物語	storia	sostantivo	この物語は有名です。	Questa storia è famosa.	3
+仕事	しごと	仕事	lavoro	sostantivo	父の仕事は忙しいです。	Il lavoro di mio padre è impegnativo.	2
+会社	かいしゃ	会社	azienda	sostantivo	兄は会社で働いています。	Mio fratello lavora in un'azienda.	2
+会議	かいぎ	会議	riunione	sostantivo	午後、会議があります。	Nel pomeriggio c'è una riunione.	3
+電話	でんわ	電話	telefono	sostantivo	母から電話がありました。	Ho ricevuto una telefonata da mia madre.	2
+番号	ばんごう	番号	numero	sostantivo	電話番号を教えてください。	Mi dia il suo numero di telefono.	2
+住所	じゅうしょ	住所	indirizzo	sostantivo	ここに住所を書いてください。	Scriva qui il suo indirizzo.	2
+国	くに	国	paese	sostantivo	お国はどちらですか。	Di che paese è?	1
+外国	がいこく	外国	estero	sostantivo	外国の友達がいます。	Ho amici stranieri.	2
+町	まち	町	città	sostantivo	この町はとても静かです。	Questa città è molto tranquilla.	1
+村	むら	村	villaggio	sostantivo	山の近くに小さな村があります。	Vicino alla montagna c'è un piccolo villaggio.	2
+交差点	こうさてん	交差点	incrocio	sostantivo	次の交差点を右に曲がってください。	Giri a destra al prossimo incrocio.	3
+橋	はし	橋	ponte	sostantivo	川に橋がかかっています。	Sul fiume c'è un ponte.	2
+建物	たてもの	建物	edificio	sostantivo	あの建物は新しいです。	Quell'edificio è nuovo.	2
+階段	かいだん	階段	scale	sostantivo	階段を上って二階へ行きます。	Salgo le scale per andare al secondo piano.	2
+入口	いりぐち	入口	ingresso	sostantivo	入口はこちらです。	L'ingresso è da questa parte.	2
+出口	でぐち	出口	uscita	sostantivo	出口で待っています。	Ti aspetto all'uscita.	2
+受付	うけつけ	受付	reception	sostantivo	受付で名前を書きます。	Alla reception si scrive il nome.	3
+案内	あんない	案内	informazioni	sostantivo	受付で案内を聞きました。	Ho chiesto informazioni alla reception.	3
+予約	よやく	予約	prenotazione	sostantivo	レストランを予約しました。	Ho prenotato un ristorante.	3
+約束	やくそく	約束	appuntamento	sostantivo	友達と約束があります。	Ho un appuntamento con un amico.	2
+準備	じゅんび	準備	preparazione	sostantivo	旅行の準備をしています。	Sto preparando il viaggio.	2
+生活	せいかつ	生活	vita	sostantivo	東京での生活は楽しいです。	La vita a Tokyo è divertente.	3
+世界	せかい	世界	mondo	sostantivo	世界には多くの国があります。	Nel mondo ci sono molti paesi.	2
+未来	みらい	未来	futuro	sostantivo	未来のことを考えます。	Penso al futuro.	3
+過去	かこ	過去	passato	sostantivo	過去のことは忘れましょう。	Dimentichiamo il passato.	3
+文化	ぶんか	文化	cultura	sostantivo	日本の文化に興味があります。	Mi interessa la cultura giapponese.	3
+歴史	れきし	歴史	storia	sostantivo	この町には長い歴史があります。	Questa città ha una lunga storia.	3
+科学	かがく	科学	scienza	sostantivo	科学の勉強はおもしろいです。	Studiare scienza è interessante.	3
+数学	すうがく	数学	matematica	sostantivo	数学がとても好きです。	Mi piace molto la matematica.	2
+文学	ぶんがく	文学	letteratura	sostantivo	大学で文学を勉強しました。	Ho studiato letteratura all'università.	4
+経済	けいざい	経済	economia	sostantivo	日本の経済は大きいです。	L'economia del Giappone è grande.	4
+政治	せいじ	政治	politica	sostantivo	政治のニュースをよく見ます。	Guardo spesso le notizie di politica.	4
+社会	しゃかい	社会	società	sostantivo	社会のルールを守りましょう。	Rispettiamo le regole della società.	3
+法律	ほうりつ	法律	legge	sostantivo	法律を守らなければなりません。	Bisogna rispettare la legge.	4
+薬	くすり	薬	medicina	sostantivo	薬を飲んで早く寝ます。	Prendo la medicina e vado a letto presto.	2
+病気	びょうき	病気	malattia	sostantivo	母は病気で入院しています。	Mia madre è malata e ricoverata in ospedale.	2
+怪我	けが	怪我	ferita	sostantivo	サッカーで怪我をしました。	Mi sono fatto male giocando a calcio.	3
+健康	けんこう	健康	salute	sostantivo	健康は大切です。	La salute è importante.	3
+運動	うんどう	運動	esercizio fisico	sostantivo	毎日少し運動しています。	Faccio un po' di esercizio ogni giorno.	2
+散歩	さんぽ	散歩	passeggiata	sostantivo	朝、公園を散歩します。	La mattina faccio una passeggiata al parco.	2
+買い物	かいもの	買い物	spesa	sostantivo	スーパーへ買い物に行きます。	Vado a fare la spesa al supermercato.	2
+食事	しょくじ	食事	pasto	sostantivo	食事の前に手を洗います。	Mi lavo le mani prima del pasto.	2
+味	あじ	味	sapore	sostantivo	このスープの味はいいです。	Il sapore di questa zuppa è buono.	2
+匂い	におい	匂い	odore	sostantivo	いい匂いがしますね。	C'è un buon odore, vero?	3
+色	いろ	色	colore	sostantivo	この色が大好きです。	Amo questo colore.	1
+音	おと	音	rumore	sostantivo	変な音が聞こえます。	Sento uno strano rumore.	2
+光	ひかり	光	luce	sostantivo	朝の光がきれいです。	La luce del mattino è bella.	3
+影	かげ	影	ombra	sostantivo	木の影で休みましょう。	Riposiamo all'ombra dell'albero.	3
+火	ひ	火	fuoco	sostantivo	火を消してください。	Spenga il fuoco, per favore.	1
+電気	でんき	電気	elettricità	sostantivo	寝る前に電気を消します。	Spengo la luce prima di dormire.	2
+水道	すいどう	水道	acqua corrente	sostantivo	水道の水はきれいです。	L'acqua del rubinetto è pulita.	3
+台風	たいふう	台風	tifone	sostantivo	台風で電車が止まりました。	A causa del tifone i treni si sono fermati.	3
+地震	じしん	地震	terremoto	sostantivo	夜中に地震がありました。	Nel cuore della notte c'è stato un terremoto.	3
+季節	きせつ	季節	stagione	sostantivo	日本の季節はきれいです。	Le stagioni in Giappone sono belle.	2
+春	はる	春	primavera	sostantivo	春になると桜が咲きます。	Quando arriva la primavera, i ciliegi fioriscono.	1
+夏	なつ	夏	estate	sostantivo	夏はとても暑いです。	L'estate è molto calda.	1
+秋	あき	秋	autunno	sostantivo	秋は涼しくて気持ちがいいです。	L'autunno è fresco e piacevole.	1
+冬	ふゆ	冬	inverno	sostantivo	冬はスキーに行きます。	In inverno vado a sciare.	1
+正月	しょうがつ	正月	Capodanno	sostantivo	正月は家でゆっくり休みます。	A Capodanno mi riposo tranquillamente a casa.	3
+誕生日	たんじょうび	誕生日	compleanno	sostantivo	明日は私の誕生日です。	Domani è il mio compleanno.	1
+祭り	まつり	祭り	festival	sostantivo	夏の祭りで踊りました。	Ho ballato alla festa d'estate.	2
+花火	はなび	花火	fuochi d'artificio	sostantivo	夜空に花火が上がりました。	I fuochi d'artificio sono saliti nel cielo notturno.	2
+お土産	おみやげ	お土産	souvenir	sostantivo	京都でお土産を買いました。	Ho comprato dei souvenir a Kyoto.	2
+切手	きって	切手	francobollo	sostantivo	この切手はいくらですか。	Quanto costa questo francobollo?	2
+葉書	はがき	葉書	cartolina	sostantivo	友達に葉書を送りました。	Ho mandato una cartolina a un amico.	2
+封筒	ふうとう	封筒	busta	sostantivo	封筒に手紙を入れます。	Metto la lettera nella busta.	2
+紙	かみ	紙	carta	sostantivo	紙が一枚あります。	C'è un foglio di carta.	1
+鉛筆	えんぴつ	鉛筆	matita	sostantivo	鉛筆で名前を書きます。	Scrivo il nome con la matita.	1
+消しゴム	けしゴム	消しゴム	gomma	sostantivo	消しゴムを貸してください。	Mi presti la gomma?	2
+定規	じょうぎ	定規	righello	sostantivo	定規で線を引きます。	Traccio una linea con il righello.	3
+はさみ	はさみ		forbici	sostantivo	はさみで紙を切ります。	Taglio la carta con le forbici.	2
+箱	はこ	箱	scatola	sostantivo	箱の中は空です。	La scatola è vuota.	2
+袋	ふくろ	袋	sacchetto	sostantivo	袋に野菜を入れました。	Ho messo le verdure nel sacchetto.	2
+瓶	びん	瓶	bottiglia	sostantivo	瓶の水を飲みます。	Bevo l'acqua della bottiglia.	2
+皿	さら	皿	piatto	sostantivo	皿を洗ってください。	Lavi i piatti, per favore.	2
+茶碗	ちゃわん	茶碗	ciotola	sostantivo	茶碗にご飯を入れます。	Metto il riso nella ciotola.	3
+箸	はし	箸	bacchette	sostantivo	箸の使い方は難しいです。	Usare le bacchette è difficile.	3
+鍋	なべ	鍋	pentola	sostantivo	鍋でスープを作ります。	Preparo la zuppa nella pentola.	2
+冷蔵庫	れいぞうこ	冷蔵庫	frigorifero	sostantivo	冷蔵庫に牛乳があります。	In frigo c'è il latte.	2
+電子レンジ	でんしレンジ	電子レンジ	microonde	sostantivo	電子レンジで温めます。	Scaldo nel microonde.	3
+洗濯機	せんたくき	洗濯機	lavatrice	sostantivo	洗濯機が動きません。	La lavatrice non funziona.	3
+掃除機	そうじき	掃除機	aspirapolvere	sostantivo	掃除機で部屋をきれいにします。	Pulisco la stanza con l'aspirapolvere.	3
+鏡	かがみ	鏡	specchio	sostantivo	鏡を見て髪を直します。	Mi guardo allo specchio e sistemo i capelli.	2
+毛布	もうふ	毛布	coperta	sostantivo	寒いので毛布を使います。	Fa freddo, quindi uso la coperta.	3
+布団	ふとん	布団	futon	sostantivo	夜は布団で寝ます。	Di notte dormo sul futon.	2
+枕	まくら	枕	cuscino	sostantivo	この枕は柔らかいです。	Questo cuscino è morbido.	2
+石鹸	せっけん	石鹸	sapone	sostantivo	石鹸で手を洗います。	Mi lavo le mani con il sapone.	3
+する	する		fare	verbo (irregolare)	週末は何をしますか。	Cosa fai nel fine settimana?	1
+来る	くる	来る	venire	verbo (irregolare)	友達が家に来ました。	Un amico è venuto a casa mia.	1
+行く	いく	行く	andare	verbo (gruppo 1)	明日、学校へ行きます。	Domani vado a scuola.	1
+見る	みる	見る	vedere	verbo (gruppo 2)	テレビを見ています。	Sto guardando la TV.	1
+聞く	きく	聞く	ascoltare	verbo (gruppo 1)	毎朝音楽を聞きます。	Ogni mattina ascolto musica.	1
+話す	はなす	話す	parlare	verbo (gruppo 1)	友達と日本語で話します。	Parlo in giapponese con gli amici.	1
+読む	よむ	読む	leggere	verbo (gruppo 1)	図書館で本を読みます。	Leggo un libro in biblioteca.	1
+書く	かく	書く	scrivere	verbo (gruppo 1)	手紙を書きました。	Ho scritto una lettera.	1
+飲む	のむ	飲む	bere	verbo (gruppo 1)	毎朝コーヒーを飲みます。	Ogni mattina bevo il caffè.	1
+食べる	たべる	食べる	mangiare	verbo (gruppo 2)	朝ご飯にパンを食べます。	A colazione mangio il pane.	1
+買う	かう	買う	comprare	verbo (gruppo 1)	スーパーで野菜を買います。	Compro le verdure al supermercato.	1
+帰る	かえる	帰る	tornare	verbo (gruppo 1)	毎日六時に家へ帰ります。	Ogni giorno torno a casa alle sei.	1
+寝る	ねる	寝る	dormire	verbo (gruppo 2)	夜十一時に寝ます。	Vado a letto alle undici di sera.	1
+起きる	おきる	起きる	alzarsi	verbo (gruppo 2)	毎朝七時に起きます。	Mi alzo alle sette ogni mattina.	1
+働く	はたらく	働く	lavorare	verbo (gruppo 1)	父は銀行で働いています。	Mio padre lavora in banca.	1
+勉強する	べんきょうする	勉強する	studiare	verbo (irregolare)	毎日二時間勉強します。	Studio due ore ogni giorno.	1
+休む	やすむ	休む	riposare	verbo (gruppo 1)	少し休みましょう。	Riposiamoci un po'.	2
+遊ぶ	あそぶ	遊ぶ	giocare	verbo (gruppo 1)	子供と公園で遊びます。	Gioco con i bambini al parco.	1
+会う	あう	会う	incontrare	verbo (gruppo 1)	駅で友達に会いました。	Ho incontrato un amico alla stazione.	2
+待つ	まつ	待つ	aspettare	verbo (gruppo 1)	駅の前で待っています。	Ti aspetto davanti alla stazione.	2
+立つ	たつ	立つ	stare in piedi	verbo (gruppo 1)	ドアの前に立ってください。	Si metta in piedi davanti alla porta.	2
+座る	すわる	座る	sedersi	verbo (gruppo 1)	椅子に座ってもいいですか。	Posso sedermi sulla sedia?	2
+入る	はいる	入る	entrare	verbo (gruppo 1)	部屋に入ります。	Entro nella stanza.	1
+出る	でる	出る	uscire	verbo (gruppo 2)	家を出る前に朝ご飯を食べます。	Prima di uscire di casa faccio colazione.	2
+上る	のぼる	上る	salire	verbo (gruppo 1)	階段を上ります。	Salgo le scale.	2
+下がる	さがる	下がる	scendere	verbo (gruppo 1)	温度が下がりました。	La temperatura è scesa.	3
+曲がる	まがる	曲がる	girare	verbo (gruppo 1)	右に曲がってください。	Giri a destra, per favore.	2
+渡る	わたる	渡る	attraversare	verbo (gruppo 1)	橋を渡ります。	Attraverso il ponte.	2
+歩く	あるく	歩く	camminare	verbo (gruppo 1)	駅まで歩きます。	Vado a piedi fino alla stazione.	1
+走る	はしる	走る	correre	verbo (gruppo 1)	公園を走っています。	Sto correndo nel parco.	1
+泳ぐ	およぐ	泳ぐ	nuotare	verbo (gruppo 1)	海で泳ぎたいです。	Voglio nuotare nel mare.	1
+飛ぶ	とぶ	飛ぶ	volare	verbo (gruppo 1)	鳥が空を飛んでいます。	Un uccello vola nel cielo.	2
+乗る	のる	乗る	salire (a bordo)	verbo (gruppo 1)	電車に乗ります。	Prendo il treno.	2
+降りる	おりる	降りる	scendere	verbo (gruppo 2)	次の駅で降ります。	Scendo alla prossima stazione.	2
+使う	つかう	使う	usare	verbo (gruppo 1)	この辞書を使ってもいいですか。	Posso usare questo dizionario?	2
+作る	つくる	作る	fare	verbo (gruppo 1)	母と晩ご飯を作ります。	Preparo la cena con mia madre.	1
+洗う	あらう	洗う	lavare	verbo (gruppo 1)	顔を洗ってから朝ご飯を食べます。	Mi lavo la faccia e poi faccio colazione.	1
+掃除する	そうじする	掃除する	pulire	verbo (irregolare)	日曜日に部屋を掃除します。	La domenica pulisco la stanza.	2
+洗濯する	せんたくする	洗濯する	fare il bucato	verbo (irregolare)	明日、洗濯します。	Domani faccio il bucato.	2
+料理する	りょうりする	料理する	cucinare	verbo (irregolare)	母が料理しています。	Mia madre sta cucinando.	2
+電話する	でんわする	電話する	telefonare	verbo (irregolare)	後で電話します。	La chiamo più tardi.	2
+買い物する	かいものする	買い物する	fare compere	verbo (irregolare)	デパートで買い物します。	Faccio compere al grande magazzino.	2
+散歩する	さんぽする	散歩する	passeggiare	verbo (irregolare)	夕方、公園を散歩します。	La sera faccio una passeggiata al parco.	2
+運動する	うんどうする	運動する	fare esercizio	verbo (irregolare)	毎朝運動しています。	Faccio esercizio ogni mattina.	2
+旅行する	りょこうする	旅行する	viaggiare	verbo (irregolare)	来年、京都へ旅行します。	L'anno prossimo viaggio a Kyoto.	2
+予約する	よやくする	予約する	prenotare	verbo (irregolare)	レストランを予約します。	Prenoto un ristorante.	3
+説明する	せつめいする	説明する	spiegare	verbo (irregolare)	先生がもう一度説明します。	L'insegnante spiega di nuovo.	3
+質問する	しつもんする	質問する	fare domande	verbo (irregolare)	先生に質問します。	Faccio una domanda all'insegnante.	2
+練習する	れんしゅうする	練習する	esercitarsi	verbo (irregolare)	毎日発音を練習します。	Ogni giorno esercito la pronuncia.	2
+復習する	ふくしゅうする	復習する	ripassare	verbo (irregolare)	授業の後で復習します。	Dopo la lezione ripasso.	3
+予習する	よしゅうする	予習する	preparare (la lezione)	verbo (irregolare)	明日の授業を予習します。	Preparo la lezione di domani.	3
+覚える	おぼえる	覚える	imparare a memoria	verbo (gruppo 2)	新しい漢字を覚えます。	Imparo nuovi kanji.	2
+忘れる	わすれる	忘れる	dimenticare	verbo (gruppo 2)	鍵を忘れないでください。	Non dimentichi la chiave.	2
+教える	おしえる	教える	insegnare	verbo (gruppo 2)	英語を教えてください。	Mi insegni l'inglese, per favore.	2
+習う	ならう	習う	imparare	verbo (gruppo 1)	ピアノを習っています。	Sto imparando il pianoforte.	2
+分かる	わかる	分かる	capire	verbo (gruppo 1)	この問題が分かりません。	Non capisco questo problema.	1
+知る	しる	知る	sapere	verbo (gruppo 1)	彼の名前を知っていますか。	Conosce il suo nome?	2
+思う	おもう	思う	pensare	verbo (gruppo 1)	この映画はいいと思います。	Penso che questo film sia bello.	2
+言う	いう	言う	dire	verbo (gruppo 1)	「ありがとう」と言いました。	Ho detto «grazie».	1
+答える	こたえる	答える	rispondere	verbo (gruppo 2)	先生の質問に答えます。	Rispondo alla domanda dell'insegnante.	2
+借りる	かりる	借りる	prendere in prestito	verbo (gruppo 2)	図書館で本を借りました。	Ho preso in prestito un libro in biblioteca.	2
+貸す	かす	貸す	prestare	verbo (gruppo 1)	友達にペンを貸しました。	Ho prestato una penna a un amico.	2
+返す	かえす	返す	restituire	verbo (gruppo 1)	本を図書館に返します。	Restituisco il libro alla biblioteca.	2
+送る	おくる	送る	mandare	verbo (gruppo 1)	母に写真を送りました。	Ho mandato una foto a mia madre.	2
+届く	とどく	届く	arrivare (di un invio)	verbo (gruppo 1)	荷物が届きました。	Il pacco è arrivato.	3
+開ける	あける	開ける	aprire	verbo (gruppo 2)	窓を開けてもいいですか。	Posso aprire la finestra?	2
+閉める	しめる	閉める	chiudere	verbo (gruppo 2)	ドアを閉めてください。	Chiuda la porta, per favore.	2
+つける	つける		accendere	verbo (gruppo 2)	電気をつけてください。	Accenda la luce, per favore.	2
+消す	けす	消す	spegnere	verbo (gruppo 1)	電気を消します。	Spengo la luce.	2
+入れる	いれる	入れる	mettere dentro	verbo (gruppo 2)	袋に本を入れます。	Metto il libro nella borsa.	2
+出す	だす	出す	consegnare	verbo (gruppo 1)	宿題を出しました。	Ho consegnato i compiti.	2
+持つ	もつ	持つ	avere (in mano)	verbo (gruppo 1)	傘を持っています。	Ho l'ombrello con me.	1
+取る	とる	取る	prendere	verbo (gruppo 1)	机の上の本を取ってください。	Prenda il libro sulla scrivania, per favore.	2
+置く	おく	置く	mettere	verbo (gruppo 1)	ここに鞄を置きます。	Metto la borsa qui.	2
+住む	すむ	住む	abitare	verbo (gruppo 1)	東京に住んでいます。	Vivo a Tokyo.	2
+死ぬ	しぬ	死ぬ	morire	verbo (gruppo 1)	金魚が死んでしまいました。	Il pesce rosso è morto.	2
+生まれる	うまれる	生まれる	nascere	verbo (gruppo 2)	私は大阪で生まれました。	Sono nato a Osaka.	2
+始まる	はじまる	始まる	iniziare (intr.)	verbo (gruppo 1)	映画は七時に始まります。	Il film inizia alle sette.	2
+始める	はじめる	始める	iniziare (tr.)	verbo (gruppo 2)	日本語の勉強を始めました。	Ho iniziato a studiare il giapponese.	2
+終わる	おわる	終わる	finire (intr.)	verbo (gruppo 1)	授業は三時に終わります。	La lezione finisce alle tre.	2
+探す	さがす	探す	cercare	verbo (gruppo 1)	鍵を探しています。	Sto cercando la chiave.	2
+見つける	みつける	見つける	trovare	verbo (gruppo 2)	財布を見つけました。	Ho trovato il portafoglio.	3
+なくす	なくす		perdere	verbo (gruppo 1)	財布をなくしてしまいました。	Ho perso il portafoglio.	2
+拾う	ひろう	拾う	raccogliere	verbo (gruppo 1)	道でお金を拾いました。	Ho trovato dei soldi per strada.	3
+捨てる	すてる	捨てる	buttare	verbo (gruppo 2)	ごみを捨ててください。	Butti la spazzatura, per favore.	2
+急ぐ	いそぐ	急ぐ	sbrigarsi	verbo (gruppo 1)	時間がないので急ぎます。	Non c'è tempo, quindi mi affretto.	2
+遅れる	おくれる	遅れる	essere in ritardo	verbo (gruppo 2)	電車が遅れています。	Il treno è in ritardo.	2
+間に合う	まにあう	間に合う	arrivare in tempo	verbo (gruppo 1)	授業に間に合いました。	Sono arrivato in tempo per la lezione.	3
+頑張る	がんばる	頑張る	impegnarsi	verbo (gruppo 1)	仕事を頑張っています。	Mi impegno nel lavoro.	2
+疲れる	つかれる	疲れる	stancarsi	verbo (gruppo 2)	今日はとても疲れました。	Oggi sono molto stanco.	2
+困る	こまる	困る	essere in difficoltà	verbo (gruppo 1)	道が分からなくて困っています。	Sono in difficoltà perché non conosco la strada.	4
+違う	ちがう	違う	essere diverso	verbo (gruppo 1)	この答えは違います。	Questa risposta è sbagliata.	2
+合う	あう	合う	andare bene	verbo (gruppo 1)	この靴は足に合いません。	Queste scarpe non mi vanno bene.	3
+似合う	にあう	似合う	stare bene	verbo (gruppo 1)	その帽子はよく似合いますね。	Quel cappello le sta proprio bene.	3
+比べる	くらべる	比べる	confrontare	verbo (gruppo 2)	二つの値段を比べます。	Confronto i due prezzi.	3
+選ぶ	えらぶ	選ぶ	scegliere	verbo (gruppo 1)	好きな色を選んでください。	Scelga il colore che preferisce.	2
+決める	きめる	決める	decidere	verbo (gruppo 2)	旅行の日を決めました。	Abbiamo deciso la data del viaggio.	2
+変わる	かわる	変わる	cambiare (intr.)	verbo (gruppo 1)	天気が変わりました。	Il tempo è cambiato.	2
+変える	かえる	変える	cambiare (tr.)	verbo (gruppo 2)	予約の時間を変えたいです。	Vorrei cambiare l'orario della prenotazione.	3
+続ける	つづける	続ける	continuare	verbo (gruppo 2)	毎日勉強を続けています。	Continuo a studiare ogni giorno.	3
+大きい	おおきい	大きい	grande	aggettivo い	この犬は大きいです。	Questo cane è grande.	1
+小さい	ちいさい	小さい	piccolo	aggettivo い	私の部屋は小さいです。	La mia stanza è piccola.	1
+高い	たかい	高い	alto	aggettivo い	あのビルは高いです。	Quel palazzo è alto.	1
+安い	やすい	安い	economico	aggettivo い	この店の野菜は安いです。	Le verdure di questo negozio sono economiche.	1
+新しい	あたらしい	新しい	nuovo	aggettivo い	新しい靴を買いました。	Ho comprato scarpe nuove.	1
+古い	ふるい	古い	vecchio	aggettivo い	この寺はとても古いです。	Questo tempio è molto antico.	1
+いい	いい		buono	aggettivo い	今日はいい天気ですね。	Oggi c'è bel tempo, vero?	1
+悪い	わるい	悪い	cattivo	aggettivo い	今日は天気が悪いです。	Oggi il tempo è brutto.	1
+暑い	あつい	暑い	caldo	aggettivo い	今日はとても暑いです。	Oggi fa molto caldo.	1
+寒い	さむい	寒い	freddo	aggettivo い	冬の朝は寒いです。	Le mattine d'inverno sono fredde.	1
+熱い	あつい	熱い	bollente	aggettivo い	このスープは熱いです。	Questa zuppa è bollente.	2
+冷たい	つめたい	冷たい	gelido	aggettivo い	冷たい水が飲みたいです。	Voglio bere dell'acqua fredda.	2
+温かい	あたたかい	温かい	caldo (tiepido)	aggettivo い	温かいお茶を飲みます。	Bevo del tè caldo.	2
+涼しい	すずしい	涼しい	fresco	aggettivo い	秋の風は涼しいです。	Il vento d'autunno è fresco.	2
+暖かい	あたたかい	暖かい	mite	aggettivo い	今日は暖かいです。	Oggi è mite.	2
+多い	おおい	多い	numeroso	aggettivo い	この町は人が多いです。	In questa città c'è molta gente.	1
+少ない	すくない	少ない	poco	aggettivo い	今日は客が少ないです。	Oggi ci sono pochi clienti.	2
+長い	ながい	長い	lungo	aggettivo い	彼女の髪は長いです。	I suoi capelli sono lunghi.	1
+短い	みじかい	短い	corto	aggettivo い	この本は短いです。	Questo libro è breve.	1
+広い	ひろい	広い	ampio	aggettivo い	この部屋は広いです。	Questa stanza è spaziosa.	1
+狭い	せまい	狭い	stretto	aggettivo い	この道は狭いです。	Questa strada è stretta.	2
+太い	ふとい	太い	grosso	aggettivo い	この木は太いです。	Questo albero è grosso.	2
+細い	ほそい	細い	sottile	aggettivo い	細い道を歩きます。	Cammino per una stradina stretta.	2
+重い	おもい	重い	pesante	aggettivo い	この鞄は重いです。	Questa borsa è pesante.	1
+軽い	かるい	軽い	leggero	aggettivo い	この箱は軽いです。	Questa scatola è leggera.	1
+速い	はやい	速い	veloce	aggettivo い	この電車は速いです。	Questo treno è veloce.	2
+遅い	おそい	遅い	tardi	aggettivo い	もう遅いですよ。	È già tardi.	2
+早い	はやい	早い	presto	aggettivo い	彼は起きるのが早いです。	Lui si alza presto.	2
+遠い	とおい	遠い	lontano	aggettivo い	駅は家から遠いです。	La stazione è lontana da casa.	1
+近い	ちかい	近い	vicino	aggettivo い	学校は駅に近いです。	La scuola è vicina alla stazione.	1
+明るい	あかるい	明るい	luminoso	aggettivo い	この部屋は明るいです。	Questa stanza è luminosa.	2
+暗い	くらい	暗い	buio	aggettivo い	夜の道は暗いです。	La strada di notte è buia.	2
+強い	つよい	強い	forte	aggettivo い	兄は力が強いです。	Mio fratello è forte.	2
+弱い	よわい	弱い	debole	aggettivo い	私はお酒に弱いです。	Ho poca tolleranza per l'alcol.	2
+難しい	むずかしい	難しい	difficile	aggettivo い	この漢字は難しいです。	Questo kanji è difficile.	1
+易しい	やさしい	易しい	facile	aggettivo い	この問題は易しいです。	Questo problema è facile.	2
+優しい	やさしい	優しい	gentile	aggettivo い	母はとても優しいです。	Mia madre è molto gentile.	2
+おいしい	おいしい		buono (di cibo)	aggettivo い	この店の料理はおいしいです。	La cucina di questo ristorante è buona.	1
+甘い	あまい	甘い	dolce	aggettivo い	このケーキは甘いです。	Questa torta è dolce.	1
+辛い	からい	辛い	piccante	aggettivo い	このカレーは辛いです。	Questo curry è piccante.	2
+苦い	にがい	苦い	amaro	aggettivo い	この薬は苦いです。	Questa medicina è amara.	2
+楽しい	たのしい	楽しい	divertente	aggettivo い	パーティーは楽しかったです。	La festa è stata divertente.	1
+嬉しい	うれしい	嬉しい	felice	aggettivo い	手紙をもらって嬉しいです。	Sono felice di aver ricevuto una lettera.	2
+悲しい	かなしい	悲しい	triste	aggettivo い	その映画は悲しいです。	Quel film è triste.	2
+忙しい	いそがしい	忙しい	impegnato	aggettivo い	今週はとても忙しいです。	Questa settimana sono molto impegnato.	1
+面白い	おもしろい	面白い	interessante	aggettivo い	この本は面白いです。	Questo libro è interessante.	2
+つまらない	つまらない		noioso	aggettivo い	このテレビ番組はつまらないです。	Questo programma TV è noioso.	2
+危ない	あぶない	危ない	pericoloso	aggettivo い	ここは危ないです。	Qui è pericoloso.	2
+若い	わかい	若い	giovane	aggettivo い	彼はまだ若いです。	Lui è ancora giovane.	1
+汚い	きたない	汚い	sporco	aggettivo い	部屋が汚いです。	La stanza è sporca.	2
+きれい	きれい		bello	aggettivo な	この花はきれいです。	Questo fiore è bello.	1
+静か	しずか	静か	silenzioso	aggettivo な	この部屋は静かですね。	Questa stanza è silenziosa, vero?	1
+賑やか	にぎやか	賑やか	animato	aggettivo な	駅の前は賑やかです。	Davanti alla stazione è animato.	2
+有名	ゆうめい	有名	famoso	aggettivo な	この店は有名です。	Questo negozio è famoso.	2
+便利	べんり	便利	comodo	aggettivo な	このアプリは便利です。	Questa app è comoda.	2
+不便	ふべん	不便	scomodo	aggettivo な	ここは交通が不便です。	Qui i trasporti sono scomodi.	3
+元気	げんき	元気	in salute	aggettivo な	祖母はいつも元気です。	Mia nonna sta sempre bene.	1
+親切	しんせつ	親切	gentile	aggettivo な	店の人は親切です。	Le persone del negozio sono gentili.	2
+丁寧	ていねい	丁寧	cortese	aggettivo な	先生の話し方は丁寧です。	Il modo di parlare dell'insegnante è cortese.	3
+大切	たいせつ	大切	importante	aggettivo な	家族は大切です。	La famiglia è importante.	2
+大丈夫	だいじょうぶ	大丈夫	va bene	aggettivo な	大丈夫ですか。	Va tutto bene?	1
+好き	すき	好き	piacere	aggettivo な	私は日本の音楽が好きです。	Mi piace la musica giapponese.	1
+嫌い	きらい	嫌い	non piacere	aggettivo な	私は虫が嫌いです。	Non mi piacciono gli insetti.	2
+上手	じょうず	上手	bravo	aggettivo な	彼は日本語が上手です。	Lui parla bene il giapponese.	2
+下手	へた	下手	scarso	aggettivo な	私は歌が下手です。	Canto male.	2
+得意	とくい	得意	portato	aggettivo な	姉は料理が得意です。	Mia sorella è brava a cucinare.	3
+苦手	にがて	苦手	scarso	aggettivo な	私は数学が苦手です。	Sono scarso in matematica.	3
+簡単	かんたん	簡単	semplice	aggettivo な	この問題は簡単です。	Questo problema è semplice.	2
+複雑	ふくざつ	複雑	complesso	aggettivo な	この機械は複雑です。	Questa macchina è complicata.	3
+暇	ひま	暇	libero	aggettivo な	明日は暇ですか。	Domani sei libero?	2
+大変	たいへん	大変	duro	aggettivo な	仕事が大変です。	Il lavoro è duro.	2
+楽	らく	楽	poco faticoso	aggettivo な	この仕事は楽です。	Questo lavoro è poco faticoso.	3
+安全	あんぜん	安全	sicuro	aggettivo な	この道は安全です。	Questa strada è sicura.	2
+危険	きけん	危険	pericoloso	aggettivo な	ここで泳ぐのは危険です。	Nuotare qui è pericoloso.	3
+真面目	まじめ	真面目	serio	aggettivo な	彼は真面目な学生です。	Lui è uno studente serio.	3
+派手	はで	派手	appariscente	aggettivo な	この服は派手です。	Questo vestito è appariscente.	3
+地味	じみ	地味	sobrio	aggettivo な	この色は地味です。	Questo colore è sobrio.	3
+変	へん	変	strano	aggettivo な	この魚は変な匂いがします。	Questo pesce ha uno strano odore.	2
+無理	むり	無理	impossibile	aggettivo な	一日で終わるのは無理です。	Finire in un giorno è impossibile.	3
+自由	じゆう	自由	libero	aggettivo な	ここは自由に使えます。	Qui si può usare liberamente.	3
+とても	とても		molto	avverbio	この料理はとてもおいしいです。	Questo piatto è molto buono.	1
+あまり	あまり		non molto	avverbio	お酒はあまり飲みません。	Non bevo molto alcol.	2
+たくさん	たくさん		molto	avverbio	本をたくさん読みました。	Ho letto molti libri.	1
+少し	すこし	少し	un po'	avverbio	少し待ってください。	Aspetti un po', per favore.	1
+ちょっと	ちょっと		un attimo	avverbio	ちょっと待ってください。	Aspetti un attimo, per favore.	1
+もっと	もっと		di più	avverbio	もっとゆっくり話してください。	Parli più lentamente, per favore.	2
+いつも	いつも		sempre	avverbio	私はいつも朝早く起きます。	Mi alzo sempre presto la mattina.	1
+よく	よく		spesso	avverbio	弟はよくゲームをします。	Mio fratello minore gioca spesso ai videogiochi.	2
+時々	ときどき	時々	ogni tanto	avverbio	時々日本料理を作ります。	Ogni tanto preparo piatti giapponesi.	2
+たまに	たまに		raramente	avverbio	たまに映画を見に行きます。	Ogni tanto vado al cinema.	2
+まだ	まだ		ancora	avverbio	宿題はまだ終わっていません。	I compiti non sono ancora finiti.	1
+もう	もう		già	avverbio	もう昼ご飯を食べました。	Ho già mangiato a pranzo.	1
+すぐに	すぐに		subito	avverbio	すぐに来てください。	Venga subito, per favore.	2
+ゆっくり	ゆっくり		lentamente	avverbio	ゆっくり休んでください。	Si riposi senza fretta.	2
+一緒に	いっしょに	一緒に	insieme	espressione	一緒に昼ご飯を食べましょう。	Mangiamo insieme a pranzo.	1
+全部	ぜんぶ	全部	tutto	avverbio	ケーキを全部食べました。	Ho mangiato tutta la torta.	2
+みんな	みんな		tutti	espressione	みんなで写真を撮りましょう。	Facciamo una foto tutti insieme.	1
+本当に	ほんとうに	本当に	davvero	avverbio	本当にありがとうございます。	Grazie davvero.	2
+多分	たぶん	多分	forse	avverbio	多分明日は晴れです。	Forse domani sarà sereno.	2
+きっと	きっと		sicuramente	avverbio	彼はきっと来ます。	Lui verrà di sicuro.	2
+ほとんど	ほとんど		quasi	avverbio	宿題はほとんど終わりました。	I compiti sono quasi finiti.	2
+ぜひ	ぜひ		assolutamente	avverbio	ぜひ家に遊びに来てください。	Venga assolutamente a trovarmi a casa.	2
+もちろん	もちろん		naturalmente	avverbio	もちろん手伝いますよ。	Naturalmente ti aiuto.	2
+やはり	やはり		come immaginavo	avverbio	やはり彼は来ませんでした。	Come immaginavo, non è venuto.	3
+例えば	たとえば	例えば	per esempio	avverbio	例えば、東京や大阪に行きました。	Per esempio, sono andato a Tokyo e Osaka.	2
+初めて	はじめて	初めて	per la prima volta	avverbio	初めて日本へ行きました。	Sono andato in Giappone per la prima volta.	2
+いつか	いつか		un giorno	avverbio	いつか日本に住みたいです。	Un giorno vorrei vivere in Giappone.	2
+だんだん	だんだん		gradualmente	avverbio	だんだん寒くなりました。	È diventato gradualmente più freddo.	2
+そろそろ	そろそろ		tra poco	avverbio	そろそろ帰りましょう。	È quasi ora di tornare a casa.	2
+頑張って	がんばって	頑張って	buona fortuna	espressione	試験、頑張ってください。	Buona fortuna per l'esame.	2
+一	いち	一	uno	numero	一、二、三と数えます。	Conto uno, due, tre.	1
+二	に	二	due	numero	二時に会いましょう。	Incontriamoci alle due.	1
+三	さん	三	tre	numero	三時に電話します。	Ti telefono alle tre.	1
+四	よん	四	quattro	numero	四時に起きます。	Mi alzo alle quattro.	1
+五	ご	五	cinque	numero	五時に始まります。	Inizia alle cinque.	1
+六	ろく	六	sei	numero	六時に家を出ます。	Esco di casa alle sei.	1
+七	なな	七	sette	numero	七時に朝ご飯を食べます。	Faccio colazione alle sette.	1
+八	はち	八	otto	numero	八時に学校へ行きます。	Vado a scuola alle otto.	1
+九	きゅう	九	nove	numero	九時に寝ます。	Vado a letto alle nove.	1
+十	じゅう	十	dieci	numero	十まで数えてください。	Conti fino a dieci, per favore.	1
+つ	つ		contatore generico	contatore	りんごを三つください。	Tre mele, per favore.	2
+枚	まい	枚	contatore per oggetti piatti	contatore	切手を二枚ください。	Due francobolli, per favore.	2
+台	だい	台	contatore per macchine	contatore	車が三台あります。	Ci sono tre auto.	2
+匹	ひき	匹	contatore per animali	contatore	犬を二匹飼っています。	Ho due cani.	2
+冊	さつ	冊	contatore per libri	contatore	本を五冊借りました。	Ho preso in prestito cinque libri.	2
+歳	さい	歳	contatore per età	contatore	弟は十歳です。	Mio fratello minore ha dieci anni.	2
+は	は		particella (tema)	particella	私は学生です。	Io sono uno studente.	1
+が	が		particella (soggetto)	particella	犬が好きです。	Mi piacciono i cani.	1
+を	を		particella (oggetto)	particella	本を読みます。	Leggo un libro.	1
+に	に		particella (luogo o tempo)	particella	学校に行きます。	Vado a scuola.	1
+で	で		particella (mezzo o luogo)	particella	電車で行きます。	Vado in treno.	1
+の	の		particella (possesso)	particella	これは私の本です。	Questo è il mio libro.	1
+今日	きょう	今日	oggi	sostantivo	今日は忙しいです。	Oggi sono impegnato.	1
+明日	あした	明日	domani	sostantivo	明日は休みです。	Domani è giorno di riposo.	1
+昨日	きのう	昨日	ieri	sostantivo	昨日、友達に会いました。	Ieri ho incontrato un amico.	1
+今	いま	今	adesso	sostantivo	今、何時ですか。	Che ore sono adesso?	1
+毎日	まいにち	毎日	ogni giorno	sostantivo	毎日日本語を勉強します。	Studio giapponese ogni giorno.	1
+朝	あさ	朝	mattina	sostantivo	朝はコーヒーを飲みます。	La mattina bevo il caffè.	1
+夜	よる	夜	sera	sostantivo	夜は家でゆっくりします。	La sera sto tranquillo a casa.	1
+来週	らいしゅう	来週	la prossima settimana	sostantivo	来週、試験があります。	La prossima settimana c'è un esame.	2
+パン	パン		pane	sostantivo	この店のパンはおいしいです。	Il pane di questo negozio è buono.	1
+コーヒー	コーヒー		caffè	sostantivo	コーヒーを一杯ください。	Un caffè, per favore.	1
+テレビ	テレビ		televisione	sostantivo	夜はテレビを見ます。	La sera guardo la TV.	1
+ラジオ	ラジオ		radio	sostantivo	車の中でラジオを聞きます。	In macchina ascolto la radio.	2
+カメラ	カメラ		macchina fotografica	sostantivo	新しいカメラを買いました。	Ho comprato una macchina fotografica nuova.	2
+パソコン	パソコン		computer	sostantivo	パソコンでメールを書きます。	Scrivo un'email al computer.	2
+スマホ	スマホ		smartphone	sostantivo	スマホを忘れました。	Ho dimenticato lo smartphone.	1
+バス	バス		autobus	sostantivo	バスで学校へ行きます。	Vado a scuola in autobus.	1
+タクシー	タクシー		taxi	sostantivo	タクシーで駅へ行きます。	Vado alla stazione in taxi.	2
+ホテル	ホテル		hotel	sostantivo	駅の近くのホテルに泊まります。	Dormo in un hotel vicino alla stazione.	2
+レストラン	レストラン		ristorante	sostantivo	駅の近くにレストランがあります。	Vicino alla stazione c'è un ristorante.	2
+スーパー	スーパー		supermercato	sostantivo	スーパーで牛乳を買います。	Compro il latte al supermercato.	1
+デパート	デパート		grande magazzino	sostantivo	デパートで服を買いました。	Ho comprato vestiti al grande magazzino.	2
+テーブル	テーブル		tavolo	sostantivo	テーブルの上に花があります。	Sul tavolo ci sono dei fiori.	2
+ベッド	ベッド		letto	sostantivo	ベッドで本を読みます。	Leggo un libro a letto.	2
+シャツ	シャツ		camicia	sostantivo	白いシャツを着ています。	Indosso una camicia bianca.	2
+ネクタイ	ネクタイ		cravatta	sostantivo	父は毎日ネクタイを締めます。	Mio padre mette la cravatta ogni giorno.	2
+プレゼント	プレゼント		regalo	sostantivo	母にプレゼントをあげました。	Ho fatto un regalo a mia madre.	2
+パーティー	パーティー		festa	sostantivo	土曜日にパーティーがあります。	Sabato c'è una festa.	2
+アルバイト	アルバイト		lavoro part-time	sostantivo	週末にアルバイトをしています。	Il fine settimana faccio un lavoro part-time.	3
+私	わたし	私	io	pronome	私はコーヒーが好きです。	Mi piace il caffè.	1
+あなた	あなた		tu	pronome	あなたの名前は何ですか。	Come ti chiami?	1
+彼	かれ	彼	lui	pronome	彼は私の友達です。	Lui è un mio amico.	2
+彼女	かのじょ	彼女	lei	pronome	彼女は先生です。	Lei è un'insegnante.	2
+私たち	わたしたち	私たち	noi	pronome	私たちは毎日日本語を勉強します。	Noi studiamo giapponese ogni giorno.	2
+僕	ぼく	僕	io (maschile)	pronome	僕はサッカーが好きです。	Mi piace il calcio.	3
+自分	じぶん	自分	se stesso	pronome	自分の部屋を掃除しました。	Ho pulito la propria stanza.	3
+何	なに	何	cosa	pronome	何を食べますか。	Cosa mangi?	1
+だれ	だれ		chi	pronome	それはだれの傘ですか。	Di chi è quell'ombrello?	1
+どこ	どこ		dove	pronome	トイレはどこですか。	Dov'è il bagno?	1
+いつ	いつ		quando	avverbio	いつ日本へ行きますか。	Quando vai in Giappone?	1
+どう	どう		come	avverbio	この料理はどうですか。	Com'è questo piatto?	1
+なぜ	なぜ		perché	avverbio	なぜ日本語を勉強していますか。	Perché studi il giapponese?	2
+いくら	いくら		quanto costa	pronome	この本はいくらですか。	Quanto costa questo libro?	1
+どれ	どれ		quale	pronome	どれがあなたの鞄ですか。	Qual è la tua borsa?	2
+どの	どの		quale	pronome	どの電車に乗りますか。	Quale treno prendi?	2
+どんな	どんな		che tipo di	pronome	どんな音楽が好きですか。	Che tipo di musica ti piace?	2
+でも	でも		ma	congiunzione	日本語は難しいです。でも、おもしろいです。	Il giapponese è difficile. Ma è interessante.	1
+しかし	しかし		però	congiunzione	雨が降っています。しかし、出かけます。	Sta piovendo. Tuttavia, esco.	3
+だから	だから		perciò	congiunzione	明日は試験です。だから、今勉強します。	Domani c'è l'esame. Perciò studio adesso.	2
+それから	それから		poi	congiunzione	朝ご飯を食べました。それから、学校へ行きました。	Ho fatto colazione. Poi sono andato a scuola.	2
+そして	そして		e poi	congiunzione	買い物をしました。そして、映画を見ました。	Ho fatto compere. E poi ho visto un film.	2
+けれど	けれど		ma	congiunzione	この店は安いです。けれど、あまりおいしくないです。	Questo negozio è economico. Ma non è molto buono.	3
+または	または		oppure	congiunzione	電話またはメールで連絡してください。	Mi contatti per telefono o via email.	3
+それで	それで		quindi	congiunzione	道が混んでいました。それで、遅れました。	C'era traffico. Quindi ero in ritardo.	3
+お母さん	おかあさん	お母さん	madre	sostantivo	お母さんは台所にいます。	Mia madre è in cucina.	1
+お父さん	おとうさん	お父さん	padre	sostantivo	お父さんは会社へ行きました。	Mio padre è andato in azienda.	1
+お兄さん	おにいさん	お兄さん	fratello maggiore	sostantivo	お兄さんは東京に住んでいます。	Suo fratello maggiore vive a Tokyo.	2
+お姉さん	おねえさん	お姉さん	sorella maggiore	sostantivo	お姉さんはピアノが上手です。	Sua sorella maggiore suona bene il pianoforte.	2
+弟	おとうと	弟	fratello minore	sostantivo	弟はゲームが好きです。	A mio fratello minore piacciono i videogiochi.	1
+妹	いもうと	妹	sorella minore	sostantivo	妹は六歳です。	Mia sorella minore ha sei anni.	1
+家族	かぞく	家族	famiglia	sostantivo	家族と一緒に晩ご飯を食べます。	Ceno insieme alla mia famiglia.	1
+両親	りょうしん	両親	genitori	sostantivo	両親は大阪に住んでいます。	I miei genitori vivono a Osaka.	2
+おじいさん	おじいさん		nonno	sostantivo	おじいさんは毎朝散歩します。	Mio nonno fa una passeggiata ogni mattina.	1
+おばあさん	おばあさん		nonna	sostantivo	おばあさんは料理が上手です。	Mia nonna cucina bene.	1
+赤ちゃん	あかちゃん	赤ちゃん	bebè	sostantivo	赤ちゃんが寝ています。	Il bebè sta dormendo.	2
+どちら	どちら		dove, quale	pronome	駅はどちらですか。	Da che parte è la stazione?	2
+ありがとう	ありがとう		grazie	espressione	ありがとうございます。	Grazie mille.	1
+すみません	すみません		scusi	espressione	すみません、水をください。	Scusi, mi dà dell'acqua?	1
+おはよう	おはよう		buongiorno	espressione	おはようございます。	Buongiorno.	1

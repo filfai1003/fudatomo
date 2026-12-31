@@ -1,0 +1,15 @@
+# Non servono nell'immagine: build locali, dipendenze, dati, riferimenti
+backend/target
+backend/data
+frontend/node_modules
+frontend/dist
+frontend/.vite
+design-assets
+.git
+.claude
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+*.local

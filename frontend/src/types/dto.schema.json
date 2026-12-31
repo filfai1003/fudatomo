@@ -1,0 +1,4077 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ActiveSessionResponse": {
+      "properties": {
+        "session": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SessionView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "ActiveSessionResponse",
+      "type": "object"
+    },
+    "AdaptiveMetric": {
+      "properties": {
+        "accuracy": {
+          "format": "double",
+          "type": "number"
+        },
+        "avg_response_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "capacity": {
+          "format": "double",
+          "type": "number"
+        },
+        "computed_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "consistency": {
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "string"
+        },
+        "retention": {
+          "format": "double",
+          "type": "number"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "workload": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "accuracy",
+        "avg_response_ms",
+        "capacity",
+        "computed_at",
+        "consistency",
+        "date",
+        "id",
+        "metrics",
+        "retention",
+        "user_id",
+        "workload"
+      ],
+      "title": "AdaptiveMetric",
+      "type": "object"
+    },
+    "AdaptiveMetricDto": {
+      "properties": {
+        "accuracy": {
+          "format": "double",
+          "type": "number"
+        },
+        "avg_response_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "capacity": {
+          "format": "double",
+          "type": "number"
+        },
+        "consistency": {
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "type": "string"
+        },
+        "retention": {
+          "format": "double",
+          "type": "number"
+        },
+        "workload": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "accuracy",
+        "avg_response_ms",
+        "capacity",
+        "consistency",
+        "date",
+        "retention",
+        "workload"
+      ],
+      "title": "AdaptiveMetricDto",
+      "type": "object"
+    },
+    "AnswerRequest": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "elapsed_ms": {
+          "default": 0,
+          "format": "int64",
+          "type": "integer"
+        },
+        "op_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rating": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "reviewed_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "writing_input": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "card_id",
+        "rating"
+      ],
+      "title": "AnswerRequest",
+      "type": "object"
+    },
+    "AnswerResponse": {
+      "properties": {
+        "finished": {
+          "type": "boolean"
+        },
+        "next": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/QueueItem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "$ref": "#/definitions/ReviewOutcome"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CardProgress"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "session": {
+          "$ref": "#/definitions/AnswerSession"
+        }
+      },
+      "required": [
+        "finished",
+        "outcome",
+        "session"
+      ],
+      "title": "AnswerResponse",
+      "type": "object"
+    },
+    "AnswerSession": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SessionView"
+        },
+        {
+          "$ref": "#/definitions/AnswerSessionSummary"
+        }
+      ],
+      "description": "La risposta di `/answer` usa `SessionView` per il ramo idempotente e un riepilogo ridotto nel ramo normale: l'enum untagged preserva esattamente entrambe le forme JSON esistenti.",
+      "title": "AnswerSession"
+    },
+    "AnswerSessionSummary": {
+      "properties": {
+        "answered": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "plan": true,
+        "remaining": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/SessionResultSummary"
+          },
+          "type": "array"
+        },
+        "started_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "time_limit_ms": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "answered",
+        "id",
+        "notes",
+        "plan",
+        "remaining",
+        "results",
+        "started_at",
+        "status"
+      ],
+      "title": "AnswerSessionSummary",
+      "type": "object"
+    },
+    "AuthResponse": {
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/PublicUser"
+        }
+      },
+      "required": [
+        "token",
+        "user"
+      ],
+      "title": "AuthResponse",
+      "type": "object"
+    },
+    "BackupResponse": {
+      "description": "Documento esportato da `GET /api/backup`.",
+      "properties": {
+        "adaptive_metrics": {
+          "items": {
+            "$ref": "#/definitions/AdaptiveMetric"
+          },
+          "type": "array"
+        },
+        "daily_plans": {
+          "items": {
+            "$ref": "#/definitions/DailyPlan"
+          },
+          "type": "array"
+        },
+        "exported_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "format": {
+          "type": "string"
+        },
+        "format_version": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "progress": {
+          "items": {
+            "$ref": "#/definitions/CardProgress"
+          },
+          "type": "array"
+        },
+        "review_history": {
+          "items": {
+            "$ref": "#/definitions/ReviewHistory"
+          },
+          "type": "array"
+        },
+        "scheduled_breaks": {
+          "items": {
+            "$ref": "#/definitions/ScheduledBreak"
+          },
+          "type": "array"
+        },
+        "settings": {
+          "$ref": "#/definitions/UserSettings"
+        },
+        "study_sessions": {
+          "items": {
+            "$ref": "#/definitions/StudySession"
+          },
+          "type": "array"
+        },
+        "user": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BackupUser"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "writing_attempts": {
+          "items": {
+            "$ref": "#/definitions/WritingAttempt"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "adaptive_metrics",
+        "daily_plans",
+        "exported_at",
+        "format",
+        "format_version",
+        "progress",
+        "review_history",
+        "scheduled_breaks",
+        "settings",
+        "study_sessions",
+        "writing_attempts"
+      ],
+      "title": "BackupResponse",
+      "type": "object"
+    },
+    "BackupUser": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "mother_tongue": {
+          "type": "string"
+        },
+        "onboarding_level": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "display_name",
+        "id",
+        "mother_tongue",
+        "onboarding_level"
+      ],
+      "title": "BackupUser",
+      "type": "object"
+    },
+    "BootstrapResponse": {
+      "properties": {
+        "active_session": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SessionView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "breaks": {
+          "items": {
+            "$ref": "#/definitions/ScheduledBreak"
+          },
+          "type": "array"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/Card"
+          },
+          "type": "array"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/DeckSummary"
+          },
+          "type": "array"
+        },
+        "kana_combinations": {
+          "items": {
+            "$ref": "#/definitions/KanaCombinationRow"
+          },
+          "type": "array"
+        },
+        "kana_components": {
+          "items": {
+            "$ref": "#/definitions/KanaComponentRow"
+          },
+          "type": "array"
+        },
+        "plan": {
+          "$ref": "#/definitions/PlanInfo"
+        },
+        "progress": {
+          "items": {
+            "$ref": "#/definitions/CardProgress"
+          },
+          "type": "array"
+        },
+        "server_time": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "settings": {
+          "$ref": "#/definitions/UserSettings"
+        },
+        "stats": {
+          "$ref": "#/definitions/BootstrapStats"
+        },
+        "user": {
+          "$ref": "#/definitions/PublicUser"
+        }
+      },
+      "required": [
+        "breaks",
+        "cards",
+        "decks",
+        "kana_combinations",
+        "kana_components",
+        "plan",
+        "progress",
+        "server_time",
+        "settings",
+        "stats",
+        "user"
+      ],
+      "title": "BootstrapResponse",
+      "type": "object"
+    },
+    "BootstrapStats": {
+      "properties": {
+        "accuracy": {
+          "format": "double",
+          "type": "number"
+        },
+        "active_days_14": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "active_days_7": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "avg_response_ms": {
+          "format": "double",
+          "type": "number"
+        },
+        "avg_stability": {
+          "format": "double",
+          "type": "number"
+        },
+        "due_today": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "known_existing": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "matured_ratio": {
+          "format": "double",
+          "type": "number"
+        },
+        "new_learned": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "overdue": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "retention": {
+          "format": "double",
+          "type": "number"
+        },
+        "reviews_today": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "total_reviews": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "accuracy",
+        "active_days_14",
+        "active_days_7",
+        "avg_response_ms",
+        "avg_stability",
+        "due_today",
+        "known_existing",
+        "matured_ratio",
+        "new_learned",
+        "overdue",
+        "retention",
+        "reviews_today",
+        "total_reviews"
+      ],
+      "title": "BootstrapStats",
+      "type": "object"
+    },
+    "BreakRequest": {
+      "properties": {
+        "ends_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "type": "string"
+        },
+        "starts_on": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "starts_on"
+      ],
+      "title": "BreakRequest",
+      "type": "object"
+    },
+    "BreakResponse": {
+      "description": "Risposta di creazione di una giornata speciale.",
+      "properties": {
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "ends_on": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "starts_on": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "ends_on",
+        "id",
+        "kind",
+        "note",
+        "starts_on"
+      ],
+      "title": "BreakResponse",
+      "type": "object"
+    },
+    "BreaksResponse": {
+      "properties": {
+        "breaks": {
+          "items": {
+            "$ref": "#/definitions/ScheduledBreak"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "breaks"
+      ],
+      "title": "BreaksResponse",
+      "type": "object"
+    },
+    "BudgetDeck": {
+      "properties": {
+        "base": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "budget": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "multiplier": {
+          "format": "double",
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "base",
+        "budget",
+        "multiplier",
+        "reason",
+        "slug"
+      ],
+      "title": "BudgetDeck",
+      "type": "object"
+    },
+    "BudgetPlan": {
+      "properties": {
+        "day_mode": {
+          "$ref": "#/definitions/DayMode"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/definitions/EngineDecision"
+          },
+          "type": "array"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/BudgetDeck"
+          },
+          "type": "array"
+        },
+        "multiplier": {
+          "format": "double",
+          "type": "number"
+        },
+        "reviews_first": {
+          "description": "Se true il motore consiglia di dare priorità assoluta alle ripetizioni.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "day_mode",
+        "decisions",
+        "decks",
+        "multiplier",
+        "reviews_first"
+      ],
+      "title": "BudgetPlan",
+      "type": "object"
+    },
+    "CapacityBand": {
+      "enum": [
+        "overload",
+        "moderate",
+        "optimal",
+        "high_headroom"
+      ],
+      "title": "CapacityBand",
+      "type": "string"
+    },
+    "CapacityResult": {
+      "properties": {
+        "accuracy_score": {
+          "format": "double",
+          "type": "number"
+        },
+        "band": {
+          "$ref": "#/definitions/CapacityBand"
+        },
+        "capacity": {
+          "format": "double",
+          "type": "number"
+        },
+        "consistency_score": {
+          "format": "double",
+          "type": "number"
+        },
+        "explanations": {
+          "items": {
+            "$ref": "#/definitions/EngineDecision"
+          },
+          "type": "array"
+        },
+        "overdue_recovery_cap": {
+          "description": "Quante carte arretrate mostrare al massimo oggi (recupero graduale).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "pressure": {
+          "description": "Pressione stimata del carico (1.0 = carico pari alla capacità giornaliera).",
+          "format": "double",
+          "type": "number"
+        },
+        "retention_score": {
+          "format": "double",
+          "type": "number"
+        },
+        "review_capacity": {
+          "description": "Ripetizioni stimabili nel tempo disponibile oggi.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "speed_score": {
+          "format": "double",
+          "type": "number"
+        },
+        "workload_score": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "accuracy_score",
+        "band",
+        "capacity",
+        "consistency_score",
+        "explanations",
+        "overdue_recovery_cap",
+        "pressure",
+        "retention_score",
+        "review_capacity",
+        "speed_score",
+        "workload_score"
+      ],
+      "title": "CapacityResult",
+      "type": "object"
+    },
+    "Card": {
+      "properties": {
+        "back": {
+          "type": "string"
+        },
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "deck_id": {
+          "type": "string"
+        },
+        "difficulty": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "extra": {
+          "type": "string"
+        },
+        "front": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "tags": {
+          "type": "string"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "back",
+        "created_at",
+        "deck_id",
+        "difficulty",
+        "extra",
+        "front",
+        "id",
+        "kind",
+        "reading",
+        "sort_order",
+        "tags",
+        "version"
+      ],
+      "title": "Card",
+      "type": "object"
+    },
+    "CardProgress": {
+      "properties": {
+        "avg_response_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "difficulty": {
+          "format": "double",
+          "type": "number"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "due_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "elapsed_days": {
+          "format": "double",
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "known_before": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "lapses": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "last_review_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "origin": {
+          "type": "string"
+        },
+        "reps": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "review_count": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "scheduled_days": {
+          "format": "double",
+          "type": "number"
+        },
+        "stability": {
+          "format": "double",
+          "type": "number"
+        },
+        "state": {
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "avg_response_ms",
+        "card_id",
+        "difficulty",
+        "direction",
+        "elapsed_days",
+        "id",
+        "known_before",
+        "lapses",
+        "origin",
+        "reps",
+        "review_count",
+        "scheduled_days",
+        "stability",
+        "state",
+        "updated_at",
+        "user_id",
+        "version"
+      ],
+      "title": "CardProgress",
+      "type": "object"
+    },
+    "ChangeLogEntry": {
+      "properties": {
+        "changed_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "changed_at",
+        "entity_id",
+        "entity_type",
+        "id",
+        "operation",
+        "version"
+      ],
+      "title": "ChangeLogEntry",
+      "type": "object"
+    },
+    "ConflictsResponse": {
+      "properties": {
+        "conflicts": {
+          "items": {
+            "$ref": "#/definitions/SyncConflictDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "conflicts"
+      ],
+      "title": "ConflictsResponse",
+      "type": "object"
+    },
+    "CreateSessionRequest": {
+      "properties": {
+        "deck_slugs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "free_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "include_early": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "new_extra": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "resume": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "time_limit_minutes": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "title": "CreateSessionRequest",
+      "type": "object"
+    },
+    "DailyPlan": {
+      "properties": {
+        "capacity": {
+          "format": "double",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "date": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "new_budget": {
+          "type": "string"
+        },
+        "reviews_due": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "updated_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "capacity",
+        "created_at",
+        "date",
+        "decisions",
+        "id",
+        "new_budget",
+        "reviews_due",
+        "updated_at",
+        "user_id"
+      ],
+      "title": "DailyPlan",
+      "type": "object"
+    },
+    "DailyStat": {
+      "properties": {
+        "accuracy": {
+          "format": "double",
+          "type": "number"
+        },
+        "correct": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "date": {
+          "type": "string"
+        },
+        "new_learned": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "reviews": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "time_ms": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "accuracy",
+        "correct",
+        "date",
+        "new_learned",
+        "reviews",
+        "time_ms"
+      ],
+      "title": "DailyStat",
+      "type": "object"
+    },
+    "DayMode": {
+      "enum": [
+        "standard",
+        "light",
+        "pause",
+        "intensive"
+      ],
+      "title": "DayMode",
+      "type": "string"
+    },
+    "Deck": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "unlock_rule": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "id",
+        "kind",
+        "name",
+        "slug",
+        "sort_order",
+        "unlock_rule"
+      ],
+      "title": "Deck",
+      "type": "object"
+    },
+    "DeckCounts": {
+      "properties": {
+        "base_cards": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "combinations_total": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "combinations_unlocked": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "due": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "known_existing": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "learned_new": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "matured": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "new_learned_total": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "placement": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "total_cards": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "base_cards",
+        "combinations_total",
+        "combinations_unlocked",
+        "due",
+        "known_existing",
+        "learned_new",
+        "matured",
+        "new_learned_total",
+        "placement",
+        "total_cards"
+      ],
+      "title": "DeckCounts",
+      "type": "object"
+    },
+    "DeckSeed": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "unlock_rule": true
+      },
+      "required": [
+        "description",
+        "id",
+        "kind",
+        "name",
+        "slug",
+        "sort_order",
+        "unlock_rule"
+      ],
+      "title": "DeckSeed",
+      "type": "object"
+    },
+    "DeckStat": {
+      "properties": {
+        "known_existing": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "learned_new": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "learning": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "mature": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "new": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "placement": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "relearning": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "review": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "known_existing",
+        "learned_new",
+        "learning",
+        "mature",
+        "new",
+        "placement",
+        "relearning",
+        "review",
+        "slug",
+        "total"
+      ],
+      "title": "DeckStat",
+      "type": "object"
+    },
+    "DeckSummary": {
+      "properties": {
+        "counts": {
+          "$ref": "#/definitions/DeckCounts"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "unlock_reason": {
+          "type": "string"
+        },
+        "unlock_rule": true,
+        "unlocked": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "counts",
+        "description",
+        "id",
+        "kind",
+        "name",
+        "slug",
+        "sort_order",
+        "unlock_reason",
+        "unlock_rule",
+        "unlocked"
+      ],
+      "title": "DeckSummary",
+      "type": "object"
+    },
+    "DifficultyBucket": {
+      "properties": {
+        "count": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "count",
+        "label"
+      ],
+      "title": "DifficultyBucket",
+      "type": "object"
+    },
+    "EngineDecision": {
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "Tipo di decisione: `capacity`, `budget`, `recovery`, `pause`, `consistency`.",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "detail",
+        "impact",
+        "kind",
+        "title"
+      ],
+      "title": "EngineDecision",
+      "type": "object"
+    },
+    "GuestRequest": {
+      "properties": {
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display_name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "GuestRequest",
+      "type": "object"
+    },
+    "HealthResponse": {
+      "properties": {
+        "database": {
+          "type": "boolean"
+        },
+        "dialect": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "database",
+        "dialect",
+        "service",
+        "status",
+        "version"
+      ],
+      "title": "HealthResponse",
+      "type": "object"
+    },
+    "KanaCombination": {
+      "properties": {
+        "base_component_id": {
+          "type": "string"
+        },
+        "card_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "romaji": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string"
+        },
+        "small_component_id": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "base_component_id",
+        "id",
+        "kind",
+        "result",
+        "romaji",
+        "script",
+        "small_component_id",
+        "sort_order"
+      ],
+      "title": "KanaCombination",
+      "type": "object"
+    },
+    "KanaCombinationRow": {
+      "properties": {
+        "base_component_id": {
+          "type": "string"
+        },
+        "card_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "romaji": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string"
+        },
+        "small_component_id": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "base_component_id",
+        "id",
+        "result",
+        "romaji",
+        "script",
+        "small_component_id",
+        "sort_order"
+      ],
+      "title": "KanaCombinationRow",
+      "type": "object"
+    },
+    "KanaComponent": {
+      "properties": {
+        "base_char": {
+          "type": "string"
+        },
+        "card_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "char": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "romaji": {
+          "type": "string"
+        },
+        "row": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string"
+        },
+        "sort_order": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "unlocked_by_default": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "base_char",
+        "char",
+        "id",
+        "kind",
+        "romaji",
+        "row",
+        "script",
+        "sort_order",
+        "unlocked_by_default"
+      ],
+      "title": "KanaComponent",
+      "type": "object"
+    },
+    "KanaComponentRow": {
+      "properties": {
+        "card_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "char": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "romaji": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string"
+        },
+        "unlocked_by_default": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "char",
+        "id",
+        "kind",
+        "romaji",
+        "script",
+        "unlocked_by_default"
+      ],
+      "title": "KanaComponentRow",
+      "type": "object"
+    },
+    "KanaDiagnoseRequest": {
+      "properties": {
+        "given_romaji": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "script": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "given_romaji",
+        "result"
+      ],
+      "title": "KanaDiagnoseRequest",
+      "type": "object"
+    },
+    "KanaDiagnosis": {
+      "properties": {
+        "correct": {
+          "type": "boolean"
+        },
+        "error_kind": {
+          "$ref": "#/definitions/KanaErrorKind"
+        },
+        "expected_romaji": {
+          "type": "string"
+        },
+        "explanation_it": {
+          "type": "string"
+        },
+        "given_romaji": {
+          "type": "string"
+        },
+        "responsible_component": {
+          "type": "string"
+        },
+        "review_targets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "correct",
+        "error_kind",
+        "expected_romaji",
+        "explanation_it",
+        "given_romaji",
+        "responsible_component",
+        "review_targets"
+      ],
+      "title": "KanaDiagnosis",
+      "type": "object"
+    },
+    "KanaErrorKind": {
+      "enum": [
+        "correct",
+        "base_kana",
+        "small_kana",
+        "combination",
+        "pronunciation",
+        "recognition",
+        "wrong_kana",
+        "invalid_romaji"
+      ],
+      "title": "KanaErrorKind",
+      "type": "string"
+    },
+    "KnownWordDecision": {
+      "properties": {
+        "consolidate": {
+          "description": "Parola da consolidare (Difficile alla prima esposizione).",
+          "type": "boolean"
+        },
+        "consume_new_budget": {
+          "description": "Consuma il budget delle nuove carte.",
+          "type": "boolean"
+        },
+        "count_as_learned": {
+          "description": "Va conteggiata tra i nuovi contenuti appresi con Fudatomo.",
+          "type": "boolean"
+        },
+        "explanation_it": {
+          "description": "Spiegazione mostrata all'utente.",
+          "type": "string"
+        },
+        "known_before": {
+          "description": "La parola è classificata come già conosciuta prima di Fudatomo.",
+          "type": "boolean"
+        },
+        "schedule_verification": {
+          "description": "Viene comunque programmata per una verifica futura.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "consolidate",
+        "consume_new_budget",
+        "count_as_learned",
+        "explanation_it",
+        "known_before",
+        "schedule_verification"
+      ],
+      "title": "KnownWordDecision",
+      "type": "object"
+    },
+    "LoginRequest": {
+      "properties": {
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "email": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ],
+      "title": "LoginRequest",
+      "type": "object"
+    },
+    "MeResponse": {
+      "properties": {
+        "settings": {
+          "$ref": "#/definitions/UserSettings"
+        },
+        "user": {
+          "$ref": "#/definitions/PublicUser"
+        }
+      },
+      "required": [
+        "settings",
+        "user"
+      ],
+      "title": "MeResponse",
+      "type": "object"
+    },
+    "NewCardOverrides": {
+      "properties": {
+        "grammatica": {
+          "default": 1,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "hiragana": {
+          "default": 5,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "katakana": {
+          "default": 5,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "vocabolario": {
+          "default": 5,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "title": "NewCardOverrides",
+      "type": "object"
+    },
+    "OkResponse": {
+      "description": "Risposta generica `{ \"ok\": true }`.",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "title": "OkResponse",
+      "type": "object"
+    },
+    "OnboardingLevel": {
+      "description": "Livelli di conoscenza richiesti nell'onboarding.",
+      "enum": [
+        "absolute_beginner",
+        "knows_hiragana",
+        "knows_katakana",
+        "knows_both",
+        "knows_some_vocab",
+        "advanced"
+      ],
+      "title": "OnboardingLevel",
+      "type": "string"
+    },
+    "OnboardingRequest": {
+      "properties": {
+        "adaptive_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "daily_minutes": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mother_tongue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "new_cards_per_day": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/NewCardOverrides"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skip_prerequisites": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "vocab_direction_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vocab_jp_it_share": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "writing_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "OnboardingRequest",
+      "type": "object"
+    },
+    "OnboardingResponse": {
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "marked_prior_knowledge": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "settings": {
+          "$ref": "#/definitions/UserSettings"
+        },
+        "skip_prerequisites": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "level",
+        "marked_prior_knowledge",
+        "ok",
+        "settings",
+        "skip_prerequisites"
+      ],
+      "title": "OnboardingResponse",
+      "type": "object"
+    },
+    "PlacementAnswer": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "direction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "card_id",
+        "correct"
+      ],
+      "title": "PlacementAnswer",
+      "type": "object"
+    },
+    "PlacementDeckResult": {
+      "properties": {
+        "correct": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "correct",
+        "slug",
+        "total"
+      ],
+      "title": "PlacementDeckResult",
+      "type": "object"
+    },
+    "PlacementItem": {
+      "properties": {
+        "back": {
+          "type": "string"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "deck_slug": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "extra": true,
+        "front": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "back",
+        "card_id",
+        "deck_slug",
+        "direction",
+        "extra",
+        "front",
+        "kind",
+        "reading"
+      ],
+      "title": "PlacementItem",
+      "type": "object"
+    },
+    "PlacementSampleQuery": {
+      "properties": {
+        "level": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "PlacementSampleQuery",
+      "type": "object"
+    },
+    "PlacementSampleResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/PlacementItem"
+          },
+          "type": "array"
+        },
+        "total": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PlacementSampleResponse",
+      "type": "object"
+    },
+    "PlacementSubmitRequest": {
+      "properties": {
+        "answers": {
+          "items": {
+            "$ref": "#/definitions/PlacementAnswer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "answers"
+      ],
+      "title": "PlacementSubmitRequest",
+      "type": "object"
+    },
+    "PlacementSubmitResponse": {
+      "properties": {
+        "by_deck": {
+          "items": {
+            "$ref": "#/definitions/PlacementDeckResult"
+          },
+          "type": "array"
+        },
+        "correct": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "marked_as_known": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "note": {
+          "type": "string"
+        },
+        "total": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "by_deck",
+        "correct",
+        "marked_as_known",
+        "note",
+        "total"
+      ],
+      "title": "PlacementSubmitResponse",
+      "type": "object"
+    },
+    "PlanDay": {
+      "properties": {
+        "breaking": {
+          "type": "boolean"
+        },
+        "date": {
+          "type": "string"
+        },
+        "day_mode": {
+          "type": "string"
+        },
+        "load_minutes": {
+          "format": "double",
+          "type": "number"
+        },
+        "new_budget": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0.0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "reviews_estimated": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "suggested_light_day": {
+          "type": "boolean"
+        },
+        "weekday": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "breaking",
+        "date",
+        "day_mode",
+        "load_minutes",
+        "new_budget",
+        "reviews_estimated",
+        "suggested_light_day",
+        "weekday"
+      ],
+      "title": "PlanDay",
+      "type": "object"
+    },
+    "PlanInfo": {
+      "properties": {
+        "band": {
+          "type": "string"
+        },
+        "band_label": {
+          "type": "string"
+        },
+        "budget": {
+          "$ref": "#/definitions/BudgetPlan"
+        },
+        "capacity": {
+          "$ref": "#/definitions/CapacityResult"
+        },
+        "date": {
+          "type": "string"
+        },
+        "day_mode": {
+          "type": "string"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/definitions/EngineDecision"
+          },
+          "type": "array"
+        },
+        "explanations": {
+          "items": {
+            "$ref": "#/definitions/EngineDecision"
+          },
+          "type": "array"
+        },
+        "new_used_today": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0.0,
+            "type": "integer"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "band",
+        "band_label",
+        "budget",
+        "capacity",
+        "date",
+        "day_mode",
+        "decisions",
+        "explanations",
+        "new_used_today"
+      ],
+      "title": "PlanInfo",
+      "type": "object"
+    },
+    "PlanQuery": {
+      "properties": {
+        "days": {
+          "default": 7,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "title": "PlanQuery",
+      "type": "object"
+    },
+    "PlanResponse": {
+      "properties": {
+        "band_label": {
+          "type": "string"
+        },
+        "budget": {
+          "$ref": "#/definitions/BudgetPlan"
+        },
+        "capacity": {
+          "$ref": "#/definitions/CapacityResult"
+        },
+        "date": {
+          "type": "string"
+        },
+        "day_mode": {
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "$ref": "#/definitions/PlanDay"
+          },
+          "type": "array"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/definitions/EngineDecision"
+          },
+          "type": "array"
+        },
+        "explanations": {
+          "items": {
+            "$ref": "#/definitions/EngineDecision"
+          },
+          "type": "array"
+        },
+        "overdue": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "reviews_due": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "band_label",
+        "budget",
+        "capacity",
+        "date",
+        "day_mode",
+        "days",
+        "decisions",
+        "explanations",
+        "overdue",
+        "reviews_due"
+      ],
+      "title": "PlanResponse",
+      "type": "object"
+    },
+    "ProgressOverviewResponse": {
+      "properties": {
+        "capacity": {
+          "$ref": "#/definitions/CapacityResult"
+        },
+        "daily": {
+          "items": {
+            "$ref": "#/definitions/DailyStat"
+          },
+          "type": "array"
+        },
+        "decks": {
+          "additionalProperties": {
+            "$ref": "#/definitions/DeckStat"
+          },
+          "type": "object"
+        },
+        "stages": {
+          "$ref": "#/definitions/StagesDto"
+        },
+        "streak": {
+          "$ref": "#/definitions/StreakDto"
+        },
+        "summary": {
+          "$ref": "#/definitions/StatsSummaryDto"
+        }
+      },
+      "required": [
+        "capacity",
+        "daily",
+        "decks",
+        "stages",
+        "streak",
+        "summary"
+      ],
+      "title": "ProgressOverviewResponse",
+      "type": "object"
+    },
+    "PublicUser": {
+      "description": "Utente pubblico restituito dall'API (senza hash password né dati interni).",
+      "properties": {
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_guest": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "mother_tongue": {
+          "type": "string"
+        },
+        "onboarding_level": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "display_name",
+        "id",
+        "is_guest",
+        "mother_tongue",
+        "onboarding_level"
+      ],
+      "title": "PublicUser",
+      "type": "object"
+    },
+    "PullQuery": {
+      "properties": {
+        "limit": {
+          "default": 500,
+          "format": "int64",
+          "type": "integer"
+        },
+        "since": {
+          "default": 0,
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "title": "PullQuery",
+      "type": "object"
+    },
+    "PushRequest": {
+      "properties": {
+        "device_id": {
+          "default": "",
+          "type": "string"
+        },
+        "operations": {
+          "items": {
+            "$ref": "#/definitions/SyncOperation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "operations"
+      ],
+      "title": "PushRequest",
+      "type": "object"
+    },
+    "PutSettingsRequest": {
+      "description": "Corpo di `PUT /api/settings`: campi di `UserSettings` + `base_version?`.",
+      "properties": {
+        "adaptive_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "base_version": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "daily_minutes": {
+          "default": 15,
+          "description": "Minuti disponibili al giorno: 5, 10, 15, 30, 45, 60.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "large_text": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mother_tongue": {
+          "default": "it",
+          "type": "string"
+        },
+        "new_cards_per_day": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/NewCardOverrides"
+            }
+          ],
+          "default": {
+            "grammatica": 1,
+            "hiragana": 5,
+            "katakana": 5,
+            "vocabolario": 5
+          }
+        },
+        "notifications_enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "offline_mode": {
+          "default": true,
+          "type": "boolean"
+        },
+        "reduce_motion": {
+          "default": false,
+          "type": "boolean"
+        },
+        "session_mode": {
+          "default": "standard",
+          "type": "string"
+        },
+        "show_furigana": {
+          "default": true,
+          "type": "boolean"
+        },
+        "skip_prerequisites": {
+          "default": false,
+          "type": "boolean"
+        },
+        "sync_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "theme": {
+          "default": "fudatomo",
+          "type": "string"
+        },
+        "vocab_direction_mode": {
+          "default": "jp_it",
+          "description": "Direzioni attive per il vocabolario: \"jp_it\", \"it_jp\", \"both\".",
+          "type": "string"
+        },
+        "vocab_jp_it_share": {
+          "default": 70,
+          "description": "Percentuale di carte presentate in direzione giapponese → italiano (0-100).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "writing_decks": {
+          "default": [
+            "vocabolario"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "writing_enabled": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "PutSettingsRequest",
+      "type": "object"
+    },
+    "QueueItem": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "deck_slug": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "free_mode": {
+          "type": "boolean"
+        },
+        "is_extra": {
+          "default": false,
+          "description": "Nuova carta extra oltre il programma giornaliero (distinguibile in UI).",
+          "type": "boolean"
+        },
+        "is_new": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "requeues": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "was_early": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "card_id",
+        "deck_slug",
+        "direction",
+        "free_mode",
+        "is_new",
+        "kind",
+        "was_early"
+      ],
+      "title": "QueueItem",
+      "type": "object"
+    },
+    "RatingsDto": {
+      "properties": {
+        "again": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "easy": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "good": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "hard": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "again",
+        "easy",
+        "good",
+        "hard"
+      ],
+      "title": "RatingsDto",
+      "type": "object"
+    },
+    "RegisterRequest": {
+      "properties": {
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display_name": {
+          "default": "",
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ],
+      "title": "RegisterRequest",
+      "type": "object"
+    },
+    "ResolveRequest": {
+      "properties": {
+        "resolution": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resolution"
+      ],
+      "title": "ResolveRequest",
+      "type": "object"
+    },
+    "ResolveResponse": {
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "resolution": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ok",
+        "resolution"
+      ],
+      "title": "ResolveResponse",
+      "type": "object"
+    },
+    "RestoreResponse": {
+      "description": "Risposta di `POST /api/restore`.",
+      "properties": {
+        "progress_seen": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "restored": {
+          "type": "boolean"
+        },
+        "reviews_imported": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "progress_seen",
+        "restored",
+        "reviews_imported"
+      ],
+      "title": "RestoreResponse",
+      "type": "object"
+    },
+    "ReviewHistory": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "difficulty_after": {
+          "format": "double",
+          "type": "number"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "elapsed_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "free_mode": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "rating": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "reviewed_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "scheduled_days": {
+          "format": "double",
+          "type": "number"
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stability_after": {
+          "format": "double",
+          "type": "number"
+        },
+        "state_after": {
+          "type": "string"
+        },
+        "state_before": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "was_early": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "card_id",
+        "created_at",
+        "difficulty_after",
+        "direction",
+        "elapsed_ms",
+        "free_mode",
+        "id",
+        "rating",
+        "reviewed_at",
+        "scheduled_days",
+        "stability_after",
+        "state_after",
+        "state_before",
+        "user_id",
+        "was_early"
+      ],
+      "title": "ReviewHistory",
+      "type": "object"
+    },
+    "ReviewInput": {
+      "description": "Input di applicazione di una revisione (sessioni, sync, backup).",
+      "properties": {
+        "base_version": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "elapsed_ms": {
+          "default": 0,
+          "format": "int64",
+          "type": "integer"
+        },
+        "free_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "op_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rating": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "reviewed_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "was_early": {
+          "default": false,
+          "type": "boolean"
+        },
+        "writing_input": {
+          "description": "Risposta digitata in modalità scrittura (solo direzione it→jp o kana).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "card_id",
+        "rating"
+      ],
+      "title": "ReviewInput",
+      "type": "object"
+    },
+    "ReviewOutcome": {
+      "properties": {
+        "budget_refund": {
+          "type": "boolean"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "difficulty": {
+          "format": "double",
+          "type": "number"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "due_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "explanation_it": {
+          "type": "string"
+        },
+        "history_id": {
+          "type": "string"
+        },
+        "interval_days": {
+          "format": "double",
+          "type": "number"
+        },
+        "known_word": {
+          "$ref": "#/definitions/KnownWordDecision"
+        },
+        "progress_version": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "rating": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "rating_applied": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "stability": {
+          "format": "double",
+          "type": "number"
+        },
+        "stage_after": {
+          "type": "string"
+        },
+        "state_after": {
+          "type": "string"
+        },
+        "state_before": {
+          "type": "string"
+        },
+        "writing": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WritingResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "budget_refund",
+        "card_id",
+        "conflict",
+        "difficulty",
+        "direction",
+        "duplicate",
+        "explanation_it",
+        "history_id",
+        "interval_days",
+        "known_word",
+        "progress_version",
+        "rating",
+        "rating_applied",
+        "stability",
+        "stage_after",
+        "state_after",
+        "state_before"
+      ],
+      "title": "ReviewOutcome",
+      "type": "object"
+    },
+    "Role": {
+      "description": "Ruolo applicativo derivato da `users.is_guest`.\n\nRegola di visibilità: ogni utente (ospite o studente) può accedere e modificare esclusivamente i propri dati; non esistono ruoli con accesso ai dati di altri utenti. Le query sono sempre filtrate per `user_id`.",
+      "oneOf": [
+        {
+          "description": "Account locale/ospite senza email né password.",
+          "enum": [
+            "guest"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Account registrato con email e password.",
+          "enum": [
+            "student"
+          ],
+          "type": "string"
+        }
+      ],
+      "title": "Role"
+    },
+    "ScheduledBreak": {
+      "properties": {
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "ends_on": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "starts_on": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "ends_on",
+        "id",
+        "kind",
+        "note",
+        "starts_on",
+        "user_id"
+      ],
+      "title": "ScheduledBreak",
+      "type": "object"
+    },
+    "SessionResultSummary": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "elapsed_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "interval_days": {
+          "format": "double",
+          "type": "number"
+        },
+        "is_extra": {
+          "type": "boolean"
+        },
+        "known_before": {
+          "type": "boolean"
+        },
+        "rating": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "rating_applied": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "was_early": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "card_id",
+        "correct",
+        "direction",
+        "elapsed_ms",
+        "interval_days",
+        "is_extra",
+        "known_before",
+        "rating",
+        "rating_applied",
+        "was_early"
+      ],
+      "title": "SessionResultSummary",
+      "type": "object"
+    },
+    "SessionState": {
+      "properties": {
+        "answered": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "day_mode": {
+          "default": "",
+          "type": "string"
+        },
+        "new_used": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0.0,
+            "type": "integer"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "queue": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/QueueItem"
+          },
+          "type": "array"
+        },
+        "results": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/SessionResultSummary"
+          },
+          "type": "array"
+        },
+        "started_at": {
+          "default": 0,
+          "format": "int64",
+          "type": "integer"
+        },
+        "time_limit_ms": {
+          "default": null,
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "title": "SessionState",
+      "type": "object"
+    },
+    "SessionView": {
+      "properties": {
+        "answered": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "current": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/QueueItem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deck_ids": true,
+        "ended_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "plan": true,
+        "remaining": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "resumed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "started_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/definitions/SessionState"
+        },
+        "status": {
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "answered",
+        "deck_ids",
+        "id",
+        "kind",
+        "plan",
+        "remaining",
+        "started_at",
+        "state",
+        "status",
+        "updated_at",
+        "version"
+      ],
+      "title": "SessionView",
+      "type": "object"
+    },
+    "SettingsResponse": {
+      "properties": {
+        "conflict": {
+          "type": "boolean"
+        },
+        "settings": {
+          "$ref": "#/definitions/UserSettings"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "conflict",
+        "settings",
+        "version"
+      ],
+      "title": "SettingsResponse",
+      "type": "object"
+    },
+    "StagesDto": {
+      "properties": {
+        "consolidating": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "learning": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "mature": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "new": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "relearning": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "consolidating",
+        "learning",
+        "mature",
+        "new",
+        "relearning"
+      ],
+      "title": "StagesDto",
+      "type": "object"
+    },
+    "StatsResponse": {
+      "properties": {
+        "adaptive_metrics": {
+          "items": {
+            "$ref": "#/definitions/AdaptiveMetricDto"
+          },
+          "type": "array"
+        },
+        "capacity": {
+          "$ref": "#/definitions/CapacityResult"
+        },
+        "daily": {
+          "items": {
+            "$ref": "#/definitions/DailyStat"
+          },
+          "type": "array"
+        },
+        "decks": {
+          "additionalProperties": {
+            "$ref": "#/definitions/DeckStat"
+          },
+          "type": "object"
+        },
+        "difficulty_distribution": {
+          "items": {
+            "$ref": "#/definitions/DifficultyBucket"
+          },
+          "type": "array"
+        },
+        "ratings": {
+          "$ref": "#/definitions/RatingsDto"
+        },
+        "stages": {
+          "$ref": "#/definitions/StagesDto"
+        },
+        "streak": {
+          "$ref": "#/definitions/StreakDto"
+        },
+        "summary": {
+          "$ref": "#/definitions/StatsSummaryDto"
+        }
+      },
+      "required": [
+        "adaptive_metrics",
+        "capacity",
+        "daily",
+        "decks",
+        "difficulty_distribution",
+        "ratings",
+        "stages",
+        "streak",
+        "summary"
+      ],
+      "title": "StatsResponse",
+      "type": "object"
+    },
+    "StatsSummaryDto": {
+      "properties": {
+        "accuracy": {
+          "format": "double",
+          "type": "number"
+        },
+        "avg_response_ms": {
+          "format": "double",
+          "type": "number"
+        },
+        "avg_stability": {
+          "format": "double",
+          "type": "number"
+        },
+        "due_today": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "known_existing": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "matured_ratio": {
+          "format": "double",
+          "type": "number"
+        },
+        "median_stability": {
+          "format": "double",
+          "type": "number"
+        },
+        "new_learned": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "overdue": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "retention": {
+          "format": "double",
+          "type": "number"
+        },
+        "reviews_today": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "time_today_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "total_reviews": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "total_study_time_ms": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "vocabulary_matured": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "accuracy",
+        "avg_response_ms",
+        "avg_stability",
+        "due_today",
+        "known_existing",
+        "matured_ratio",
+        "median_stability",
+        "new_learned",
+        "overdue",
+        "retention",
+        "reviews_today",
+        "time_today_ms",
+        "total_reviews",
+        "total_study_time_ms",
+        "vocabulary_matured"
+      ],
+      "title": "StatsSummaryDto",
+      "type": "object"
+    },
+    "StreakDto": {
+      "properties": {
+        "active_days_14": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "active_days_7": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "consistency_score": {
+          "format": "double",
+          "type": "number"
+        },
+        "current": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "longest": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "note": {
+          "type": "string"
+        },
+        "weekly_frequency": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "active_days_14",
+        "active_days_7",
+        "consistency_score",
+        "current",
+        "longest",
+        "note",
+        "weekly_frequency"
+      ],
+      "title": "StreakDto",
+      "type": "object"
+    },
+    "StudySession": {
+      "properties": {
+        "deck_ids": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ended_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        },
+        "started_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "state": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "deck_ids",
+        "id",
+        "kind",
+        "plan",
+        "started_at",
+        "state",
+        "status",
+        "updated_at",
+        "user_id",
+        "version"
+      ],
+      "title": "StudySession",
+      "type": "object"
+    },
+    "SyncConflictDto": {
+      "properties": {
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "details": true,
+        "entity_id": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "local_version": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "remote_version": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "resolved_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "created_at",
+        "details",
+        "entity_id",
+        "entity_type",
+        "id",
+        "local_version",
+        "remote_version",
+        "resolution"
+      ],
+      "title": "SyncConflictDto",
+      "type": "object"
+    },
+    "SyncOpResult": {
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "op_id": {
+          "type": "string"
+        },
+        "result": true
+      },
+      "required": [
+        "applied",
+        "conflict",
+        "duplicate",
+        "entity_id",
+        "entity_type",
+        "op_id",
+        "result"
+      ],
+      "title": "SyncOpResult",
+      "type": "object"
+    },
+    "SyncOperation": {
+      "properties": {
+        "base_version": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "client_timestamp": {
+          "default": 0,
+          "format": "int64",
+          "type": "integer"
+        },
+        "device_id": {
+          "default": "",
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "op_type": {
+          "type": "string"
+        },
+        "payload": {
+          "default": null
+        }
+      },
+      "required": [
+        "entity_id",
+        "entity_type",
+        "id",
+        "op_type"
+      ],
+      "title": "SyncOperation",
+      "type": "object"
+    },
+    "SyncPullResponse": {
+      "properties": {
+        "changes": {
+          "items": {
+            "$ref": "#/definitions/ChangeLogEntry"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_since": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "server_time": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "changes",
+        "has_more",
+        "next_since",
+        "server_time"
+      ],
+      "title": "SyncPullResponse",
+      "type": "object"
+    },
+    "SyncPushResponse": {
+      "properties": {
+        "applied": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "conflicts": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "duplicates": {
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/SyncOpResult"
+          },
+          "type": "array"
+        },
+        "server_time": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "applied",
+        "conflicts",
+        "duplicates",
+        "results",
+        "server_time"
+      ],
+      "title": "SyncPushResponse",
+      "type": "object"
+    },
+    "User": {
+      "properties": {
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_guest": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "mother_tongue": {
+          "type": "string"
+        },
+        "onboarding_level": {
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "version": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "created_at",
+        "display_name",
+        "id",
+        "is_guest",
+        "mother_tongue",
+        "onboarding_level",
+        "updated_at",
+        "version"
+      ],
+      "title": "User",
+      "type": "object"
+    },
+    "UserSettings": {
+      "description": "Impostazioni utente (serializzate come JSON in `user_settings.settings`).",
+      "properties": {
+        "adaptive_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "daily_minutes": {
+          "default": 15,
+          "description": "Minuti disponibili al giorno: 5, 10, 15, 30, 45, 60.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "large_text": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mother_tongue": {
+          "default": "it",
+          "type": "string"
+        },
+        "new_cards_per_day": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/NewCardOverrides"
+            }
+          ],
+          "default": {
+            "grammatica": 1,
+            "hiragana": 5,
+            "katakana": 5,
+            "vocabolario": 5
+          }
+        },
+        "notifications_enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "offline_mode": {
+          "default": true,
+          "type": "boolean"
+        },
+        "reduce_motion": {
+          "default": false,
+          "type": "boolean"
+        },
+        "session_mode": {
+          "default": "standard",
+          "type": "string"
+        },
+        "show_furigana": {
+          "default": true,
+          "type": "boolean"
+        },
+        "skip_prerequisites": {
+          "default": false,
+          "type": "boolean"
+        },
+        "sync_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "theme": {
+          "default": "fudatomo",
+          "type": "string"
+        },
+        "vocab_direction_mode": {
+          "default": "jp_it",
+          "description": "Direzioni attive per il vocabolario: \"jp_it\", \"it_jp\", \"both\".",
+          "type": "string"
+        },
+        "vocab_jp_it_share": {
+          "default": 70,
+          "description": "Percentuale di carte presentate in direzione giapponese → italiano (0-100).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "writing_decks": {
+          "default": [
+            "vocabolario"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "writing_enabled": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "UserSettings",
+      "type": "object"
+    },
+    "WipeDataRequest": {
+      "description": "Richiesta di `POST /api/account/wipe`.",
+      "properties": {
+        "confirm": {
+          "description": "Deve corrispondere a \"ELIMINA\" (maiuscole/minuscole indifferenti).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "confirm"
+      ],
+      "title": "WipeDataRequest",
+      "type": "object"
+    },
+    "WipeDataResponse": {
+      "description": "Risposta di `POST /api/account/wipe`.",
+      "properties": {
+        "account_deleted": {
+          "description": "True se anche l'account ospite è stato eliminato (token non più valido).",
+          "type": "boolean"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "wiped": {
+          "description": "True se i dati personali sono stati azzerati.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "account_deleted",
+        "ok",
+        "wiped"
+      ],
+      "title": "WipeDataResponse",
+      "type": "object"
+    },
+    "WritingAttempt": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "diff": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "error_types": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "is_correct": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "card_id",
+        "created_at",
+        "diff",
+        "direction",
+        "error_types",
+        "expected",
+        "id",
+        "input",
+        "is_correct",
+        "user_id"
+      ],
+      "title": "WritingAttempt",
+      "type": "object"
+    },
+    "WritingCheckRequest": {
+      "properties": {
+        "expected_forms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "input": {
+          "type": "string"
+        },
+        "script": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "expected_forms",
+        "input"
+      ],
+      "title": "WritingCheckRequest",
+      "type": "object"
+    },
+    "WritingDiff": {
+      "properties": {
+        "extra": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wrong": {
+          "items": {
+            "$ref": "#/definitions/WrongElement"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "extra",
+        "missing",
+        "wrong"
+      ],
+      "title": "WritingDiff",
+      "type": "object"
+    },
+    "WritingErrorType": {
+      "enum": [
+        "empty",
+        "invalid_romaji",
+        "sokuon",
+        "small_kana",
+        "dakuten",
+        "long_vowel",
+        "script_mismatch",
+        "wrong_kana",
+        "missing_kana",
+        "extra_kana",
+        "wrong_kanji"
+      ],
+      "title": "WritingErrorType",
+      "type": "string"
+    },
+    "WritingResult": {
+      "properties": {
+        "converted_kana": {
+          "type": "string"
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "diff": {
+          "$ref": "#/definitions/WritingDiff"
+        },
+        "error_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "error_types": {
+          "items": {
+            "$ref": "#/definitions/WritingErrorType"
+          },
+          "type": "array"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "explanation_it": {
+          "type": "string"
+        },
+        "matched_variant": {
+          "type": "boolean"
+        },
+        "normalized_input": {
+          "type": "string"
+        },
+        "orthographic_only": {
+          "description": "True se l'errore è solo ortografico: il significato resta riconosciuto.",
+          "type": "boolean"
+        },
+        "semantic_preserved": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "converted_kana",
+        "correct",
+        "diff",
+        "error_labels",
+        "error_types",
+        "expected",
+        "explanation_it",
+        "matched_variant",
+        "normalized_input",
+        "orthographic_only",
+        "semantic_preserved"
+      ],
+      "title": "WritingResult",
+      "type": "object"
+    },
+    "WrongElement": {
+      "properties": {
+        "expected": {
+          "type": "string"
+        },
+        "got": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected",
+        "got"
+      ],
+      "title": "WrongElement",
+      "type": "object"
+    }
+  },
+  "title": "Fudatomo API DTO"
+}
