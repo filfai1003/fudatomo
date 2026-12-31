@@ -178,3 +178,40 @@ I test del backend usano un database SQLite in memoria con le migrazioni reali (
 | Login fallisce con 401 | Password minimo 8 caratteri; la sessione scade dopo `SESSION_TTL_DAYS` giorni. |
 | Offline: l'app mostra «Nessuna copia locale» | È necessario aver caricato l'app almeno una volta online con un account (ospite o registrato) per popolare la cache IndexedDB. |
 | Sincronizzazione bloccata | Controllare il banner in alto («operazioni in attesa»): toccare per riprovare; verificare `GET /api/health`. Le operazioni restano nell'outbox finché non vanno a buon fine. |
+
+## 8. Pubblicazione su GitHub e Railway
+
+### GitHub
+```bash
+git remote add origin https://github.com/<utente>/fudatomo.git
+git push -u origin main
+```
+Il repository contiene il codice sorgente, i test, la documentazione e `railway.json` (build Dockerfile + healthcheck `/api/health`). Sono esclusi da `.gitignore`: `.claude/`, `.env`, build locali (`target/`, `node_modules/`, `dist/`), database locali, mockup di riferimento e file segnaposto obsoleti.
+
+### Railway (frontend + backend + PostgreSQL)
+Il progetto usa **un'immagine Docker unica** (frontend compilato servito dal backend Rust) e un database PostgreSQL gestito da Railway.
+
+Servizi previsti nel progetto Railway:
+
+| Servizio | Ruolo | Variabili |
+|---|---|---|
+| `Postgres` | database gestito | — |
+| `fudatomo` | app completa: frontend PWA su `/`, API su `/api` | `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `FUDATOMO_DB=postgres`, `STATIC_DIR=/app/static` |
+| `backend-fudatomo` | solo API (nessun frontend) | `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `FUDATOMO_DB=postgres`, `STATIC_DIR=` (vuoto) |
+
+Procedura con CLI Railway (`railway login`):
+```bash
+railway init --name fudatomo
+railway add --database postgres
+railway add --service fudatomo
+railway service fudatomo
+railway variables --set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' --set FUDATOMO_DB=postgres --set STATIC_DIR=/app/static
+railway up --detach          # build Docker (multi-stage) e deploy
+railway domain               # genera il dominio pubblico del servizio
+```
+Ripetere per `backend-fudatomo` (senza `STATIC_DIR`, oppure `STATIC_DIR=` vuoto) e generare il relativo dominio.
+
+- Railway assegna automaticamente sottodomini del tipo `<servizio>-production-<suffisso>.up.railway.app` (il suffisso è generato dalla piattaforma e non è scelto liberamente). Per URL esatti come `fudatomo.<tuodominio>` si collega un dominio personalizzato dalla scheda *Settings → Networking → Custom Domain*.
+- L'app legge la porta da `PORT` (iniettata da Railway) e applica le migrazioni PostgreSQL + seed automaticamente al primo avvio.
+- Il healthcheck è `GET /api/health` (configurato in `railway.json`).
+- Una volta collegato il repository GitHub al servizio (dashboard Railway → *Source*), ogni push su `main` genera un nuovo deploy.
