@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { Layout } from './Layout';
 import { useStore } from './store';
 import { Onboarding } from '../pages/Onboarding';
@@ -16,6 +16,41 @@ import { SettingsDetail } from '../pages/SettingsDetail';
 import { Altro } from '../pages/Altro';
 import { Landscape } from '../components/ui/Landscape';
 import { IconRefresh } from '../components/ui/Icons';
+
+/**
+ * Gestione dello scorrimento tra le pagine (regole di ergonomia):
+ * - nuova pagina (link, pulsanti, redirect) → si parte sempre dall'alto;
+ * - Indietro/Avanti del browser → si torna alla posizione in cui si era.
+ * Le posizioni sono ricordate per voce di cronologia (location.key).
+ */
+const scrollPositions = new Map<string, number>();
+
+function ScrollToTop() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const keyRef = useRef(location.key);
+  keyRef.current = location.key;
+
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const onScroll = () => scrollPositions.set(keyRef.current, window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (navigationType === 'POP') {
+      const y = scrollPositions.get(location.key);
+      if (y != null) {
+        // un frame per lasciare che il contenuto della pagina sia montato
+        requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [location.key, navigationType]);
+  return null;
+}
 
 function LayoutRoute() {
   const location = useLocation();
@@ -90,6 +125,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <GlobalEffects />
       {!ready ? (
         <div className="loading-screen">
