@@ -51,7 +51,7 @@ delicate woodblock line details, no frame.
 ```
 
 ## 3. Intestazione Progressi — «Torii al tramonto»
-- **Uso:** `ToriiScene`, in cima alla pagina Progressi; sfuma in basso via CSS. Titolo a sinistra.
+- **Uso:** `ProgressHero` → `frontend/public/art/progress-hero.webp`, a filo del bordo superiore della pagina Progressi; sfuma in basso via CSS. Fallback SVG `ToriiScene`. Titolo a sinistra.
 - **Formato:** orizzontale **16:5** (1920×600). PNG/WebP.
 - **Composizione:** torii e sole sulla metà destra; sinistra più scura e libera per il titolo.
 
