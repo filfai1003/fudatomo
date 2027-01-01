@@ -31,26 +31,26 @@ export function Home() {
   const ringC = 2 * Math.PI * ringR;
 
   return (
-    <div className="page page-narrow">
-      <div className="home-top">
-        <div className="home-hero">
-          <div className="hero-frame">
-            <HomeHero />
-          </div>
+    <div className="page page-narrow home-page">
+      {/* Immagine di sfondo: non occupa spazio nel flusso, il contenuto le passa davanti */}
+      <div className="home-backdrop" aria-hidden="true">
+        <div className="hero-frame">
+          <HomeHero />
         </div>
-        <header className="topbar">
-          <div className="topbar-brand">
-            <span className="topbar-logo" aria-hidden="true">ふ</span>
-            <span className="brand-text">
-              <strong>Fudatomo</strong>
-              <span>ふだともの</span>
-            </span>
-          </div>
-          <Link to="/impostazioni/aspetto" className="icon-btn" aria-label="Notifiche e promemoria">
-            <IconBell size={20} />
-          </Link>
-        </header>
       </div>
+
+      <header className="topbar">
+        <div className="topbar-brand">
+          <span className="topbar-logo" aria-hidden="true">ふ</span>
+          <span className="brand-text">
+            <strong>Fudatomo</strong>
+            <span>ふだともの</span>
+          </span>
+        </div>
+        <Link to="/impostazioni/aspetto" className="icon-btn" aria-label="Notifiche e promemoria">
+          <IconBell size={20} />
+        </Link>
+      </header>
 
       <div className="home-hello">
         <span className="kicker">今日 · {formatDateIt(todayISO(), true)}</span>
