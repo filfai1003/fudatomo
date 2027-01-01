@@ -39,27 +39,27 @@ pub async fn wipe_registered_user(
     for table in PERSONAL_TABLES {
         // I nomi delle tabelle sono costanti interne, non input utente.
         let sql = format!("DELETE FROM {table} WHERE user_id = ?");
-        sqlx::query(&sql).bind(user_id).execute(&mut *tx).await?;
+        sqlx::query(&crate::db::sql(&sql)).bind(user_id).execute(&mut *tx).await?;
     }
-    sqlx::query("DELETE FROM devices WHERE user_id = ?")
+    sqlx::query(&crate::db::sql("DELETE FROM devices WHERE user_id = ?"))
         .bind(user_id)
         .execute(&mut *tx)
         .await?;
 
     // Impostazioni riportate ai valori predefiniti (o ricreate se assenti).
-    let existing = sqlx::query_as::<_, (String,)>("SELECT user_id FROM user_settings WHERE user_id = ?")
+    let existing = sqlx::query_as::<_, (String,)>(&crate::db::sql("SELECT user_id FROM user_settings WHERE user_id = ?"))
         .bind(user_id)
         .fetch_optional(&mut *tx)
         .await?;
     if existing.is_some() {
-        sqlx::query("UPDATE user_settings SET settings = ?, version = version + 1, updated_at = ? WHERE user_id = ?")
+        sqlx::query(&crate::db::sql("UPDATE user_settings SET settings = ?, version = version + 1, updated_at = ? WHERE user_id = ?"))
             .bind(default_settings_json)
             .bind(now)
             .bind(user_id)
             .execute(&mut *tx)
             .await?;
     } else {
-        sqlx::query("INSERT INTO user_settings (user_id, settings, version, updated_at) VALUES (?, ?, 1, ?)")
+        sqlx::query(&crate::db::sql("INSERT INTO user_settings (user_id, settings, version, updated_at) VALUES (?, ?, 1, ?)"))
             .bind(user_id)
             .bind(default_settings_json)
             .bind(now)
@@ -68,9 +68,9 @@ pub async fn wipe_registered_user(
     }
 
     // Onboarding da rifare, lingua madre predefinita.
-    sqlx::query(
+    sqlx::query(&crate::db::sql(
         "UPDATE users SET onboarding_level = 'absolute_beginner', mother_tongue = 'it', updated_at = ?, version = version + 1 WHERE id = ?",
-    )
+    ))
     .bind(now)
     .bind(user_id)
     .execute(&mut *tx)
@@ -84,7 +84,7 @@ pub async fn wipe_registered_user(
 /// anche progressi, storico, sessioni, impostazioni, dispositivi e sessioni di
 /// autenticazione.
 pub async fn delete_guest_user(pool: &Pool, user_id: &str) -> ApiResult<bool> {
-    let res = sqlx::query("DELETE FROM users WHERE id = ? AND is_guest = 1")
+    let res = sqlx::query(&crate::db::sql("DELETE FROM users WHERE id = ? AND is_guest = 1"))
         .bind(user_id)
         .execute(pool)
         .await?;
