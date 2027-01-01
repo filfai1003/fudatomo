@@ -1,11 +1,13 @@
 /**
- * Sistema illustrativo «Mitate»: opere originali in SVG (offline) con un unico
+ * Sistema illustrativo «Mitate»: opere in stile ukiyo-e (offline) con un unico
  * linguaggio — forme piatte, due toni d'ombra, schiuma crema, inchiostro prugna.
  * - HomeScene: alba sul Fuji con ramo di sakura.
  * - CardScene: onda di Hokusai, sakura e sole per la carta di studio.
  * - ToriiScene: torii al tramonto per l'intestazione Progressi.
- * - DeckCover: copertine dei quattro mazzi (onda, bambù, lanterne, pagoda).
+ * - DeckCover: copertine dei quattro mazzi (WebP in /art, con fallback SVG).
  */
+
+import { useState } from 'react';
 
 function Cloud({ x, y, w, fill, opacity = 1 }: { x: number; y: number; w: number; fill: string; opacity?: number }) {
   const half = w / 2;
@@ -262,8 +264,30 @@ export function ToriiScene({ className = 'torii-scene' }: { className?: string }
 
 export type DeckCoverKind = 'hiragana' | 'katakana' | 'vocabolario' | 'grammatica';
 
-/** Copertine illustrate dei quattro mazzi. */
+/**
+ * Copertine illustrate dei quattro mazzi: immagini WebP generate in `/art`
+ * (con `object-fit: cover`); se l'immagine non è disponibile si usa il
+ * disegno SVG equivalente.
+ */
 export function DeckCover({ kind, className = 'deck-cover' }: { kind: DeckCoverKind; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <DeckCoverSvg kind={kind} className={className} />;
+  }
+  return (
+    <img
+      className={className}
+      src={`/art/deck-${kind}.webp`}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+function DeckCoverSvg({ kind, className = 'deck-cover' }: { kind: DeckCoverKind; className?: string }) {
   if (kind === 'hiragana') {
     return (
       <svg className={className} viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">

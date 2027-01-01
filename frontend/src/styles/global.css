@@ -2694,3 +2694,56 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 
 .deck-cover-hero { height: 190px; }
 .deck-cover-hero .desc { bottom: 44px; }
+
+/* ==========================================================================
+   Copertine dei mazzi (immagini WebP) con oscuramento calibrato per contrasto
+   ========================================================================== */
+
+/* Le immagini riempiono il contenitore come gli SVG precedenti */
+img.deck-cover {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.deck-tile .deck-cover,
+.deck-banner .deck-cover,
+.deck-cover-hero .deck-cover {
+  object-fit: cover;
+}
+
+/* Mazzi (banner): testo crema leggibile anche fino al 76% della larghezza
+   (minimo misurato ≥ 4.7:1 su tutte e 4 le copertine) */
+.deck-banner::after {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 11, 25, 0.98) 0%,
+    rgba(20, 11, 25, 0.96) 42%,
+    rgba(20, 11, 25, 0.82) 64%,
+    rgba(20, 11, 25, 0.42) 82%,
+    rgba(20, 11, 25, 0.18) 100%
+  );
+}
+
+/* Home (tile 2×2): oscuramento in alto a sinistra per il glifo (bambù chiaro)
+   e in basso per nome/avanzamento; minimo misurato ≥ 3.2:1 (testo grande) */
+.deck-tile::after {
+  background:
+    radial-gradient(46% 40% at 14% 18%, rgba(18, 10, 23, 0.74) 0%, rgba(18, 10, 23, 0) 100%),
+    linear-gradient(180deg, rgba(18, 10, 23, 0.58) 0%, rgba(18, 10, 23, 0.2) 36%, rgba(18, 10, 23, 0.9) 100%);
+}
+
+/* Dettaglio mazzo: copertina con glifo in alto a sinistra e descrizione in basso */
+.deck-cover-hero::after {
+  background:
+    radial-gradient(36% 36% at 14% 20%, rgba(18, 10, 23, 0.76) 0%, rgba(18, 10, 23, 0) 100%),
+    linear-gradient(180deg, rgba(18, 10, 23, 0.1) 0%, rgba(18, 10, 23, 0.42) 55%, rgba(18, 10, 23, 0.74) 100%);
+}
+
+/* Freccia di Mazzi: disco scuro semitrasparente per staccarla anche dalle zone chiare */
+.deck-banner .chev {
+  background: rgba(18, 10, 23, 0.45);
+  border-radius: 50%;
+  padding: 4px;
+  box-sizing: content-box;
+}

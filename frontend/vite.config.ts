@@ -28,7 +28,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,ico}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,ico}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         // La nuova versione prende subito il controllo e rimuove le cache
