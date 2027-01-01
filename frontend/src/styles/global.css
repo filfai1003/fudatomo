@@ -2972,3 +2972,55 @@ img.hero-landscape {
   object-position: right center;
   display: block;
 }
+
+
+/* Progressi: l'immagine parte dal bordo superiore della pagina (nessun padding in alto) */
+.progress-header {
+  margin-top: calc(-14px - var(--safe-top));
+  margin-left: -16px;
+  margin-right: -16px;
+}
+@media (min-width: 980px) {
+  .progress-header {
+    margin-top: calc(-14px - var(--safe-top));
+    margin-left: -34px;
+    margin-right: -34px;
+  }
+}
+
+
+/* Home: il contenuto non è più spinto in basso dall'immagine (niente scroll
+   aggiuntivo); l'immagine resta dietro e il contenuto le passa davanti. */
+.home-backdrop {
+  left: 0;
+  right: 0;
+}
+.home-page .home-hello {
+  margin-top: clamp(10px, 2svh, 22px);
+  text-shadow: 0 2px 14px rgba(10, 5, 12, 0.72);
+}
+@media (min-width: 980px) {
+  .home-backdrop {
+    left: -34px;
+    right: -34px;
+  }
+  .home-page .home-hello {
+    margin-top: clamp(12px, 2svh, 26px);
+  }
+}
+
+
+/* Home: velo scurante morbido dietro il saluto (a sinistra), nessun bordo visibile,
+   per mantenere il contrasto del testo sopra l'immagine */
+.home-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(115% 95% at 0% 52%, rgba(20, 11, 25, 0.66) 0%, rgba(20, 11, 25, 0.42) 38%, rgba(20, 11, 25, 0) 68%);
+}
+.home-page .home-hello .kicker { color: #FBD9BE; }
+.home-page .home-hello p { color: #F3E4D6; }
+.home-page .home-hello {
+  text-shadow: 0 1px 2px rgba(10, 5, 12, 0.95), 0 0 12px rgba(10, 5, 12, 0.9), 0 4px 24px rgba(10, 5, 12, 0.75);
+}
