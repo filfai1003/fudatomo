@@ -2559,3 +2559,138 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .compact-row { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--text-2); }
 .compact-row svg { flex-shrink: 0; color: var(--peach); margin-top: 2px; }
 .compact-row strong { color: var(--text); font-weight: 700; }
+
+/* ==========================================================================
+   Hero full-bleed con sfumatura (Home, Progressi, Onboarding, mazzo)
+   e copertine a tutta card nei banner di Mazzi
+   ========================================================================== */
+
+/* Home: illustrazione a tutta larghezza, senza cornice, che sfuma nel fondo */
+.home-hero {
+  border-radius: 0;
+  margin: 0 -16px;
+}
+
+.home-hero .hero-frame {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 390 / 300;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.4) 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.4) 82%, transparent 100%);
+}
+
+.hero-sprig {
+  top: -16px;
+  right: -6px;
+}
+
+.home-hello {
+  margin-top: 6px;
+}
+
+/* Mazzi: copertina a piena card con sfumatura laterale sul testo */
+.deck-banner {
+  min-height: 124px;
+}
+
+.deck-banner .deck-cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.deck-banner::after {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 11, 25, 0.96) 0%,
+    rgba(20, 11, 25, 0.93) 32%,
+    rgba(20, 11, 25, 0.55) 54%,
+    rgba(20, 11, 25, 0.08) 84%,
+    rgba(20, 11, 25, 0.12) 100%
+  );
+}
+
+.deck-banner .banner-body {
+  max-width: 74%;
+}
+
+/* Progressi: il torii sfuma nel fondo, senza riquadro */
+.progress-header {
+  margin: -6px -16px 10px;
+  min-height: 152px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(170deg, rgba(62, 34, 68, 0.92), rgba(30, 17, 34, 0.55) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
+}
+
+.progress-header .ph-title {
+  padding: 18px 22px 30px;
+}
+
+/* Onboarding: stessa sfumatura, senza riquadro */
+.hero {
+  margin: 0 -18px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #2c1733;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.4) 85%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.4) 85%, transparent 100%);
+}
+
+.hero-content {
+  padding: 16px 20px 26px;
+}
+
+/* Dettaglio mazzo: copertina a tutta larghezza che sfuma nel fondo */
+.deck-cover-hero {
+  margin: 0 -16px 10px;
+  height: 172px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
+}
+
+.deck-cover-hero::after {
+  background: linear-gradient(180deg, rgba(18, 10, 23, 0.08) 0%, rgba(18, 10, 23, 0.4) 55%, rgba(18, 10, 23, 0.72) 100%);
+}
+
+.deck-cover-hero .desc {
+  bottom: 30px;
+}
+
+@media (min-width: 720px) {
+  .home-hero .hero-frame {
+    aspect-ratio: 390 / 250;
+  }
+}
+
+@media (min-width: 980px) {
+  .home-hero,
+  .progress-header,
+  .deck-cover-hero {
+    margin-left: -34px;
+    margin-right: -34px;
+  }
+  .home-hero .hero-frame {
+    aspect-ratio: 16 / 6;
+  }
+  .progress-header {
+    min-height: 176px;
+  }
+  .progress-header .ph-title {
+    padding: 26px 34px 34px;
+  }
+  .deck-cover-hero {
+    height: 210px;
+  }
+}
+
+.deck-cover-hero { height: 190px; }
+.deck-cover-hero .desc { bottom: 44px; }
