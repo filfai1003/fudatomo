@@ -27,13 +27,13 @@ const tabItems = [
 
 /** Sidebar desktop: tutte le sezioni. */
 const sideItems = [
-  { to: '/', label: 'Home', jp: 'ホーム', num: '01', icon: IconHome, end: true },
-  { to: '/mazzi', label: 'Mazzi', jp: 'カード', num: '02', icon: IconLayers, end: false },
-  { to: '/progressi', label: 'Progressi', jp: 'すすみ', num: '03', icon: IconTrending, end: false },
-  { to: '/statistiche', label: 'Statistiche', jp: 'とうけい', num: '04', icon: IconBarChart, end: false },
-  { to: '/piano', label: 'Piano di studio', jp: 'けいかく', num: '05', icon: IconCalendar, end: false },
-  { to: '/piano-adattivo', label: 'Saturazione', jp: 'ふか', num: '06', icon: IconBrain, end: false },
-  { to: '/impostazioni', label: 'Impostazioni', jp: 'せってい', num: '07', icon: IconSettings, end: false },
+  { to: '/', label: 'Home', jp: 'ホーム', icon: IconHome, end: true },
+  { to: '/mazzi', label: 'Mazzi', jp: 'カード', icon: IconLayers, end: false },
+  { to: '/progressi', label: 'Progressi', jp: 'すすみ', icon: IconTrending, end: false },
+  { to: '/statistiche', label: 'Statistiche', jp: 'とうけい', icon: IconBarChart, end: false },
+  { to: '/piano', label: 'Piano di studio', jp: 'けいかく', icon: IconCalendar, end: false },
+  { to: '/piano-adattivo', label: 'Saturazione', jp: 'ふか', icon: IconBrain, end: false },
+  { to: '/impostazioni', label: 'Impostazioni', jp: 'せってい', icon: IconSettings, end: false },
 ];
 
 export function StatusStrip() {
@@ -97,10 +97,9 @@ export function Layout({ children }: { children: ReactNode }) {
             <span>ふだともの</span>
           </div>
         </div>
-        <div className="sidebar-issue">見立て · Mitate · Quaderno N. 01</div>
-        {sideItems.map(({ to, label, jp, num, icon: Icon, end }) => (
+        <div className="sidebar-issue">見立て · Mitate · 日本語</div>
+        {sideItems.map(({ to, label, jp, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-            <span className="nav-num">{num}</span>
             <Icon size={19} />
             <span>{label}</span>
             <span className="nav-jp jp">{jp}</span>

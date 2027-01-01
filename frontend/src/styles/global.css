@@ -2770,3 +2770,70 @@ img.hero-landscape {
     aspect-ratio: 16 / 7;
   }
 }
+
+/* ---------- Home: la hero parte da sotto la barra superiore e sfuma in alto ---------- */
+
+.home-top {
+  position: relative;
+  margin-top: calc(-1 * (14px + var(--safe-top)));
+  margin-left: -16px;
+  margin-right: -16px;
+}
+
+.home-top .home-hero {
+  margin: 0;
+}
+
+.home-top .hero-frame {
+  aspect-ratio: 390 / 300;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    #000 15%,
+    #000 58%,
+    rgba(0, 0, 0, 0.4) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    #000 15%,
+    #000 58%,
+    rgba(0, 0, 0, 0.4) 82%,
+    transparent 100%
+  );
+}
+
+.home-top .topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  margin: 0;
+  padding: calc(10px + var(--safe-top)) 16px 0;
+  background: linear-gradient(180deg, rgba(23, 15, 28, 0.78) 0%, rgba(23, 15, 28, 0.35) 60%, rgba(23, 15, 28, 0) 100%);
+}
+
+@media (min-width: 720px) {
+  .home-top {
+    margin-top: calc(-1 * (24px + var(--safe-top)));
+  }
+  .home-top .hero-frame {
+    aspect-ratio: 390 / 250;
+  }
+}
+
+@media (min-width: 980px) {
+  .home-top {
+    margin-top: -30px;
+    margin-left: -34px;
+    margin-right: -34px;
+  }
+  .home-top .topbar {
+    padding: 20px 34px 0;
+  }
+  .home-top .hero-frame {
+    aspect-ratio: 16 / 6;
+  }
+}

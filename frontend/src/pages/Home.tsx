@@ -32,23 +32,24 @@ export function Home() {
 
   return (
     <div className="page page-narrow">
-      <header className="topbar">
-        <div className="topbar-brand">
-          <span className="topbar-logo" aria-hidden="true">ふ</span>
-          <span className="brand-text">
-            <strong>Fudatomo</strong>
-            <span>ふだともの</span>
-          </span>
+      <div className="home-top">
+        <div className="home-hero">
+          <div className="hero-frame">
+            <HomeHero />
+          </div>
         </div>
-        <Link to="/impostazioni/aspetto" className="icon-btn" aria-label="Notifiche e promemoria">
-          <IconBell size={20} />
-        </Link>
-      </header>
-
-      <div className="home-hero">
-        <div className="hero-frame">
-          <HomeHero />
-        </div>
+        <header className="topbar">
+          <div className="topbar-brand">
+            <span className="topbar-logo" aria-hidden="true">ふ</span>
+            <span className="brand-text">
+              <strong>Fudatomo</strong>
+              <span>ふだともの</span>
+            </span>
+          </div>
+          <Link to="/impostazioni/aspetto" className="icon-btn" aria-label="Notifiche e promemoria">
+            <IconBell size={20} />
+          </Link>
+        </header>
       </div>
 
       <div className="home-hello">
