@@ -2974,17 +2974,33 @@ img.hero-landscape {
 }
 
 
-/* Progressi: l'immagine parte dal bordo superiore della pagina (nessun padding in alto) */
+/* Progressi: intestazione a filo del bordo superiore della pagina e larga
+   esattamente quanto lo sfondo della Home (stessi margini negativi);
+   proporzioni native dell'immagine (3:1) per non tagliare il torii. */
 .progress-header {
   margin-top: calc(-14px - var(--safe-top));
   margin-left: -16px;
   margin-right: -16px;
+  height: 152px;
+  min-height: 0;
+}
+@media (min-width: 720px) {
+  .progress-header {
+    margin-top: calc(-24px - var(--safe-top));
+    height: auto;
+    aspect-ratio: 3 / 1;
+  }
 }
 @media (min-width: 980px) {
   .progress-header {
-    margin-top: calc(-14px - var(--safe-top));
-    margin-left: -34px;
-    margin-right: -34px;
+    margin-top: -30px;
+    margin-left: -68px;
+    margin-right: -68px;
+    aspect-ratio: 3 / 1;
+    min-height: 0;
+  }
+  .progress-header .ph-title {
+    padding: 34px 68px 40px;
   }
 }
 
