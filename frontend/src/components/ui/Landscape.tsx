@@ -262,6 +262,32 @@ export function ToriiScene({ className = 'torii-scene' }: { className?: string }
   );
 }
 
+/**
+ * Hero della Home (e onboarding): usa l'illustrazione WebP in `/art` con
+ * fallback all'alba sul Fuji in SVG se l'immagine non è disponibile.
+ */
+export function HomeHero({ className = 'hero-scene' }: { className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <>
+        <HomeScene className={className} />
+        <HeroSprig />
+      </>
+    );
+  }
+  return (
+    <img
+      className={className}
+      src="/art/home-hero.webp"
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export type DeckCoverKind = 'hiragana' | 'katakana' | 'vocabolario' | 'grammatica';
 
 /**

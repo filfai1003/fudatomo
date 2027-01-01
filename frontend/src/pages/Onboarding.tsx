@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import * as api from '../api';
-import { Landscape } from '../components/ui/Landscape';
+import { HomeHero } from '../components/ui/Landscape';
 import { IconArrowLeft, IconCheck, IconPen, IconClock, IconLeaf, IconTarget } from '../components/ui/Icons';
 import type { PlacementItem } from '../types';
 
@@ -141,7 +141,7 @@ export function Onboarding() {
       {step === 'welcome' && (
         <div className="stack" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           <div className="hero">
-            <Landscape />
+            <HomeHero className="hero-landscape" />
             <div className="hero-content">
               <div className="brand-jp">日本語</div>
               <div className="brand-sub">Fudatomo · SRS adattivo</div>

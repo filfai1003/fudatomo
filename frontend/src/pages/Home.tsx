@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
-import { HomeScene, HeroSprig, DeckCover, type DeckCoverKind } from '../components/ui/Landscape';
+import { HomeHero, DeckCover, type DeckCoverKind } from '../components/ui/Landscape';
 import {
   IconPlay,
   IconFlame,
@@ -47,9 +47,8 @@ export function Home() {
 
       <div className="home-hero">
         <div className="hero-frame">
-          <HomeScene />
+          <HomeHero />
         </div>
-        <HeroSprig />
       </div>
 
       <div className="home-hello">
