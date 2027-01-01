@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Stile A — Sumi Ink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0d0b; --bg2:#151310; --line:#2a2723; --line2:#3a352e;
+    --bone:#f3eee4; --muted:#a39b8c; --dim:#6f685c;
+    --red:#d24a2c; --gold:#c9a227; --green:#8fbf9a;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Instrument Sans', system-ui, sans-serif;
+    --jp:'Shippori Mincho', serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#070706}
+  body{font-family:var(--sans);color:var(--bone);background:#070706;padding:26px 0 40px;display:flex;flex-direction:column;align-items:center;gap:26px}
+  .label-out{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5d564b}
+  .screen{width:390px;background:var(--bg);border:1px solid #201d19;position:relative;overflow:hidden}
+  .screen::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,rgba(210,74,44,.08),transparent 55%)}
+  .pad{padding:22px 22px 0}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+  .date{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .seal{width:30px;height:30px;background:var(--red);color:#fbf6ee;font-family:var(--jp);font-size:16px;display:grid;place-items:center;border-radius:4px;transform:rotate(-3deg)}
+
+  /* greeting */
+  .greet{margin-top:26px}
+  .greet .kicker{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  .greet h1{font-family:var(--serif);font-weight:500;font-size:54px;line-height:.98;letter-spacing:-.01em;margin-top:8px}
+  .greet h1 em{font-style:italic;font-weight:400;color:var(--red)}
+  .greet p{margin-top:10px;font-size:14px;color:var(--muted);max-width:30ch;line-height:1.5}
+
+  /* capacity — enso */
+  .enso{display:flex;align-items:center;gap:20px;margin:26px 0 6px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .enso svg{flex-shrink:0}
+  .enso .num{font-family:var(--serif);font-size:52px;line-height:1;font-weight:500}
+  .enso .num span{font-size:22px;color:var(--muted)}
+  .enso .txt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+  .enso .txt b{color:var(--bone);font-weight:600}
+
+  /* CTA */
+  .cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;margin-top:20px;padding:0 20px;background:transparent;border:1px solid var(--bone);color:var(--bone);font-family:var(--serif);font-size:21px;letter-spacing:.01em;cursor:pointer;border-radius:2px}
+  .cta .arrow{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font-size:15px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:16px 0 14px}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:16px}
+  .stat b{display:block;font-family:var(--serif);font-size:36px;font-weight:500;line-height:1}
+  .stat span{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+  /* plan */
+  .plan{display:flex;align-items:center;gap:12px;margin-top:20px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .plan .dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;box-shadow:0 0 0 4px rgba(210,74,44,.14)}
+  .plan .t{flex:1}
+  .plan .t b{font-family:var(--serif);font-size:17px;font-weight:600;display:block}
+  .plan .t span{font-size:12px;color:var(--muted)}
+  .plan .go{color:var(--muted);font-size:18px}
+
+  /* decks */
+  .sec{margin-top:28px}
+  .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .sec-h b{font-family:var(--serif);font-size:19px;font-weight:600}
+  .sec-h a{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}
+  .deck{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .deck .ix{font-size:10px;color:var(--dim);letter-spacing:.1em;width:18px}
+  .deck .glyph{width:46px;height:46px;display:grid;place-items:center;font-family:var(--jp);font-size:22px;border:1px solid var(--line2);color:var(--bone);flex-shrink:0}
+  .deck.locked .glyph{color:var(--dim)}
+  .deck .info{flex:1;min-width:0}
+  .deck .name{display:flex;align-items:baseline;gap:8px}
+  .deck .name b{font-family:var(--serif);font-size:20px;font-weight:600}
+  .deck .name i{font-family:var(--jp);font-style:normal;font-size:11px;color:var(--dim)}
+  .deck .meta{font-size:11px;color:var(--muted);margin-top:3px}
+  .deck .meta b{color:var(--bone);font-weight:600}
+  .bar{height:1px;background:var(--line2);margin-top:8px;position:relative}
+  .bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--red);width:0%}
+  .deck.locked .meta{color:var(--dim)}
+  .deck.locked .lock{margin-left:auto;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);padding:4px 8px}
+
+  /* nav */
+  .nav{display:grid;grid-template-columns:repeat(5,1fr);margin-top:26px;border-top:1px solid var(--line);background:var(--bg2)}
+  .nav a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 0 18px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+  .nav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4}
+  .nav a.on{color:var(--bone)}
+  .nav a.on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--red);margin-top:1px}
+
+  /* study card */
+  .study{padding:22px}
+  .study-meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .study-meta b{color:var(--bone);font-weight:600}
+  .card-st{margin-top:22px;border:1px solid var(--line2);padding:38px 22px 30px;text-align:center;position:relative;background:var(--bg2)}
+  .card-st::before{content:"";position:absolute;top:14px;left:14px;width:14px;height:1px;background:var(--line2)}
+  .card-st::after{content:"";position:absolute;top:14px;left:14px;width:1px;height:14px;background:var(--line2)}
+  .prompt{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+  .kana{font-family:var(--jp);font-size:124px;line-height:1.1;font-weight:500;margin:14px 0 20px}
+  .field{width:100%;height:50px;border:none;border-bottom:1px solid var(--line2);background:transparent;color:var(--bone);font-family:var(--serif);font-size:24px;text-align:center;outline:none}
+  .field::placeholder{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .verify{margin-top:18px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 26px;border:1px solid var(--red);background:transparent;color:var(--red);font-family:var(--serif);font-size:18px;cursor:pointer}
+  .ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:24px;border:1px solid var(--line)}
+  .rate{padding:14px 4px;text-align:center;border-right:1px solid var(--line)}
+  .rate:last-child{border-right:none}
+  .rate b{display:block;font-family:var(--jp);font-size:14px;font-weight:500}
+  .rate span{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .rate em{display:block;font-style:normal;font-size:9px;color:var(--dim);margin-top:3px}
+  .rate.r1 b{color:#e68f7d}.rate.r2 b{color:#d9b45a}.rate.r3 b{color:#9bbcff}.rate.r4 b{color:#9fd0a8}
+</style>
+</head>
+<body>
+  <div class="label-out">Stile A — SUMI INK</div>
+
+  <!-- HOME -->
+  <div class="screen">
+    <div class="pad">
+      <div class="top">
+        <div class="brand">Fudatomo<small>ふだともの · Giapponese</small></div>
+        <div class="date">Giovedì 31 dic <span class="seal">踏</span></div>
+      </div>
+
+      <div class="greet">
+        <div class="kicker">Oggi · 今日</div>
+        <h1>Buonasera<em>.</em></h1>
+        <p>Continuiamo il tuo percorso in giapponese.</p>
+      </div>
+
+      <div class="enso">
+        <svg width="118" height="118" viewBox="0 0 118 118">
+          <circle cx="59" cy="59" r="48" fill="none" stroke="#2a2723" stroke-width="1.5"/>
+          <circle cx="59" cy="59" r="48" fill="none" stroke="#d24a2c" stroke-width="5" stroke-linecap="butt"
+            stroke-dasharray="241 302" transform="rotate(-90 59 59)"/>
+          <circle cx="59" cy="59" r="56" fill="none" stroke="#3a352e" stroke-width="1" stroke-dasharray="1 7"/>
+        </svg>
+        <div>
+          <div class="num">80<span>%</span></div>
+          <div class="txt" style="margin-top:6px">Capacità di apprendimento<br><b>Zona ottimale</b></div>
+        </div>
+      </div>
+
+      <button class="cta">Inizia lo studio <span class="arrow">→</span></button>
+
+      <div class="stats">
+        <div class="stat"><b>05</b><span>Carte oggi</span></div>
+        <div class="stat"><b>05</b><span>Nuove</span></div>
+        <div class="stat"><b>00</b><span>Ripetizioni</span></div>
+      </div>
+
+      <div class="plan">
+        <span class="dot"></span>
+        <span class="t"><b>Piano adattivo attivo</b><span>Capacità 80/100 · si adatta al tuo ritmo</span></span>
+        <span class="go">→</span>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><b>I tuoi mazzi</b><a href="#">Tutti →</a></div>
+        <div class="deck">
+          <span class="ix">01</span>
+          <span class="glyph">あ</span>
+          <span class="info">
+            <span class="name"><b>Hiragana</b><i>ひらがな</i></span>
+            <span class="meta"><b>0</b> apprese · <b>0</b> da ripetere · <b>0</b> mature</span>
+            <span class="bar"><i style="width:0%"></i></span>
+          </span>
+        </div>
+        <div class="deck locked">
+          <span class="ix">02</span>
+          <span class="glyph">ア</span>
+          <span class="info">
+            <span class="name"><b>Katakana</b><i>カタカナ</i></span>
+            <span class="meta">Completa i 46 Hiragana di base</span>
+          </span>
+          <span class="lock">Bloccato</span>
+        </div>
+        <div class="deck locked">
+          <span class="ix">03</span>
+          <span class="glyph">語</span>
+          <span class="info">
+            <span class="name"><b>Vocabolario</b><i>たんご</i></span>
+            <span class="meta">500 vocaboli · completa gli Hiragana</span>
+          </span>
+          <span class="lock">Bloccato</span>
+        </div>
+        <div class="deck locked">
+          <span class="ix">04</span>
+          <span class="glyph">文</span>
+          <span class="info">
+            <span class="name"><b>Grammatica</b><i>ぶんぽう</i></span>
+            <span class="meta">120 strutture · dopo 10 vocaboli</span>
+          </span>
+          <span class="lock">Bloccato</span>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Mazzi</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/></svg>Progressi</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Statistiche</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Impostazioni</a>
+    </nav>
+  </div>
+
+  <!-- STUDY -->
+  <div class="screen">
+    <div class="study">
+      <div class="study-meta"><span>Hiragana · <b>Nuova</b></span><span>3 / 5</span></div>
+      <div class="card-st">
+        <div class="prompt">Come si legge?</div>
+        <div class="kana">あ</div>
+        <input class="field" placeholder="Lettura in romaji" value="">
+        <button class="verify">Verifica →</button>
+      </div>
+      <div class="ratings">
+        <div class="rate r1"><b>また</b><span>Di nuovo</span><em>1 min</em></div>
+        <div class="rate r2"><b>むずかしい</b><span>Difficile</span><em>10 min</em></div>
+        <div class="rate r3"><b>いい</b><span>Bene</span><em>~4 g</em></div>
+        <div class="rate r4"><b>かんたん</b><span>Facile</span><em>~14 g</em></div>
+      </div>
+      <div style="text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:18px">1–4 per valutare · Invio per continuare</div>
+    </div>
+  </div>
+</body>
+</html>
