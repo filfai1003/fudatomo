@@ -288,6 +288,21 @@ export function HomeHero({ className = 'hero-scene' }: { className?: string }) {
   );
 }
 
+export function ProgressHero({ className = 'progress-hero-img' }: { className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <ToriiScene />;
+  return (
+    <img
+      className={className}
+      src="/art/progress-hero.webp"
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export type DeckCoverKind = 'hiragana' | 'katakana' | 'vocabolario' | 'grammatica';
 
 /**

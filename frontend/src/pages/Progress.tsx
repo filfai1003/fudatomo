@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { useStats } from '../hooks/useStats';
 import { DailyBars, HBar } from '../components/ui/ProgressRing';
-import { ToriiScene, DeckCover, type DeckCoverKind } from '../components/ui/Landscape';
+import { ProgressHero, DeckCover, type DeckCoverKind } from '../components/ui/Landscape';
 import { IconSparkle, IconFlame, IconInfo, IconBook, IconClock, IconLeaf, IconTarget } from '../components/ui/Icons';
 import { deckNames, formatDuration, formatPercent } from '../utils/format';
 
@@ -56,7 +56,7 @@ export function Progress() {
   return (
     <div className="page page-narrow">
       <header className="progress-header">
-        <ToriiScene />
+        <ProgressHero />
         <div className="ph-title">
           <span className="kicker">すすみ · Progressi</span>
           <h1>Progressi</h1>

@@ -2953,3 +2953,22 @@ img.hero-landscape {
 .home-page .topbar-brand .brand-text > span {
   text-shadow: 0 2px 12px rgba(10, 5, 12, 0.7);
 }
+
+/* Home: nessuna sfumatura in alto — l'immagine è piena dal bordo superiore
+   (solo la sfumatura inferiore verso la pagina) */
+.home-backdrop .hero-frame {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, rgba(0, 0, 0, 0.38) 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 56%, rgba(0, 0, 0, 0.38) 80%, transparent 100%);
+}
+
+
+/* Progressi: immagine reale dell'intestazione (fallback SVG ToriiScene) */
+.progress-header .progress-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
