@@ -228,8 +228,7 @@ export function DeckDetail() {
                   return (
                     <span
                       key={c.id}
-                      className={`chip ${st === 'new' ? '' : 'active'}`}
-                      style={{ minHeight: 34, padding: '4px 10px', opacity: st === 'new' ? 0.5 : 1 }}
+                      className={`chip combo ${st === 'new' ? 'locked' : 'active'}`}
                       title={`${c.front} · ${c.back} · ${stageLabels[st] ?? st}`}
                     >
                       <span className="jp">{c.front}</span>
@@ -254,7 +253,7 @@ export function DeckDetail() {
           placeholder={`Cerca in ${deck.name.toLowerCase()}…`}
           aria-label="Cerca carte"
         />
-        <div className="list" style={{ marginTop: 10 }}>
+        <div className="list card-list" style={{ marginTop: 10 }}>
           {visible.map((card) => {
             const extra = cardExtra(card);
             const st = stageOf(card);
@@ -308,9 +307,6 @@ export function DeckDetail() {
           </button>
         </div>
       )}
-      <div style={{ textAlign: 'center', marginTop: 12 }} className="jp muted">
-        {deckIcons[slug]}
-      </div>
     </div>
   );
 }

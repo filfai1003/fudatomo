@@ -11,7 +11,7 @@ const LEVELS = [
   { value: 'knows_hiragana', title: 'Conosco già gli Hiragana', desc: 'I 46 hiragana saranno segnati come già conosciuti e verificati più avanti.' },
   { value: 'knows_katakana', title: 'Conosco già i Katakana', desc: 'I 46 katakana saranno segnati come già conosciuti.' },
   { value: 'knows_both', title: 'Conosco entrambi', desc: 'Hiragana e katakana già conosciuti, verifiche programmate.' },
-  { value: 'knows_some_vocab', title: 'Conosco già alcuni vocaboli', desc: 'Sblocco i prerequisiti; il test facoltativo individua i vocaboli che conosci.' },
+  { value: 'knows_some_vocab', title: 'Conosco già alcuni vocaboli', desc: 'Hiragana e katakana già conosciuti, tutti i mazzi sbloccati; il test facoltativo individua i vocaboli che conosci.' },
   { value: 'advanced', title: 'Utente avanzato', desc: 'Sblocco tutti i prerequisiti e segno kana e vocaboli di base come già conosciuti.' },
 ];
 
@@ -117,9 +117,9 @@ export function Onboarding() {
         } catch {
           toast('Posizionamento non salvato; potrai ripeterlo dalle impostazioni.', 'info');
         }
-      } else {
-        markOnboardingDone();
       }
+      // anche dopo il test: senza questo si veniva rimandati all'inizio dell'onboarding
+      markOnboardingDone();
       navigate('/', { replace: true });
     } catch (e) {
       toast(e instanceof Error ? e.message : 'Errore', 'error');
@@ -286,7 +286,7 @@ export function Onboarding() {
               <IconClock size={20} style={{ color: 'var(--lavender)' }} />
               <strong>Tempo disponibile al giorno</strong>
             </div>
-            <div className="chip-list">
+            <div className="chip-grid-3">
               {[5, 10, 15, 30, 45, 60].map((m) => (
                 <button key={m} type="button" className={`chip ${minutes === m ? 'active' : ''}`} onClick={() => setMinutes(m)}>
                   {m} minuti

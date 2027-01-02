@@ -33,19 +33,35 @@ pub async fn placement_sample(
         out.extend(pool.into_iter().take(n));
     };
 
+    // Non si interroga su ciò che il livello scelto dichiara già conosciuto.
+    let knows_hira = matches!(
+        level,
+        Some("knows_hiragana" | "knows_both" | "knows_some_vocab" | "advanced")
+    );
+    let knows_kata = matches!(
+        level,
+        Some("knows_katakana" | "knows_both" | "knows_some_vocab" | "advanced")
+    );
+    // «Utente avanzato» ha già i vocaboli facili (difficoltà <= 2) segnati.
+    let vocab_difficulty = if level == Some("advanced") { 3..=4 } else { 1..=3 };
+
     let mut selected: Vec<Card> = Vec::new();
     let hira_n = if advanced { 6 } else { 8 };
     pick(
         Box::new(|c| c.kind == "kana" && c.tags == "base" && c.id.starts_with("hiragana-")),
-        hira_n,
+        if knows_hira { 0 } else { hira_n },
         &mut selected,
     );
     pick(
         Box::new(|c| c.kind == "kana" && c.tags == "base" && c.id.starts_with("katakana-")),
-        hira_n,
+        if knows_kata { 0 } else { hira_n },
         &mut selected,
     );
-    pick(Box::new(|c| c.kind == "vocab" && c.difficulty <= 3), 8, &mut selected);
+    pick(
+        Box::new(move |c| c.kind == "vocab" && vocab_difficulty.contains(&c.difficulty)),
+        8,
+        &mut selected,
+    );
     if advanced {
         pick(
             Box::new(|c| c.kind == "grammar" && c.difficulty <= 2),

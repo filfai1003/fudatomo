@@ -943,3 +943,35 @@ async fn cache_control_header_is_set() {
     let resp = app.clone().oneshot(req).await.unwrap();
     assert_eq!(resp.headers().get("cache-control").and_then(|v| v.to_str().ok()), Some("no-cache"));
 }
+
+#[tokio::test]
+async fn onboarding_levels_unlock_the_expected_decks() {
+    // (livello, mazzi aperti)
+    let cases: [(&str, &[&str]); 6] = [
+        ("absolute_beginner", &["hiragana"]),
+        ("knows_hiragana", &["hiragana", "katakana", "vocabolario"]),
+        ("knows_katakana", &["hiragana", "katakana"]),
+        ("knows_both", &["hiragana", "katakana", "vocabolario"]),
+        ("knows_some_vocab", &["hiragana", "katakana", "vocabolario", "grammatica"]),
+        ("advanced", &["hiragana", "katakana", "vocabolario", "grammatica"]),
+    ];
+    for (level, open) in cases {
+        let t = setup().await;
+        let (status, _) = t.post("/api/onboarding", json!({ "level": level })).await;
+        assert_eq!(status, StatusCode::OK, "{level}");
+        let (_, boot) = t.get("/api/bootstrap").await;
+        let unlocked: Vec<&str> = boot["decks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|d| d["unlocked"] == true)
+            .map(|d| d["slug"].as_str().unwrap())
+            .collect();
+        assert_eq!(unlocked, open, "{level}");
+        for d in boot["plan"]["budget"]["decks"].as_array().unwrap() {
+            if !open.contains(&d["slug"].as_str().unwrap()) {
+                assert_eq!(d["budget"], 0, "{level}: mazzo bloccato nel piano");
+            }
+        }
+    }
+}

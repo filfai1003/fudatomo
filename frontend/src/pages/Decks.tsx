@@ -16,6 +16,8 @@ export function Decks() {
   const [query, setQuery] = useState('');
   const budgets = new Map(boot.plan.budget.decks.map((d) => [d.slug, d]));
   const anyLocked = boot.decks.some((d) => !d.unlocked);
+  const hintKey = `fudatomo:hide-prereq-hint:${boot.user.id}`;
+  const [hintHidden, setHintHidden] = useState(() => localStorage.getItem(hintKey) === '1');
 
   const decks = useMemo(() => {
     return boot.decks.filter((d) => {
@@ -79,7 +81,7 @@ export function Decks() {
         ))}
       </div>
 
-      {anyLocked && !boot.settings.skip_prerequisites && filter !== 'locked' && (
+      {anyLocked && !hintHidden && !boot.settings.skip_prerequisites && filter !== 'locked' && (
         <div className="info-banner" style={{ marginTop: 12 }}>
           <IconLock size={18} />
           <div className="grow">
@@ -90,13 +92,25 @@ export function Decks() {
               </button>
             </div>
           </div>
+          <button
+            type="button"
+            className="banner-close"
+            aria-label="Nascondi avviso"
+            onClick={() => {
+              localStorage.setItem(hintKey, '1');
+              setHintHidden(true);
+            }}
+          >
+            <IconX size={18} />
+          </button>
         </div>
       )}
 
       <div className="deck-banners" style={{ marginTop: 14 }}>
         {decks.map((deck) => {
           const total = Math.max(1, deck.counts.base_cards || deck.counts.total_cards);
-          const learned = deck.counts.learned_new;
+          // include anche ciò che conoscevi già prima dell'app
+          const learned = Math.min(total, deck.counts.learned_new + deck.counts.known_existing + deck.counts.placement);
           const pct = Math.min(100, Math.round((learned / total) * 100));
           const b = budgets.get(deck.slug);
           const remainingNew = b ? Math.max(0, b.budget - (boot.plan.new_used_today[deck.slug] ?? 0)) : 0;
@@ -128,7 +142,7 @@ export function Decks() {
                   <>
                     <span className="banner-counts">
                       {learned} / {total}
-                      <small>· {deck.counts.due} da ripetere · {remainingNew} nuove oggi</small>
+                      <small>· {deck.counts.due} da ripetere · {remainingNew} {remainingNew === 1 ? 'nuova' : 'nuove'} oggi</small>
                     </span>
                     <span className="progress-bar" aria-hidden="true">
                       <span style={{ width: `${pct}%` }} />

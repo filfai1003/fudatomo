@@ -66,6 +66,13 @@ pub async fn compute_deck_summaries(
         })
         .count();
 
+    // Chi dichiara di conoscere già i katakana deve poter aprire il loro mazzo.
+    let kata_base_learned = all_cards
+        .iter()
+        .filter(|c| c.kind == "kana" && c.tags == "base" && c.id.starts_with("katakana-"))
+        .filter(|c| card_learned.contains(c.id.as_str()))
+        .count();
+
     let level = OnboardingLevel::from_str(onboarding_level);
     let skip = settings.skip_prerequisites || level.implies_prerequisites();
 
@@ -167,7 +174,8 @@ pub async fn compute_deck_summaries(
 
         let unlocked = match deck.slug.as_str() {
             "hiragana" => true,
-            "katakana" | "vocabolario" => skip || hira_base_learned >= 46,
+            "katakana" => skip || hira_base_learned >= 46 || kata_base_learned >= 46,
+            "vocabolario" => skip || hira_base_learned >= 46,
             "grammatica" => skip || vocab_learned >= 10,
             _ => true,
         };

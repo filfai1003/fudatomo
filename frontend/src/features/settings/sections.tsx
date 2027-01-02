@@ -230,7 +230,7 @@ export function StudioSection() {
             <Toggle checked={settings.writing_enabled} onChange={(v) => updateSettings({ writing_enabled: v })} label="Pratica di scrittura" />
           </Row>
           <div style={{ paddingTop: 12 }}>
-            <div className="label" style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--ink-2)', marginBottom: 8, fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <div className="label" style={{ marginBottom: 8 }}>
               Mazzi con scrittura attiva
             </div>
             <div className="chip-list">
@@ -266,7 +266,7 @@ export function CaricoSection() {
     <>
       <div className="card stack">
         <div>
-          <div className="label" style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--ink-2)', marginBottom: 10, fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div className="label" style={{ marginBottom: 10 }}>
             Nuove carte al giorno (base, prima dell’adattamento)
           </div>
           <div className="number-grid">
@@ -299,10 +299,10 @@ export function CaricoSection() {
         </div>
 
         <div>
-          <div className="label" style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--ink-2)', marginBottom: 8, fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div className="label" style={{ marginBottom: 8 }}>
             Tempo disponibile al giorno
           </div>
-          <div className="chip-list" role="radiogroup" aria-label="Tempo disponibile al giorno">
+          <div className="chip-grid-3" role="radiogroup" aria-label="Tempo disponibile al giorno">
             {[5, 10, 15, 30, 45, 60].map((m) => (
               <button
                 key={m}
@@ -502,7 +502,7 @@ export function BackupSection() {
         Esporta tutti i dati personali (progressi, storico delle ripetizioni, sessioni, impostazioni) in un file JSON.
         Il ripristino è idempotente: le revisioni già presenti non vengono duplicate.
       </p>
-      <div className="row wrap">
+      <div className="action-row">
         <button className="btn btn-outline btn-sm" onClick={() => void downloadBackup()}>
           <IconDownload size={16} /> Esporta backup
         </button>

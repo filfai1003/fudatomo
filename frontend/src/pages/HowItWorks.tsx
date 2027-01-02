@@ -5,10 +5,10 @@ import { Disclosure } from '../components/ui/Disclosure';
 import { IconInfo, IconLeaf, IconSparkle, IconShield, IconBrain } from '../components/ui/Icons';
 
 const BANDS = [
+  { range: 'Sopra 90', label: 'Margine disponibile', desc: 'Aumento solo dopo più giorni consecutivi in fascia alta, max +1 carta/giorno per mazzo.', cls: 'badge-sage' },
   { range: '75–90', label: 'Carico ottimale', desc: 'Prestazioni buone e carico sostenibile: le nuove carte restano stabili.', cls: 'badge-lavender' },
   { range: '40–74', label: 'Carico moderato', desc: 'Il carico inizia a pesare: nuove carte ridotte leggermente.', cls: 'badge-amber' },
   { range: 'Sotto 40', label: 'Possibile sovraccarico', desc: 'Priorità alle ripetizioni e nuove carte fino al 50% in meno.', cls: 'badge-danger' },
-  { range: 'Sopra 90', label: 'Margine disponibile', desc: 'Aumento solo dopo più giorni consecutivi in fascia alta, max +1 carta/giorno per mazzo.', cls: 'badge-sage' },
 ];
 
 const STATE_TEXT: Record<string, string> = {

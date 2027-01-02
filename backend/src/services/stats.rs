@@ -8,8 +8,9 @@ use crate::dto::stats::{
 use crate::engines::load::{self, BudgetPlan, CapacityInput, CapacityResult, DayMode};
 use crate::engines::memory::{display_stage, CardState};
 use crate::error::ApiResult;
-use crate::models::{Card, CardProgress, ReviewHistory, ScheduledBreak, UserSettings};
-use crate::repositories::{breaks, cards, decks, metrics, plans, progress, review_history};
+use crate::models::{Card, CardProgress, NewCardOverrides, ReviewHistory, ScheduledBreak, UserSettings};
+use crate::repositories::{breaks, cards, decks, metrics, plans, progress, review_history, users};
+use crate::services::deck::compute_deck_summaries;
 use crate::services::MATURE_DAYS;
 use std::collections::{HashMap, HashSet};
 
@@ -129,6 +130,34 @@ pub fn day_string(now: i64) -> String {
     date_from_ms(now)
 }
 
+/// Nuove carte giornaliere dei soli mazzi aperti: un mazzo bloccato non deve
+/// comparire nel piano né nel carico stimato.
+async fn open_deck_budgets(
+    pool: &Pool,
+    user_id: &str,
+    settings: &UserSettings,
+    now: i64,
+) -> ApiResult<NewCardOverrides> {
+    let level = users::find_by_id(pool, user_id)
+        .await?
+        .map(|u| u.onboarding_level)
+        .unwrap_or_default();
+    let mut budgets = settings.new_cards_per_day.clone();
+    for deck in compute_deck_summaries(pool, user_id, settings, &level, now).await? {
+        if deck.unlocked {
+            continue;
+        }
+        match deck.slug.as_str() {
+            "hiragana" => budgets.hiragana = 0,
+            "katakana" => budgets.katakana = 0,
+            "vocabolario" => budgets.vocabolario = 0,
+            "grammatica" => budgets.grammatica = 0,
+            _ => {}
+        }
+    }
+    Ok(budgets)
+}
+
 /// Piano giornaliero corrente e CapacityResult.
 pub async fn compute_plan_for_today(
     pool: &Pool,
@@ -163,7 +192,7 @@ pub async fn compute_plan_for_today(
         }
     };
 
-    let base_budgets = settings.new_cards_per_day.clone();
+    let base_budgets = open_deck_budgets(pool, user_id, settings, now).await?;
     let base_total = base_budgets.hiragana
         + base_budgets.katakana
         + base_budgets.vocabolario
@@ -552,6 +581,7 @@ pub async fn plan_report(
     };
 
     let today = chrono::Utc::now().date_naive();
+    let base_budgets = open_deck_budgets(pool, user_id, &settings, now).await?;
     let mut day_list = Vec::new();
     for offset in 0..days {
         let date = today + chrono::Duration::days(offset as i64);
@@ -588,7 +618,7 @@ pub async fn plan_report(
                 _ => load::DayMode::Standard,
             };
             let b = load::compute_budget(
-                &settings.new_cards_per_day,
+                &base_budgets,
                 capacity.capacity,
                 &[],
                 dm,

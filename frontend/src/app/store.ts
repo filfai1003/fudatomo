@@ -204,6 +204,19 @@ export const useStore = create<AppState>()((set, get) => ({
       if (outbox.length > 0) get().syncNow(true);
     } catch (e) {
       const cached = await readCachedBootstrap();
+      // Accesso ospite non più riconosciuto (es. database ricreato): non c'è una
+      // password con cui rientrare, quindi si riparte con un nuovo ospite. La coda
+      // offline resta intatta; gli account registrati non vengono toccati.
+      if (e instanceof ApiError && e.status === 401 && (!cached || cached.user.is_guest)) {
+        api.setToken(null);
+        await saveLocalSession(null);
+        const fresh = await api.authGuest().catch(() => null);
+        if (fresh) {
+          api.setToken(fresh.token);
+          await get().init(true);
+          return;
+        }
+      }
       const local = await getLocalSession();
       set({
         boot: cached,

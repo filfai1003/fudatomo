@@ -20,7 +20,7 @@ import {
   IconInfo,
   IconGear,
 } from '../components/ui/Icons';
-import type { Card, KanaDiagnosis, QueueItem, ReviewOutcome, SessionView, WritingResult } from '../types';
+import type { Card, KanaDiagnosis, QueueItem, SessionView, WritingResult } from '../types';
 
 function isKanaKind(kind: string) {
   return kind === 'kana' || kind === 'kana_combination';
@@ -47,7 +47,9 @@ export function Study() {
 
   // ---- Stato di configurazione sessione ----
   const [selectedDecks, setSelectedDecks] = useState<string[]>(initialDecks.filter((s) => unlocked.some((d) => d.slug === s)));
-  const [mode, setMode] = useState<'standard' | 'light' | 'intensive' | 'limited'>('standard');
+  const [mode, setMode] = useState<'standard' | 'light' | 'intensive' | 'limited'>(
+    (boot.settings.session_mode as 'standard' | 'light' | 'intensive' | 'limited') || 'standard',
+  );
   const [timeLimit, setTimeLimit] = useState(boot.settings.daily_minutes);
   const [includeEarly, setIncludeEarly] = useState(false);
   const [freeMode, setFreeMode] = useState(false);
@@ -64,7 +66,6 @@ export function Study() {
   const [inputError, setInputError] = useState<string | null>(null);
   const [writingResult, setWritingResult] = useState<WritingResult | null>(null);
   const [kanaDiag, setKanaDiag] = useState<KanaDiagnosis | null>(null);
-  const [lastOutcome, setLastOutcome] = useState<ReviewOutcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const cardStartRef = useRef<number>(Date.now());
@@ -122,7 +123,6 @@ export function Study() {
         free_mode: freeMode,
         resume: false,
       });
-      setLastOutcome(null);
     } catch (e) {
       toast(e instanceof Error ? e.message : 'Impossibile avviare la sessione', 'error');
     } finally {
@@ -143,7 +143,10 @@ export function Study() {
         const outcome = await answer(rating, elapsed, {
           writingInput: writingResult ? input : undefined,
         });
-        if (outcome) setLastOutcome(outcome);
+        // nessuna schermata intermedia: si passa subito alla carta successiva
+        if (outcome && outcome.rating_applied !== outcome.rating) {
+          toast('Valutazione limitata a «Difficile»: il significato è riconosciuto, la scrittura no.', 'info');
+        }
       } catch (e) {
         toast(e instanceof Error ? e.message : 'Errore nel salvataggio della risposta', 'error');
       } finally {
@@ -190,19 +193,53 @@ export function Study() {
     }
   }, [card, current, input, checkWriting, toast]);
 
+  // Si entra e si studia: la sessione parte (o riprende) da sola. La schermata di
+  // configurazione compare solo se non c'è nulla da studiare o l'avvio fallisce.
+  const [booting, setBooting] = useState(true);
+  const autoStarted = useRef(false);
+  const autoStart = useCallback(async () => {
+    setBooting(true);
+    try {
+      const existing = useStore.getState().session;
+      if (existing?.status === 'paused') {
+        await resumeSession();
+        return;
+      }
+      if (existing && existing.status === 'active' && existing.current) return;
+      if (existing) await finishSession();
+      if (selectedDecks.length === 0) return;
+      const started = await startSession({
+        deck_slugs: selectedDecks,
+        mode,
+        time_limit_minutes: mode === 'limited' ? timeLimit : undefined,
+        include_early: false,
+        new_extra: 0,
+        free_mode: false,
+      });
+      if (!started.current && started.answered === 0) await abandonSession();
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Impossibile avviare la sessione', 'error');
+    } finally {
+      setBooting(false);
+    }
+  }, [selectedDecks, mode, timeLimit, startSession, resumeSession, finishSession, abandonSession, toast]);
+
+  useEffect(() => {
+    if (autoStarted.current) return;
+    autoStarted.current = true;
+    void autoStart();
+  }, [autoStart]);
+
+  const pauseAndLeave = async () => {
+    await pauseSession();
+    navigate('/');
+  };
+
   // Scorciatoie da tastiera
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
-      if (lastOutcome) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setLastOutcome(null);
-          cardStartRef.current = Date.now();
-        }
-        return;
-      }
       if (!session || session.status !== 'active' || !current) return;
       if (typing) {
         if (e.key === 'Enter') {
@@ -225,9 +262,17 @@ export function Study() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [lastOutcome, session, current, reveal, verifyKana, verifyWriting, writingEnabledForCard, doAnswer]);
+  }, [session, current, reveal, verifyKana, verifyWriting, writingEnabledForCard, doAnswer]);
 
   // ---------------- RENDER ----------------
+
+  if (booting) {
+    return (
+      <div className="study" style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <div className="spinner" role="status" aria-label="Preparazione della sessione" />
+      </div>
+    );
+  }
 
   // 1. Nessuna sessione: configurazione
   if (!session) {
@@ -384,7 +429,7 @@ export function Study() {
   }
 
   // 3. Sessione completata: riepilogo
-  if (session.status === 'completed' || (!current && !lastOutcome)) {
+  if (session.status === 'completed' || !current) {
     const results = session.state.results ?? [];
     const correct = results.filter((r) => r.correct).length;
     const totalMs = results.reduce((s, r) => s + (r.elapsed_ms || 0), 0);
@@ -444,10 +489,7 @@ export function Study() {
         <button
           className="btn btn-outline btn-block"
           style={{ marginTop: 8 }}
-          onClick={async () => {
-            await finishSession();
-            setLastOutcome(null);
-          }}
+          onClick={() => void autoStart()}
         >
           Nuova sessione
         </button>
@@ -463,103 +505,6 @@ export function Study() {
           <p>Nessuna carta disponibile per questa sessione.</p>
           <button className="btn btn-primary" onClick={() => finishSession().then(() => navigate('/'))}>Torna alla Home</button>
         </div>
-      </div>
-    );
-  }
-
-  // 4. Feedback dopo la risposta
-  if (lastOutcome) {
-    const o = lastOutcome;
-    const good = o.rating_applied >= 3;
-    const isFinished = !session.current || session.status === 'completed';
-    return (
-      <div className="study">
-        <div className="study-top">
-          <div className="study-progress">
-            <span style={{ width: `${progressPct}%` }} />
-          </div>
-          <span className="tiny">{session.remaining} rimaste</span>
-        </div>
-        <div className="study-card" style={{ minHeight: 220 }}>
-          <CardScene />
-          <div className={`badge ${good ? 'badge-sage' : 'badge-amber'}`}>
-            {good ? <IconCheck size={15} /> : <IconRefresh size={15} />} {ratingLabels[o.rating]?.label ?? ''} ·{' '}
-            {o.direction !== 'default' ? directionLabels[o.direction] : 'Risposta'}
-          </div>
-          <div className="answer-big jp">{card.front}</div>
-          {card.kind === 'vocab' && card.reading && card.reading !== card.front && <div className="vocab-reading">{card.reading}</div>}
-          {card.kind === 'vocab' && <p className="muted">{card.back}</p>}
-          {card.kind === 'grammar' && <p className="muted">{card.back}</p>}
-          {o.known_word.known_before && (
-            <span className="badge badge-pink">
-              <IconSparkle size={14} /> Già conosciuta
-            </span>
-          )}
-          {current.is_extra && <span className="badge badge-amber">Extra</span>}
-          {current.was_early && <span className="badge badge-lavender">Studio anticipato</span>}
-        </div>
-
-        <div className={`feedback-panel ${good ? 'correct' : 'wrong'}`}>
-          <div className="feedback-title">
-            {good ? <IconCheck size={18} style={{ color: 'var(--sage)' }} /> : <IconRefresh size={18} style={{ color: 'var(--amber)' }} />}
-            {o.rating_applied !== o.rating
-              ? 'Valutazione limitata a «Difficile»: il significato è riconosciuto, la scrittura no'
-              : good
-                ? 'Risposta registrata'
-                : 'Carta ripresentata più avanti'}
-          </div>
-          <p>{o.explanation_it}</p>
-          {o.writing && (
-            <div className="card-soft" style={{ marginTop: 10 }}>
-              <div className="row wrap">
-                <span className="badge badge-lavender">La tua risposta</span>
-                <span className="jp">{o.writing.normalized_input || '—'}</span>
-                <span className="badge badge-sage">Corretta</span>
-                <span className="jp">{o.writing.expected}</span>
-              </div>
-              {!o.writing.correct && (
-                <div style={{ marginTop: 8 }}>
-                  {o.writing.error_labels.length > 0 && (
-                    <div className="row wrap" style={{ marginBottom: 6 }}>
-                      {o.writing.error_labels.map((l) => (
-                        <span key={l} className="badge badge-danger">{l}</span>
-                      ))}
-                    </div>
-                  )}
-                  {o.writing.diff.missing.length > 0 && <p className="tiny">Mancano: <span className="jp">{o.writing.diff.missing.join(' ')}</span></p>}
-                  {o.writing.diff.extra.length > 0 && <p className="tiny">In più: <span className="jp">{o.writing.diff.extra.join(' ')}</span></p>}
-                  {o.writing.diff.wrong.length > 0 && (
-                    <p className="tiny">
-                      Errati: {o.writing.diff.wrong.map((w, i) => (
-                        <span key={i}>
-                          {i > 0 && ', '}
-                          <span className="jp">«{w.got}» invece di «{w.expected}»</span>
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                  <p className="tiny" style={{ marginTop: 6 }}>
-                    Il significato resta riconosciuto: un errore di scrittura non azzera la conoscenza del significato.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="study-footer">
-          <button
-            className="btn btn-primary btn-lg btn-block"
-            onClick={() => {
-              setLastOutcome(null);
-              cardStartRef.current = Date.now();
-            }}
-            autoFocus
-          >
-            {isFinished ? 'Vedi il riepilogo' : 'Continua'} <span aria-hidden="true">→</span>
-          </button>
-        </div>
-        <p className="tiny" style={{ textAlign: 'center', marginTop: 6 }}>Premi Invio per continuare</p>
       </div>
     );
   }
@@ -586,7 +531,7 @@ export function Study() {
   return (
     <div className="study">
       <div className="study-top">
-        <button className="icon-btn" onClick={() => pauseSession()} aria-label="Metti in pausa">
+        <button className="icon-btn" onClick={() => void pauseAndLeave()} aria-label="Metti in pausa">
           <IconArrowLeft size={20} />
         </button>
         <div className="study-title">
@@ -709,7 +654,7 @@ export function Study() {
                     style={{ fontFamily: 'var(--font-sans)', fontSize: '1.15rem' }}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Scrivi la lettura in romaji…"
+                    placeholder="Lettura in romaji…"
                     autoCapitalize="none"
                     autoCorrect="off"
                     spellCheck={false}
@@ -719,7 +664,7 @@ export function Study() {
                     Verifica
                   </button>
                 </div>
-                {inputError && <p className="tiny" style={{ color: 'var(--danger)' }}>{inputError}</p>}
+                {inputError && <p className="input-error">{inputError}</p>}
                 <button className="btn btn-ghost btn-sm" onClick={() => setReveal(true)}>
                   Mostra risposta
                 </button>
@@ -766,7 +711,7 @@ export function Study() {
                         Verifica
                       </button>
                     </div>
-                    {inputError && <p className="tiny" style={{ color: 'var(--danger)' }}>{inputError}</p>}
+                    {inputError && <p className="input-error">{inputError}</p>}
                     <div className="row" style={{ justifyContent: 'center', gap: 8 }}>
                       <span className="tiny">Puoi scrivere in kana o in romaji; anche col kanji se lo conosci.</span>
                     </div>
@@ -858,11 +803,11 @@ export function Study() {
               <div className="answer-panel">
                 <div className="answer-big" style={{ fontSize: '1.25rem' }}>{card.back}</div>
                 {rules.length > 0 && (
-                  <div className="card-soft">
+                  <div className="example-box">
                     <strong style={{ fontSize: '0.9rem' }}>Regole</strong>
                     <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
                       {rules.map((r, i) => (
-                        <li key={i} style={{ fontSize: '0.9rem', color: 'var(--text-2)' }}>{r}</li>
+                        <li key={i} style={{ fontSize: '0.9rem' }}>{r}</li>
                       ))}
                     </ul>
                   </div>
@@ -945,7 +890,6 @@ export function Study() {
                 onClick={async () => {
                   setConfirmEnd(false);
                   await finishSession();
-                  setLastOutcome(null);
                 }}
               >
                 Termina ora

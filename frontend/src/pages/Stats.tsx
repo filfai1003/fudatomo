@@ -133,7 +133,7 @@ export function Stats() {
           <div className="card" style={{ marginTop: 14 }}>
             <div className="row-between" style={{ marginBottom: 10 }}>
               <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Distribuzione delle valutazioni</strong>
-              {ratings && <span className="tiny">{ratingTotal} risposte</span>}
+              {ratings && <span className="tiny">{ratings.again + ratings.hard + ratings.good + ratings.easy} risposte</span>}
             </div>
             {ratings ? (
               <div className="hbar-list">
@@ -171,7 +171,7 @@ export function Stats() {
               <div className="card" style={{ marginTop: 14 }}>
                 <div className="row-between" style={{ marginBottom: 8 }}>
                   <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Learning Capacity nel tempo</strong>
-                  <span className="tiny">{metrics.length} giorni</span>
+                  <span className="tiny">{metrics.length} {metrics.length === 1 ? 'giorno' : 'giorni'}</span>
                 </div>
                 <DailyBars data={capacitySeries} valueKey="reviews" label="Learning Capacity per giorno" />
               </div>

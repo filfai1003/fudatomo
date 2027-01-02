@@ -69,7 +69,7 @@ export function Home() {
           <strong>{hasActive ? 'Riprendi ora' : 'Studia ora'}</strong>
           <span className="line">
             {hasActive
-              ? `${session!.remaining} carte rimaste · ${session!.answered} completate`
+              ? `${session!.remaining} ${session!.remaining === 1 ? 'carta rimasta' : 'carte rimaste'} · ${session!.answered} ${session!.answered === 1 ? 'completata' : 'completate'}`
               : cardsToday === 0
                 ? 'Nessuna carta in scadenza oggi'
                 : `${cardsToday} ${cardsToday === 1 ? 'carta da ripassare' : 'carte da ripassare'}`}
@@ -143,7 +143,8 @@ export function Home() {
         <div className="deck-grid">
           {boot.decks.map((deck) => {
             const total = Math.max(1, deck.counts.base_cards || deck.counts.total_cards);
-            const learned = deck.counts.learned_new;
+            // include anche ciò che conoscevi già prima dell'app
+            const learned = Math.min(total, deck.counts.learned_new + deck.counts.known_existing + deck.counts.placement);
             const pct = Math.min(100, Math.round((learned / total) * 100));
             const kind = (['hiragana', 'katakana', 'vocabolario', 'grammatica'].includes(deck.slug)
               ? deck.slug
@@ -171,7 +172,7 @@ export function Home() {
                       </span>
                     </>
                   ) : (
-                    <span className="reason">{deck.unlock_reason}</span>
+                    <span className="reason">Bloccato</span>
                   )}
                 </span>
               </Link>
