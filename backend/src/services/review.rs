@@ -123,9 +123,9 @@ pub async fn apply_review(
             // Un errore ortografico non azzera il significato: massimo "Difficile".
             effective_rating = effective_rating.min(memory::HARD);
         }
-        let attempt_id = uuid::Uuid::new_v4().to_string();
+        // Stesso id della revisione: «Annulla» può rimuovere entrambi.
         let attempt = WritingAttempt {
-            id: attempt_id,
+            id: op_id.clone(),
             user_id: user_id.to_string(),
             card_id: card.id.clone(),
             direction: direction.clone(),

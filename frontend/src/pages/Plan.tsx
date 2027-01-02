@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { onRovingKey } from '../utils/rovingKeys';
 import { useStore } from '../app/store';
 import { usePlan } from '../hooks/usePlan';
 import * as api from '../api';
@@ -88,8 +89,14 @@ export function Plan() {
   }
 
   async function removeBreak(id: string) {
+    const removed = boot.breaks.find((b) => b.id === id);
     try {
       await api.deleteBreak(id);
+      if (removed) {
+        toast('Giornata speciale eliminata.', 'success', {
+          action: { label: 'Annulla', run: () => void addBreak(removed.starts_on, removed.ends_on, removed.kind, removed.note ?? '') },
+        });
+      }
       await refreshBootstrap();
       await load();
     } catch (e) {
@@ -163,7 +170,7 @@ export function Plan() {
               <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Prossimi 7 giorni</strong>
               <span className="tiny">tocca un giorno</span>
             </div>
-            <div className="week-strip" role="tablist" aria-label="Seleziona un giorno">
+            <div className="week-strip" role="tablist" onKeyDown={onRovingKey} aria-label="Seleziona un giorno">
               {days.map((d) => {
                 const newTotal = Object.values(d.new_budget).reduce((a, b) => a + b, 0);
                 const h = Math.max(8, Math.round((d.load_minutes / maxLoad) * 100));
@@ -172,7 +179,7 @@ export function Plan() {
                     key={d.date}
                     type="button"
                     role="tab"
-                    aria-selected={d.date === selectedDate}
+                    aria-selected={d.date === selectedDate} tabIndex={d.date === selectedDate ? 0 : -1}
                     data-mode={d.day_mode}
                     className={`week-day ${d.date === selectedDate ? 'active' : ''} ${d.date === today ? 'today' : ''}`}
                     onClick={() => setSelected(d.date)}
@@ -188,6 +195,10 @@ export function Plan() {
                 );
               })}
             </div>
+
+            <p className="tiny" style={{ marginTop: 8 }}>
+              Altezza della barra: carico del giorno. Un pallino segnala una giornata speciale, descritta qui sotto quando la selezioni.
+            </p>
 
             {day && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
@@ -246,7 +257,10 @@ export function Plan() {
                 <div className="row" style={{ alignItems: 'flex-end', gap: 10 }}>
                   <div className="field grow" style={{ marginBottom: 0 }}>
                     <label htmlFor="break-start">Dal</label>
-                    <input id="break-start" type="date" className="input" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} />
+                    <input id="break-start" type="date" className="input" value={startsOn} min={today} onChange={(e) => {
+                      setStartsOn(e.target.value);
+                      if (endsOn < e.target.value) setEndsOn(e.target.value);
+                    }} />
                   </div>
                   <div className="field grow" style={{ marginBottom: 0 }}>
                     <label htmlFor="break-end">Al</label>
@@ -257,7 +271,7 @@ export function Plan() {
                   <label htmlFor="break-note">Nota (facoltativa)</label>
                   <input id="break-note" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Es. viaggio, esami, riposo…" maxLength={160} />
                 </div>
-                <button className="btn btn-primary" onClick={() => addBreak(startsOn, endsOn < startsOn ? startsOn : endsOn, kind, note)}>
+                <button className="btn btn-primary" disabled={!startsOn || !endsOn} onClick={() => addBreak(startsOn, endsOn < startsOn ? startsOn : endsOn, kind, note)}>
                   <IconPlus size={18} /> Aggiungi al piano
                 </button>
                 <p className="tiny">

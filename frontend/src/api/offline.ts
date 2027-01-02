@@ -1,5 +1,5 @@
 import { get, set, del } from 'idb-keyval';
-import type { Bootstrap, QueueItem, SessionResultSummary, SyncOperation } from '../types';
+import type { Bootstrap, CardProgress, QueueItem, SessionResultSummary, SyncOperation } from '../types';
 
 const BOOT_KEY = 'fudatomo:bootstrap-cache';
 const OUTBOX_KEY = 'fudatomo:outbox';
@@ -21,6 +21,19 @@ export interface LocalSessionState {
   plan: Record<string, unknown>;
   version: number;
   updated_at: number;
+  /** Fotografia precedente all'ultima risposta offline (un solo livello di «Annulla»). */
+  undo?: LocalUndo;
+}
+
+export interface LocalUndo {
+  op_id: string;
+  card_id: string;
+  direction: string;
+  progress: CardProgress | null;
+  queue: QueueItem[];
+  new_used: Record<string, number>;
+  answered: number;
+  results: number;
 }
 
 async function safeGet<T>(key: string): Promise<T | undefined> {

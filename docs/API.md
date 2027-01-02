@@ -27,6 +27,7 @@ Risposta 200:
 Body: `{ "email": "mario@example.com", "password": "almeno8caratteri", "display_name": "Mario", "device_id": "uuid?" }`
 Risposta 200: `{ "token": "…", "user": { "id", "email", "display_name", "is_guest": 0, "onboarding_level", "mother_tongue", "created_at" } }`
 Errori: 400 (email/password non validi), 409 (email già registrata).
+Con `Authorization: Bearer <token di un ospite>` l’account ospite diventa registrato e conserva id, progressi e impostazioni; il token ospite viene revocato.
 
 ### `POST /api/auth/login`
 Body: `{ "email", "password", "device_id"? }` → 200 `{ token, user }`; 401 se credenziali errate.
@@ -178,6 +179,9 @@ Risposta 200:
   "budget_refund", "writing": WritingResult | null, "conflict", "progress_version", "explanation_it" }
 ```
 `WritingResult`: `{ correct, normalized_input, converted_kana, expected, error_types, error_labels, diff: { missing, extra, wrong:[{expected,got}] }, orthographic_only, semantic_preserved, matched_variant, explanation_it }`.
+
+### `POST /api/sessions/{id}/undo`
+Annulla l’ultima risposta (un solo livello): ripristina progressi, storico, tentativo di scrittura e coda, e restituisce `SessionView`. 409 se non c’è nulla da annullare, se la sessione è stata chiusa o se la carta è stata ripassata altrove.
 
 ### `POST /api/sessions/{id}/pause` · `/resume` · `/finish` · `/abandon`
 Cambiano lo stato della sessione (`paused`, `active`, `completed`, `abandoned`) e restituiscono `SessionView`. I progressi già risposti restano salvati.

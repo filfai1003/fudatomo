@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { onRovingKey } from '../utils/rovingKeys';
 import { useStats } from '../hooks/useStats';
 import { DailyBars, HBar } from '../components/ui/ProgressRing';
 import { Disclosure } from '../components/ui/Disclosure';
@@ -17,6 +18,7 @@ export function Stats() {
   const [tab, setTab] = useState<Tab>('overview');
 
   const s = stats?.summary;
+  const hasData = !!s && s.total_reviews > 0;
   const ratings = stats?.ratings;
   const ratingTotal = ratings ? Math.max(1, ratings.again + ratings.hard + ratings.good + ratings.easy) : 1;
   const diffs = stats?.difficulty_distribution ?? [];
@@ -46,7 +48,7 @@ export function Stats() {
         </div>
       )}
 
-      <div className="seg-tabs" role="tablist" aria-label="Sezioni delle statistiche">
+      <div className="seg-tabs" role="tablist" onKeyDown={onRovingKey} aria-label="Sezioni delle statistiche">
         {(
           [
             ['overview', 'Panoramica'],
@@ -54,7 +56,7 @@ export function Stats() {
             ['evolution', 'Evoluzione'],
           ] as const
         ).map(([v, label]) => (
-          <button key={v} type="button" role="tab" aria-selected={tab === v} className={`seg-tab ${tab === v ? 'active' : ''}`} onClick={() => setTab(v)}>
+          <button key={v} type="button" role="tab" aria-selected={tab === v} tabIndex={tab === v ? 0 : -1} className={`seg-tab ${tab === v ? 'active' : ''}`} onClick={() => setTab(v)}>
             {label}
           </button>
         ))}
@@ -68,7 +70,7 @@ export function Stats() {
                 <IconTarget size={19} />
               </span>
               <span className="grow">
-                <span className="num">{s ? formatPercent(s.accuracy) : '—'}</span>
+                <span className="num">{hasData ? formatPercent(s!.accuracy) : '—'}</span>
                 <span className="lbl">Accuratezza{s ? ` · ${s.total_reviews} ripetizioni` : ''}</span>
               </span>
             </div>
@@ -77,8 +79,8 @@ export function Stats() {
                 <IconShield size={19} />
               </span>
               <span className="grow">
-                <span className="num">{s ? formatPercent(s.retention) : '—'}</span>
-                <span className="lbl">Ritenzione in fase di ripasso</span>
+                <span className="num">{hasData ? formatPercent(s!.retention) : '—'}</span>
+                <span className="lbl">Ritenzione: quanto ricordi al ripasso</span>
               </span>
             </div>
             <div className="stat-row">
@@ -95,8 +97,8 @@ export function Stats() {
                 <IconLeaf size={19} />
               </span>
               <span className="grow">
-                <span className="num">{s ? `${s.avg_stability.toFixed(1).replace('.', ',')} g` : '—'}</span>
-                <span className="lbl">Stabilità media dei ricordi</span>
+                <span className="num">{hasData ? `${s!.avg_stability.toFixed(1).replace('.', ',')} giorni` : '—'}</span>
+                <span className="lbl">Stabilità: quanto dura in media un ricordo</span>
               </span>
             </div>
           </div>
@@ -170,10 +172,10 @@ export function Stats() {
             <>
               <div className="card" style={{ marginTop: 14 }}>
                 <div className="row-between" style={{ marginBottom: 8 }}>
-                  <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Learning Capacity nel tempo</strong>
+                  <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Capacità di apprendimento nel tempo</strong>
                   <span className="tiny">{metrics.length} {metrics.length === 1 ? 'giorno' : 'giorni'}</span>
                 </div>
-                <DailyBars data={capacitySeries} valueKey="reviews" label="Learning Capacity per giorno" />
+                <DailyBars data={capacitySeries} valueKey="reviews" label="Capacità di apprendimento per giorno" />
               </div>
               <div style={{ marginTop: 12 }}>
                 <Disclosure title="Accuratezza e ritenzione" subtitle="Andamento giornaliero negli ultimi giorni registrati">

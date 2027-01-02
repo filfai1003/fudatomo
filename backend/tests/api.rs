@@ -975,3 +975,174 @@ async fn onboarding_levels_unlock_the_expected_decks() {
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// Annulla ultima risposta
+// ---------------------------------------------------------------------------
+
+async fn count(t: &TestApp, table: &str) -> i64 {
+    let (n,): (i64,) = sqlx::query_as(&format!("SELECT COUNT(*) FROM {table}")).fetch_one(&t.pool).await.unwrap();
+    n
+}
+
+async fn put_settings(t: &TestApp, patch: Value) {
+    let (_, mut s) = t.get("/api/settings").await;
+    for (k, v) in patch.as_object().unwrap() {
+        s[k] = v.clone();
+    }
+    let (status, body) = raw_request(&t.app, Method::PUT, "/api/settings", Some(&t.token), Some(s)).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+}
+
+async fn answer_current(t: &TestApp, session: &Value, card_id: &str, rating: i32) -> Value {
+    let (status, ans) = t
+        .post(
+            &format!("/api/sessions/{}/answer", session["id"].as_str().unwrap()),
+            json!({"op_id": uuid::Uuid::new_v4().to_string(), "card_id": card_id, "rating": rating, "elapsed_ms": 900}),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK, "{ans}");
+    ans
+}
+
+async fn start(t: &TestApp, deck: &str) -> (Value, String, String) {
+    let (status, session) = t.post("/api/sessions", json!({"deck_slugs": [deck], "resume": false})).await;
+    assert_eq!(status, StatusCode::OK, "{session}");
+    let id = session["id"].as_str().unwrap().to_string();
+    let card = session["current"]["card_id"].as_str().unwrap().to_string();
+    (session, id, card)
+}
+
+#[tokio::test]
+async fn undo_first_answer_removes_progress_and_history_once() {
+    let t = setup().await;
+    let (session, id, card) = start(&t, "hiragana").await;
+    answer_current(&t, &session, &card, 3).await;
+    assert_eq!(count(&t, "card_progress").await, 1);
+    assert_eq!(count(&t, "review_history").await, 1);
+
+    let (status, undone) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(status, StatusCode::OK, "{undone}");
+    assert_eq!(undone["answered"], 0);
+    assert_eq!(undone["current"]["card_id"], card.as_str());
+    assert_eq!(undone["remaining"], session["remaining"]);
+    assert_eq!(undone["state"]["results"].as_array().unwrap().len(), 0);
+    assert_eq!(count(&t, "card_progress").await, 0);
+    assert_eq!(count(&t, "review_history").await, 0);
+
+    // Un solo livello: il secondo «Annulla» viene rifiutato.
+    let (status, _) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(status, StatusCode::CONFLICT);
+
+    // Si può rispondere di nuovo, con un'altra valutazione.
+    let again = answer_current(&t, &undone, &card, 4).await;
+    assert_eq!(again["session"]["answered"], 1);
+}
+
+#[tokio::test]
+async fn undo_restores_the_previous_progress_values() {
+    let t = setup().await;
+    let (session, _, card) = start(&t, "hiragana").await;
+    let first = answer_current(&t, &session, &card, 3).await;
+    t.post(&format!("/api/sessions/{}/finish", session["id"].as_str().unwrap()), json!({})).await;
+
+    // Rende la carta scaduta e la ripassa sbagliando.
+    sqlx::query("UPDATE card_progress SET due_at = 1").execute(&t.pool).await.unwrap();
+    let (second, id, current) = start(&t, "hiragana").await;
+    assert_eq!(current, card, "la ripetizione scaduta viene prima delle nuove");
+    answer_current(&t, &second, &card, 1).await;
+
+    let (status, _) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(status, StatusCode::OK);
+    let (state, stability, lapses, reviews): (String, f64, i64, i64) =
+        sqlx::query_as("SELECT state, stability, lapses, review_count FROM card_progress")
+            .fetch_one(&t.pool)
+            .await
+            .unwrap();
+    assert_eq!(state, first["progress"]["state"].as_str().unwrap());
+    assert!((stability - first["progress"]["stability"].as_f64().unwrap()).abs() < 1e-9);
+    assert_eq!(lapses, 0);
+    assert_eq!(reviews, 1);
+    assert_eq!(count(&t, "review_history").await, 1);
+}
+
+#[tokio::test]
+async fn undo_works_on_the_last_card_but_not_after_closing_the_session() {
+    let t = setup().await;
+    put_settings(&t, json!({"new_cards_per_day": {"hiragana": 1, "katakana": 1, "vocabolario": 1, "grammatica": 1}})).await;
+    let (session, id, card) = start(&t, "hiragana").await;
+    let ans = answer_current(&t, &session, &card, 3).await;
+    assert_eq!(ans["finished"], true);
+
+    let (status, undone) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(status, StatusCode::OK, "{undone}");
+    assert_eq!(undone["status"], "active");
+    assert!(undone["ended_at"].is_null());
+
+    answer_current(&t, &undone, &card, 3).await;
+    t.post(&format!("/api/sessions/{id}/finish"), json!({})).await;
+    let (status, _) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(count(&t, "review_history").await, 1);
+}
+
+#[tokio::test]
+async fn undo_restores_budget_and_deletes_the_writing_attempt() {
+    let t = setup().await;
+    put_settings(&t, json!({"skip_prerequisites": true, "vocab_direction_mode": "it_jp", "writing_enabled": true})).await;
+    let (session, id, card) = start(&t, "vocabolario").await;
+    let (status, ans) = t
+        .post(
+            &format!("/api/sessions/{id}/answer"),
+            json!({"op_id": uuid::Uuid::new_v4().to_string(), "card_id": card, "rating": 3, "elapsed_ms": 900, "writing_input": "xxxxx"}),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK, "{ans}");
+    assert_eq!(count(&t, "writing_attempts").await, 1);
+
+    let (_, undone) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(count(&t, "writing_attempts").await, 0);
+    assert_eq!(undone["state"]["new_used"], session["state"]["new_used"]);
+}
+
+#[tokio::test]
+async fn undo_is_refused_when_the_card_changed_elsewhere_or_belongs_to_someone_else() {
+    let t = setup().await;
+    let (session, id, card) = start(&t, "hiragana").await;
+    answer_current(&t, &session, &card, 3).await;
+
+    let (_, other) = raw_request(&t.app, Method::POST, "/api/auth/guest", None, Some(json!({}))).await;
+    let (status, _) = raw_request(&t.app, Method::POST, &format!("/api/sessions/{id}/undo"), other["token"].as_str(), Some(json!({}))).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = raw_request(&t.app, Method::POST, &format!("/api/sessions/{id}/undo"), None, Some(json!({}))).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    sqlx::query("UPDATE card_progress SET version = version + 1").execute(&t.pool).await.unwrap();
+    let (status, err) = t.post(&format!("/api/sessions/{id}/undo"), json!({})).await;
+    assert_eq!(status, StatusCode::CONFLICT, "{err}");
+    assert_eq!(count(&t, "review_history").await, 1);
+}
+
+#[tokio::test]
+async fn registering_from_a_guest_keeps_progress_and_revokes_the_guest_token() {
+    let t = setup().await;
+    let (session, _, card) = start(&t, "hiragana").await;
+    answer_current(&t, &session, &card, 3).await;
+    let (_, me) = t.get("/api/auth/me").await;
+
+    let (status, body) = t.post("/api/auth/register", json!({"email": "aki@example.test", "password": "password123"})).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(body["user"]["id"], me["user"]["id"]);
+    let token = body["token"].as_str().unwrap();
+    let (_, boot) = raw_request(&t.app, Method::GET, "/api/bootstrap", Some(token), None).await;
+    assert_eq!(boot["progress"].as_array().unwrap().len(), 1);
+    assert_eq!(boot["user"]["email"], "aki@example.test");
+
+    let (status, _) = t.get("/api/bootstrap").await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED, "il vecchio token ospite non vale più");
+
+    // Da un account già registrato, «registra» crea un utente distinto senza toccare il primo.
+    let (status, other) = raw_request(&t.app, Method::POST, "/api/auth/register", Some(token), Some(json!({"email": "due@example.test", "password": "password123"}))).await;
+    assert_eq!(status, StatusCode::OK, "{other}");
+    assert_ne!(other["user"]["id"], me["user"]["id"]);
+}

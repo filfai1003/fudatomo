@@ -32,3 +32,7 @@ backend/src/seed.rs
 # Sistema
 .DS_Store
 Thumbs.db
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+frontend/tsconfig.tsbuildinfo

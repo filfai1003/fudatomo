@@ -12,15 +12,6 @@ import {
   IconInfo,
 } from '../components/ui/Icons';
 
-const langLabels: Record<string, string> = {
-  it: 'Italiano',
-  en: 'English',
-  es: 'Español',
-  fr: 'Français',
-  de: 'Deutsch',
-  pt: 'Português',
-};
-
 const directionLabels: Record<string, string> = {
   jp_it: 'Giapponese → Italiano',
   it_jp: 'Italiano → Giapponese',
@@ -48,10 +39,10 @@ export function Settings() {
     {
       key: 'studio',
       jp: 'べんきょう',
-      title: 'Lingua, direzioni e scrittura',
-      summary: `${langLabels[settings.mother_tongue] ?? settings.mother_tongue} · ${directionLabels[settings.vocab_direction_mode] ?? settings.vocab_direction_mode}${
+      title: 'Direzioni e scrittura',
+      summary: `${directionLabels[settings.vocab_direction_mode] ?? settings.vocab_direction_mode}${
         settings.vocab_direction_mode === 'both' ? ` (${settings.vocab_jp_it_share}/${100 - settings.vocab_jp_it_share})` : ''
-      } · scrittura ${settings.writing_enabled ? 'attiva' : 'disattivata'}`,
+      } · scrittura ${settings.writing_enabled && settings.writing_decks.includes('vocabolario') ? 'attiva' : 'disattivata'}`,
       icon: IconPen,
     },
     {
@@ -64,17 +55,17 @@ export function Settings() {
     {
       key: 'aspetto',
       jp: 'みため',
-      title: 'Aspetto, accessibilità e notifiche',
+      title: 'Aspetto e accessibilità',
       summary: `Testo ${settings.large_text ? 'grande' : 'normale'} · animazioni ${settings.reduce_motion ? 'ridotte' : 'standard'} · furigana ${
         settings.show_furigana ? 'sì' : 'no'
-      } · notifiche ${settings.notifications_enabled ? 'attive' : 'spente'}`,
+      }`,
       icon: IconEye,
     },
     {
       key: 'sincronizzazione',
       jp: 'どうき',
       title: 'Sincronizzazione e offline',
-      summary: `${online ? 'Online' : 'Offline'} · cache offline ${settings.offline_mode ? 'attiva' : 'disattivata'} · ${outboxCount} operazioni in coda`,
+      summary: `${online ? 'Online' : 'Offline'} · ${outboxCount} in attesa di invio`,
       icon: IconCloud,
     },
     {
@@ -95,14 +86,14 @@ export function Settings() {
       key: 'info',
       jp: 'について',
       title: 'Informazioni',
-      summary: 'Fudatomo 0.1.0 · architettura, privacy, scorciatoie',
+      summary: 'Fudatomo 0.1.0 · come funziona, scorciatoie',
       icon: IconInfo,
     },
   ];
 
   const groups: { title: string; keys: string[] }[] = [
     { title: 'Studio', keys: ['studio', 'carico'] },
-    { title: 'Aspetto e notifiche', keys: ['aspetto'] },
+    { title: 'Aspetto', keys: ['aspetto'] },
     { title: 'Account e dati', keys: ['account', 'sincronizzazione', 'backup', 'dati'] },
     { title: 'Informazioni', keys: ['info'] },
   ];

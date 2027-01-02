@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { onRovingKey } from '../utils/rovingKeys';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { cardExtra } from '../features/study/engine';
@@ -68,12 +69,12 @@ export function DeckDetail() {
     return main.state;
   };
 
-  const writingDeck = boot.settings.writing_decks.includes(slug);
+  const writingDeck = boot.settings.writing_enabled && boot.settings.writing_decks.includes(slug);
 
   return (
     <div className="page page-narrow">
       <div className="page-header">
-        <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Indietro">
+        <button className="icon-btn" onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/mazzi'))} aria-label="Indietro">
           <IconArrowLeft size={20} />
         </button>
         <div className="grow">
@@ -89,6 +90,22 @@ export function DeckDetail() {
         <span className="desc">{deck.description}</span>
       </div>
 
+      {deck.unlocked && (
+        <div style={{ margin: '14px 0' }}>
+          <button
+            className="btn btn-primary btn-lg btn-block"
+            onClick={() => {
+              if (cards.length === 0) {
+                toast('Questo mazzo non ha carte.', 'info');
+                return;
+              }
+              navigate('/studio', { state: { decks: [deck.slug] } });
+            }}
+          >
+            <IconPlay size={20} /> Studia {deck.name}
+          </button>
+        </div>
+      )}
       <div className="kv-grid">
         <div className="kv">
           <div className="k">Apprese con Fudatomo</div>
@@ -144,7 +161,7 @@ export function DeckDetail() {
             <>
               <div className="field" style={{ marginBottom: 0 }}>
                 <label>Direzioni di studio del vocabolario</label>
-                <div className="segmented" role="radiogroup" aria-label="Direzioni del vocabolario">
+                <div className="segmented" role="radiogroup" onKeyDown={onRovingKey} aria-label="Direzioni del vocabolario">
                   {(
                     [
                       ['jp_it', 'Giapponese → Italiano'],
@@ -157,7 +174,7 @@ export function DeckDetail() {
                       type="button"
                       className={boot.settings.vocab_direction_mode === v ? 'active' : ''}
                       role="radio"
-                      aria-checked={boot.settings.vocab_direction_mode === v}
+                      aria-checked={boot.settings.vocab_direction_mode === v} tabIndex={boot.settings.vocab_direction_mode === v ? 0 : -1}
                       onClick={() => updateSettings({ vocab_direction_mode: v })}
                     >
                       {label}
@@ -192,6 +209,9 @@ export function DeckDetail() {
                     Scrittura per questo mazzo
                   </strong>
                   <span>Richiedi la risposta scritta (italiano → giapponese), con tastiera giapponese o romaji.</span>
+                  {writingDeck && boot.settings.vocab_direction_mode === 'jp_it' && (
+                    <span>Per esercitarti scegli la direzione «Italiano → Giapponese» o «Entrambe».</span>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -202,8 +222,8 @@ export function DeckDetail() {
                   onClick={() => {
                     const next = writingDeck
                       ? boot.settings.writing_decks.filter((s) => s !== slug)
-                      : [...boot.settings.writing_decks, slug];
-                    void updateSettings({ writing_decks: next });
+                      : [...new Set([...boot.settings.writing_decks, slug])];
+                    void updateSettings(writingDeck ? { writing_decks: next } : { writing_decks: next, writing_enabled: true });
                   }}
                 />
               </div>
@@ -221,6 +241,7 @@ export function DeckDetail() {
               conosci entrambi i componenti (み e ゃ). Sbloccate: {deck.counts.combinations_unlocked} su{' '}
               {deck.counts.combinations_total}.
             </p>
+            <p className="tiny">Bordo pieno: già in studio. Bordo tratteggiato: non ancora iniziata.</p>
             {combos.length > 0 && (
               <div className="chip-list" aria-label="Combinazioni kana">
                 {combos.slice(0, 80).map((c) => {
@@ -291,22 +312,6 @@ export function DeckDetail() {
         {filtered.length === 0 && <p className="tiny" style={{ marginTop: 10 }}>Nessuna carta trovata.</p>}
       </div>
 
-      {deck.unlocked && (
-        <div style={{ marginTop: 18 }}>
-          <button
-            className="btn btn-primary btn-lg btn-block"
-            onClick={() => {
-              if (cards.length === 0) {
-                toast('Questo mazzo non ha carte.', 'info');
-                return;
-              }
-              navigate('/studio', { state: { decks: [deck.slug] } });
-            }}
-          >
-            <IconPlay size={20} /> Studia {deck.name}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

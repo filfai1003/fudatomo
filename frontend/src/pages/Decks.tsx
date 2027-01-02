@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { onRovingKey } from '../utils/rovingKeys';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { DeckCover, type DeckCoverKind } from '../components/ui/Landscape';
@@ -67,7 +68,7 @@ export function Decks() {
         </div>
       )}
 
-      <div className="seg-tabs" role="tablist" aria-label="Filtra i mazzi">
+      <div className="seg-tabs" role="tablist" onKeyDown={onRovingKey} aria-label="Filtra i mazzi">
         {(
           [
             ['all', 'Tutti'],
@@ -75,7 +76,7 @@ export function Decks() {
             ['locked', 'Bloccati'],
           ] as const
         ).map(([v, label]) => (
-          <button key={v} type="button" role="tab" aria-selected={filter === v} className={`seg-tab ${filter === v ? 'active' : ''}`} onClick={() => setFilter(v)}>
+          <button key={v} type="button" role="tab" aria-selected={filter === v} tabIndex={filter === v ? 0 : -1} className={`seg-tab ${filter === v ? 'active' : ''}`} onClick={() => setFilter(v)}>
             {label}
           </button>
         ))}

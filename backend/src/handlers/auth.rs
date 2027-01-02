@@ -6,14 +6,21 @@ use crate::middleware::AuthUser;
 use crate::routes::AppState;
 use crate::services::{auth as auth_service, settings as settings_service};
 use axum::extract::State;
+use axum::http::header::AUTHORIZATION;
+use axum::http::HeaderMap;
 use axum::Json;
 
 pub async fn register(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(body): Json<RegisterRequest>,
 ) -> ApiResult<Json<AuthResponse>> {
     body.validate()?;
-    let res = auth_service::register(&state.pool, &state.config, &body).await?;
+    let token = headers
+        .get(AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix("Bearer "));
+    let res = auth_service::register(&state.pool, &state.config, &body, token).await?;
     Ok(Json(res))
 }
 

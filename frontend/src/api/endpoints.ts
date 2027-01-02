@@ -23,6 +23,9 @@ import { apiFetch, deviceId } from './client';
 // Autenticazione
 // ---------------------------------------------------------------------------
 
+export const undoSession = (id: string) =>
+  apiFetch<SessionView>(`/api/sessions/${encodeURIComponent(id)}/undo`, { method: 'POST', body: {} });
+
 export const authGuest = (display_name?: string) =>
   apiFetch<AuthResponse>('/api/auth/guest', {
     method: 'POST',
@@ -34,7 +37,7 @@ export const authRegister = (email: string, password: string, display_name?: str
   apiFetch<AuthResponse>('/api/auth/register', {
     method: 'POST',
     body: { email, password, display_name: display_name ?? '', device_id: deviceId() },
-    token: null,
+    // Il token dell'ospite viaggia con la richiesta: l'account eredita i suoi progressi.
   });
 
 export const authLogin = (email: string, password: string) =>

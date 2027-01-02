@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { onRovingKey } from '../utils/rovingKeys';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import * as api from '../api';
@@ -115,7 +116,7 @@ export function Onboarding() {
           toast(`Posizionamento completato: ${res.marked_as_known} contenuti già conosciuti su ${res.total} verificati.`, 'success');
           await useStore.getState().refreshBootstrap();
         } catch {
-          toast('Posizionamento non salvato; potrai ripeterlo dalle impostazioni.', 'info');
+          toast('Posizionamento non salvato; i progressi partiranno senza conoscenze pregresse dal test.', 'info');
         }
       }
       // anche dopo il test: senza questo si veniva rimandati all'inizio dell'onboarding
@@ -138,13 +139,15 @@ export function Onboarding() {
         ))}
       </div>
 
+      {step !== 'welcome' && <p className="tiny">Passo {stepIndex + 1} di 3</p>}
+
       {step === 'welcome' && (
         <div className="stack" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           <div className="hero">
             <HomeHero className="hero-landscape" />
             <div className="hero-content">
               <div className="brand-jp">日本語</div>
-              <div className="brand-sub">Fudatomo · SRS adattivo</div>
+              <div className="brand-sub">Fudatomo · ripasso intelligente</div>
             </div>
           </div>
           <div style={{ marginTop: 20 }}>
@@ -186,13 +189,13 @@ export function Onboarding() {
               le conoscenze pregresse non vengono conteggiate come nuove unità apprese.
             </p>
           </div>
-          <div className="level-list" role="radiogroup" aria-label="Livello di conoscenza">
+          <div className="level-list" role="radiogroup" onKeyDown={onRovingKey} aria-label="Livello di conoscenza">
             {LEVELS.map((l) => (
               <button
                 key={l.value}
                 type="button"
                 role="radio"
-                aria-checked={level === l.value}
+                aria-checked={level === l.value} tabIndex={level === l.value ? 0 : -1}
                 className={`level-option ${level === l.value ? 'active' : ''}`}
                 onClick={() => setLevel(l.value)}
               >
@@ -244,7 +247,7 @@ export function Onboarding() {
               <strong>Direzioni del vocabolario</strong>
             </div>
             <p className="tiny">Giapponese → Italiano: vedi la parola e ne riconosci il significato. Italiano → Giapponese: vedi il significato e richiami la parola. I progressi sono indipendenti.</p>
-            <div className="segmented" role="radiogroup" aria-label="Direzioni di studio del vocabolario">
+            <div className="segmented" role="radiogroup" onKeyDown={onRovingKey} aria-label="Direzioni di studio del vocabolario">
               {(
                 [
                   ['jp_it', 'Giapponese → Italiano'],
@@ -252,7 +255,7 @@ export function Onboarding() {
                   ['both', 'Entrambe'],
                 ] as const
               ).map(([v, label]) => (
-                <button key={v} type="button" className={directionMode === v ? 'active' : ''} role="radio" aria-checked={directionMode === v} onClick={() => setDirectionMode(v)}>
+                <button key={v} type="button" className={directionMode === v ? 'active' : ''} role="radio" aria-checked={directionMode === v} tabIndex={directionMode === v ? 0 : -1} onClick={() => setDirectionMode(v)}>
                   {label}
                 </button>
               ))}
@@ -281,6 +284,12 @@ export function Onboarding() {
             </div>
           </div>
 
+          {writing && directionMode === 'jp_it' && (
+            <div className="info-banner">
+              <span>La scrittura si usa da italiano a giapponese: scegli quella direzione (o «Entrambe») per esercitarti.</span>
+            </div>
+          )}
+
           <div className="card stack">
             <div className="row">
               <IconClock size={20} style={{ color: 'var(--lavender)' }} />
@@ -288,12 +297,12 @@ export function Onboarding() {
             </div>
             <div className="chip-grid-3">
               {[5, 10, 15, 30, 45, 60].map((m) => (
-                <button key={m} type="button" className={`chip ${minutes === m ? 'active' : ''}`} onClick={() => setMinutes(m)}>
+                <button key={m} type="button" aria-pressed={minutes === m} className={`chip ${minutes === m ? 'active' : ''}`} onClick={() => setMinutes(m)}>
                   {m} minuti
                 </button>
               ))}
             </div>
-            <p className="tiny">Il piano adatta il numero di nuove carte al tempo e alle tue prestazioni (Learning Capacity).</p>
+            <p className="tiny">Il piano adatta il numero di nuove carte al tempo e alle tue prestazioni.</p>
           </div>
 
           <div className="row" style={{ marginTop: 12 }}>
@@ -314,7 +323,7 @@ export function Onboarding() {
               <div className="card-soft">
                 <div className="row">
                   <IconTarget size={22} style={{ color: 'var(--lavender)' }} />
-                  <strong>Test di posizionamento facoltativo</strong>
+                  <h1 style={{ fontSize: '1.25rem' }}>Test di posizionamento facoltativo</h1>
                 </div>
                 <p className="muted" style={{ marginTop: 8, fontSize: '0.92rem' }}>
                   Ti mostreremo alcuni kana, vocaboli e strutture. Indica se li conoscevi già prima di Fudatomo: i contenuti
@@ -376,13 +385,26 @@ export function Onboarding() {
               })()}
               {revealed && (
                 <div className="row" style={{ gap: 10 }}>
-                  <button className="btn grow" onClick={() => answerPlacement(false)}>
+                  <button className="btn btn-outline grow" onClick={() => answerPlacement(false)}>
                     Non lo conoscevo
                   </button>
                   <button className="btn btn-primary grow" onClick={() => answerPlacement(true)}>
                     Lo sapevo già
                   </button>
                 </div>
+              )}
+              {pIndex > 0 && (
+                <button
+                  className="btn btn-ghost btn-block"
+                  disabled={saving}
+                  onClick={() => {
+                    setAnswers((a) => a.slice(0, -1));
+                    setPIndex((i) => i - 1);
+                    setRevealed(false);
+                  }}
+                >
+                  <IconArrowLeft size={18} /> Correggi la risposta precedente
+                </button>
               )}
               <button
                 className="btn btn-ghost btn-block"

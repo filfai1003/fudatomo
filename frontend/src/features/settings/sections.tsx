@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { onRovingKey } from '../../utils/rovingKeys';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../../app/store';
 import * as api from '../../api';
@@ -13,12 +14,13 @@ import {
   IconShield,
   IconInfo,
 } from '../../components/ui/Icons';
+import { Modal } from '../../components/ui/Modal';
 
 export const SECTIONS: Record<string, { jp: string; title: string }> = {
   account: { jp: 'アカウント', title: 'Account' },
-  studio: { jp: 'べんきょう', title: 'Lingua, direzioni e scrittura' },
+  studio: { jp: 'べんきょう', title: 'Direzioni e scrittura' },
   carico: { jp: 'ふか', title: 'Nuove carte, tempo e piano adattivo' },
-  aspetto: { jp: 'みため', title: 'Aspetto, accessibilità e notifiche' },
+  aspetto: { jp: 'みため', title: 'Aspetto e accessibilità' },
   sincronizzazione: { jp: 'どうき', title: 'Sincronizzazione e offline' },
   backup: { jp: 'バックアップ', title: 'Backup e ripristino' },
   dati: { jp: 'データ', title: 'Elimina tutti i dati' },
@@ -63,12 +65,17 @@ export function AccountSection() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState(boot.user.display_name === 'Studente' ? '' : boot.user.display_name);
   const [authBusy, setAuthBusy] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const outboxCount = useStore((s) => s.outboxCount);
 
   async function handleAuth() {
     if (!email.includes('@') || password.length < 8) {
-      toast('Inserisci un’email valida e una password di almeno 8 caratteri.', 'info');
+      setFormError(!email.includes('@') ? 'Controlla l’email: manca la «@».' : 'La password deve avere almeno 8 caratteri.');
       return;
     }
+    setFormError('');
     setAuthBusy(true);
     try {
       if (authMode === 'register') {
@@ -93,11 +100,11 @@ export function AccountSection() {
             Stai usando un account locale ospite. Per sincronizzare i progressi tra più dispositivi e recuperarli su un
             altro browser, associa un’email e una password.
           </p>
-          <div className="segmented" role="tablist" aria-label="Crea account o accedi">
-            <button type="button" role="tab" aria-selected={authMode === 'register'} className={authMode === 'register' ? 'active' : ''} onClick={() => setAuthMode('register')}>
+          <div className="segmented" role="tablist" onKeyDown={onRovingKey} aria-label="Crea account o accedi">
+            <button type="button" role="tab" aria-selected={authMode === 'register'} tabIndex={authMode === 'register' ? 0 : -1} className={authMode === 'register' ? 'active' : ''} onClick={() => setAuthMode('register')}>
               Crea account
             </button>
-            <button type="button" role="tab" aria-selected={authMode === 'login'} className={authMode === 'login' ? 'active' : ''} onClick={() => setAuthMode('login')}>
+            <button type="button" role="tab" aria-selected={authMode === 'login'} tabIndex={authMode === 'login' ? 0 : -1} className={authMode === 'login' ? 'active' : ''} onClick={() => setAuthMode('login')}>
               Ho già un account
             </button>
           </div>
@@ -116,19 +123,25 @@ export function AccountSection() {
             <input
               id="acc-pass"
               className="input"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={authMode === 'register' ? 'new-password' : 'current-password'}
             />
           </div>
+          <button type="button" className="btn btn-ghost btn-sm" aria-pressed={showPassword} onClick={() => setShowPassword((v) => !v)}>
+            {showPassword ? 'Nascondi password' : 'Mostra password'}
+          </button>
+          {formError && <p className="input-error" role="alert">{formError}</p>}
+          {authMode === 'login' && (
+            <p className="tiny">Vedrai i dati dell’account: i progressi fatti finora come ospite non vengono trasferiti.</p>
+          )}
           <button className="btn btn-primary btn-block" disabled={authBusy || !online} onClick={() => void handleAuth()}>
             {authBusy ? 'Attendere…' : authMode === 'register' ? 'Crea account e sincronizza' : 'Accedi'}
           </button>
           {!online && <p className="tiny">La creazione dell’account richiede la connessione a Internet.</p>}
           <p className="tiny">
-            Le informazioni personali sono separate dai contenuti didattici condivisi. La password è protetta con Argon2;
-            il token di sessione è salvato solo come hash.
+            I tuoi dati personali sono separati dai mazzi condivisi e la password non viene mai salvata in chiaro.
           </p>
         </>
       ) : (
@@ -143,10 +156,23 @@ export function AccountSection() {
             </div>
             <span className="badge badge-sage">Sincronizzato</span>
           </div>
-          <button className="btn btn-outline btn-sm" onClick={() => void logout()}>
+          <button className="btn btn-outline btn-sm" onClick={() => setConfirmLogout(true)}>
             <IconLogout size={16} /> Esci dall’account
           </button>
           <p className="tiny">Uscendo tornerai a un account ospite locale; i dati dell’account restano sul server e li ritrovi effettuando l’accesso.</p>
+          {confirmLogout && (
+            <Modal title="Uscire dall’account?" onClose={() => setConfirmLogout(false)}>
+              <p className="muted" style={{ fontSize: '0.92rem' }}>
+                {outboxCount > 0
+                  ? `Attenzione: ${outboxCount} operazioni non sono ancora sincronizzate. Sincronizza prima di uscire.`
+                  : 'Potrai rientrare con email e password.'}
+              </p>
+              <div className="row" style={{ marginTop: 16 }}>
+                <button className="btn btn-outline grow" onClick={() => setConfirmLogout(false)}>Resta</button>
+                <button className="btn btn-primary grow" onClick={() => void logout()}>Esci</button>
+              </div>
+            </Modal>
+          )}
         </>
       )}
     </div>
@@ -158,31 +184,20 @@ export function StudioSection() {
   const settings = boot.settings;
   const updateSettings = useStore((s) => s.updateSettings);
 
-  const deckWriting = (slug: string) => settings.writing_decks.includes(slug);
-  const toggleWritingDeck = (slug: string) => {
-    const next = deckWriting(slug) ? settings.writing_decks.filter((s) => s !== slug) : [...settings.writing_decks, slug];
-    void updateSettings({ writing_decks: next });
-  };
+  const writingOn = settings.writing_enabled && settings.writing_decks.includes('vocabolario');
+  const setWriting = (v: boolean) =>
+    void updateSettings(
+      v
+        ? { writing_enabled: true, writing_decks: [...new Set([...settings.writing_decks, 'vocabolario'])] }
+        : { writing_enabled: false },
+    );
 
   return (
     <>
       <div className="card stack">
         <div className="field" style={{ marginBottom: 0 }}>
-          <label htmlFor="mother-tongue">Lingua madre</label>
-          <select id="mother-tongue" className="input" value={settings.mother_tongue} onChange={(e) => updateSettings({ mother_tongue: e.target.value })}>
-            <option value="it">Italiano</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="pt">Português</option>
-          </select>
-          <span className="hint">L’interfaccia è in italiano; la lingua madre definisce la lingua di confronto dei vocaboli.</span>
-        </div>
-
-        <div className="field" style={{ marginBottom: 0 }}>
           <span className="label" id="vocab-dir-label">Direzioni del vocabolario</span>
-          <div className="segmented" role="radiogroup" aria-labelledby="vocab-dir-label">
+          <div className="segmented" role="radiogroup" onKeyDown={onRovingKey} aria-labelledby="vocab-dir-label">
             {(
               [
                 ['jp_it', 'Giapponese → Italiano'],
@@ -194,7 +209,7 @@ export function StudioSection() {
                 key={v}
                 type="button"
                 role="radio"
-                aria-checked={settings.vocab_direction_mode === v}
+                aria-checked={settings.vocab_direction_mode === v} tabIndex={settings.vocab_direction_mode === v ? 0 : -1}
                 className={settings.vocab_direction_mode === v ? 'active' : ''}
                 onClick={() => updateSettings({ vocab_direction_mode: v })}
               >
@@ -226,31 +241,18 @@ export function StudioSection() {
       <div className="section">
         <div className="section-title">Pratica di scrittura · かく</div>
         <div className="card">
-          <Row title="Attiva la scrittura" hint="Facoltativa globalmente; attivabile anche durante una sessione (carte successive)">
-            <Toggle checked={settings.writing_enabled} onChange={(v) => updateSettings({ writing_enabled: v })} label="Pratica di scrittura" />
+          <Row title="Attiva la scrittura" hint="Vocabolario, da italiano a giapponese. Puoi spegnerla anche durante una sessione">
+            <Toggle checked={writingOn} onChange={setWriting} label="Pratica di scrittura" />
           </Row>
-          <div style={{ paddingTop: 12 }}>
-            <div className="label" style={{ marginBottom: 8 }}>
-              Mazzi con scrittura attiva
-            </div>
-            <div className="chip-list">
-              {boot.decks.map((d) => (
-                <button
-                  key={d.slug}
-                  type="button"
-                  className={`chip ${deckWriting(d.slug) ? 'active' : ''}`}
-                  onClick={() => toggleWritingDeck(d.slug)}
-                  aria-pressed={deckWriting(d.slug)}
-                >
-                  {d.name}
-                </button>
-              ))}
-            </div>
-            <p className="tiny" style={{ marginTop: 10 }}>
-              La verifica controlla kana, kana piccoli, sokuon, dakuten/handakuten, vocali lunghe, varianti valide e kanji.
-              Accetta tastiera giapponese e romaji. Un errore di scrittura non azzera la conoscenza del significato.
+          {writingOn && settings.vocab_direction_mode === 'jp_it' && (
+            <p className="tiny" role="status" style={{ paddingTop: 10 }}>
+              Ora studi solo da giapponese a italiano: scegli «Italiano → Giapponese» o «Entrambe» qui sopra per scrivere.
             </p>
-          </div>
+          )}
+          <p className="tiny" style={{ marginTop: 10 }}>
+            La verifica controlla kana, kana piccoli, consonanti doppie, accenti (dakuten), vocali lunghe, varianti valide e
+            kanji. Accetta tastiera giapponese e romaji. Un errore di scrittura non azzera la conoscenza del significato.
+          </p>
         </div>
       </div>
     </>
@@ -302,13 +304,13 @@ export function CaricoSection() {
           <div className="label" style={{ marginBottom: 8 }}>
             Tempo disponibile al giorno
           </div>
-          <div className="chip-grid-3" role="radiogroup" aria-label="Tempo disponibile al giorno">
+          <div className="chip-grid-3" role="radiogroup" onKeyDown={onRovingKey} aria-label="Tempo disponibile al giorno">
             {[5, 10, 15, 30, 45, 60].map((m) => (
               <button
                 key={m}
                 type="button"
                 role="radio"
-                aria-checked={settings.daily_minutes === m}
+                aria-checked={settings.daily_minutes === m} tabIndex={settings.daily_minutes === m || (m === 5 && ![5, 10, 15, 30, 45, 60].includes(settings.daily_minutes)) ? 0 : -1}
                 className={`chip ${settings.daily_minutes === m ? 'active' : ''}`}
                 onClick={() => updateSettings({ daily_minutes: m })}
               >
@@ -322,7 +324,7 @@ export function CaricoSection() {
       <div className="section">
         <div className="section-title">Piano adattivo · 負荷</div>
         <div className="card">
-          <Row title="Piano adattivo" hint="Adatta le nuove carte alla Learning Capacity (soglie 40/75/90 configurabili)">
+          <Row title="Piano adattivo" hint="Adatta le nuove carte alla tua capacità di apprendimento">
             <Toggle checked={settings.adaptive_enabled} onChange={(v) => updateSettings({ adaptive_enabled: v })} label="Piano adattivo" />
           </Row>
           <Row title="Salta prerequisiti" hint="Sblocca subito Katakana, Vocabolario e Grammatica (per utenti avanzati)">
@@ -347,7 +349,6 @@ export function AspettoSection() {
   const boot = useStore((s) => s.boot)!;
   const settings = boot.settings;
   const updateSettings = useStore((s) => s.updateSettings);
-  const toast = useStore((s) => s.toast);
 
   return (
     <div className="card">
@@ -360,39 +361,16 @@ export function AspettoSection() {
       <Row title="Mostra lettura (furigana)" hint="Mostra la lettura kana sotto i vocaboli giapponesi">
         <Toggle checked={settings.show_furigana} onChange={(v) => updateSettings({ show_furigana: v })} label="Mostra lettura" />
       </Row>
-      <Row title="Notifiche di studio" hint="Promemoria delle ripetizioni (richiede permesso del browser)">
-        <Toggle
-          checked={settings.notifications_enabled}
-          onChange={async (v) => {
-            if (v && typeof Notification !== 'undefined') {
-              try {
-                const perm = await Notification.requestPermission();
-                if (perm === 'granted') {
-                  new Notification('Fudatomo', { body: 'Promemoria attivo: ti ricorderemo le ripetizioni.' });
-                } else {
-                  toast('Permesso notifiche non concesso dal browser.', 'info');
-                }
-              } catch {
-                /* ignore */
-              }
-            }
-            void updateSettings({ notifications_enabled: v });
-          }}
-          label="Notifiche di studio"
-        />
-      </Row>
     </div>
   );
 }
 
 export function SyncSection() {
   const boot = useStore((s) => s.boot)!;
-  const settings = boot.settings;
   const online = useStore((s) => s.online);
   const outboxCount = useStore((s) => s.outboxCount);
   const syncing = useStore((s) => s.syncing);
   const lastSyncAt = useStore((s) => s.lastSyncAt);
-  const updateSettings = useStore((s) => s.updateSettings);
   const syncNow = useStore((s) => s.syncNow);
   const [conflicts, setConflicts] = useState<Record<string, unknown>[]>([]);
 
@@ -407,12 +385,10 @@ export function SyncSection() {
   return (
     <>
       <div className="card">
-        <Row title="Sincronizzazione automatica" hint="Invia le operazioni offline e scarica gli aggiornamenti quando torna la connessione">
-          <Toggle checked={settings.sync_enabled} onChange={(v) => updateSettings({ sync_enabled: v })} label="Sincronizzazione automatica" />
-        </Row>
-        <Row title="Modalità offline" hint="Mantiene una cache locale di mazzi, progressi e impostazioni per studiare senza connessione">
-          <Toggle checked={settings.offline_mode} onChange={(v) => updateSettings({ offline_mode: v })} label="Modalità offline" />
-        </Row>
+        <p className="muted" style={{ fontSize: '0.92rem' }}>
+          È tutto automatico: l’app tiene una copia sul dispositivo per studiare senza connessione e invia i progressi
+          quando torni online.
+        </p>
       </div>
 
       <div className="card-soft" style={{ marginTop: 14 }}>
@@ -420,12 +396,11 @@ export function SyncSection() {
           <div>
             <span className="kicker">Stato · 状態</span>
             <div style={{ fontWeight: 800, fontSize: '1rem' }}>
-              {online ? 'Online' : 'Offline'} · coda {outboxCount}
+              {online ? 'Online' : 'Offline'} · {outboxCount} in attesa di invio
             </div>
             <div className="tiny">
               {lastSyncAt ? `Ultima sincronizzazione: ${new Date(lastSyncAt).toLocaleTimeString('it-IT')}` : 'Nessuna sincronizzazione in questa sessione'}
             </div>
-            <div className="tiny">Dispositivo: {api.deviceId().slice(0, 8)}…</div>
           </div>
           <button className="btn btn-outline btn-sm" disabled={syncing || !online} onClick={() => void syncNow()}>
             <IconRefresh size={16} /> {syncing ? 'Sincronizzo…' : 'Sincronizza ora'}
@@ -436,8 +411,7 @@ export function SyncSection() {
       <div className="info-banner" style={{ marginTop: 14 }}>
         <IconCloud size={18} />
         <span>
-          Ogni operazione ha un UUID e un timestamp: le revisioni già registrate non vengono mai duplicate. In caso di
-          conflitto, lo storico è preservato e la revisione viene riapplicata sulla versione più recente.
+          Le risposte non vengono mai contate due volte. Se due dispositivi si sovrappongono, lo storico resta intero.
         </span>
       </div>
 
@@ -467,6 +441,7 @@ export function BackupSection() {
   const toast = useStore((s) => s.toast);
   const refreshBootstrap = useStore((s) => s.refreshBootstrap);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [pending, setPending] = useState<File | null>(null);
 
   async function downloadBackup() {
     try {
@@ -487,7 +462,13 @@ export function BackupSection() {
   async function handleRestoreFile(file: File) {
     try {
       const text = await file.text();
-      const parsed = JSON.parse(text);
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        toast('Questo file non è un backup di Fudatomo. Scegli il file .json creato con «Esporta backup».', 'error');
+        return;
+      }
       const res = await api.restoreBackup(parsed);
       toast(`Ripristino completato: ${res.reviews_imported} revisioni importate (nessun duplicato).`, 'success');
       await refreshBootstrap();
@@ -517,15 +498,30 @@ export function BackupSection() {
           aria-label="File di backup da ripristinare"
           onChange={(e) => {
             const f = e.target.files?.[0];
-            if (f) void handleRestoreFile(f);
+            if (f) setPending(f);
             e.target.value = '';
           }}
         />
       </div>
-      <div className="info-banner">
-        <IconInfo size={17} />
-        <span>I dati personali sono separati dai contenuti didattici condivisi. Il backend accetta solo richieste autenticate e valida i dati lato server.</span>
-      </div>
+      {pending && (
+        <Modal title="Ripristinare da questo file?" onClose={() => setPending(null)}>
+          <p className="muted" style={{ fontSize: '0.92rem' }}>
+            I dati di «{pending.name}» verranno uniti a quelli attuali. Per poter tornare indietro, esporta prima un backup.
+          </p>
+          <div className="row" style={{ marginTop: 16 }}>
+            <button className="btn btn-outline grow" onClick={() => setPending(null)}>Annulla</button>
+            <button
+              className="btn btn-primary grow"
+              onClick={() => {
+                void handleRestoreFile(pending);
+                setPending(null);
+              }}
+            >
+              Ripristina
+            </button>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }
@@ -538,12 +534,11 @@ export function InfoSection() {
           <div className="deck-glyph" aria-hidden="true">ふ</div>
           <div>
             <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>Fudatomo</strong>
-            <div className="tiny">versione 0.1.0 · SRS adattivo per il giapponese</div>
+            <div className="tiny">versione 0.1.0 · ripasso intelligente del giapponese</div>
           </div>
         </div>
         <p className="muted" style={{ fontSize: '0.92rem' }}>
-          Frontend React + TypeScript (PWA offline) · backend Rust con API REST · database SQLite (locale) o PostgreSQL
-          (server). Il frontend non accede mai al database: l’unico canale è l’API backend.
+          Le carte tornano poco prima che tu le dimentichi. Puoi installare l’app e studiare anche senza connessione.
         </p>
       </div>
       <div className="card">
@@ -551,7 +546,8 @@ export function InfoSection() {
         <div className="kv-grid">
           <div className="kv"><div className="k">Mostra risposta</div><div className="v" style={{ fontSize: '1.1rem' }}>Spazio / Invio</div></div>
           <div className="kv"><div className="k">Valuta</div><div className="v" style={{ fontSize: '1.1rem' }}>1 · 2 · 3 · 4</div></div>
-          <div className="kv"><div className="k">Continua dopo il feedback</div><div className="v" style={{ fontSize: '1.1rem' }}>Invio</div></div>
+          <div className="kv"><div className="k">Annulla ultima risposta</div><div className="v" style={{ fontSize: '1.1rem' }}>Z</div></div>
+          <div className="kv"><div className="k">Chiudi menu e finestre</div><div className="v" style={{ fontSize: '1.1rem' }}>Esc</div></div>
           <div className="kv"><div className="k">Aumenta / diminuisci un valore</div><div className="v" style={{ fontSize: '1.1rem' }}>↑ / ↓</div></div>
         </div>
       </div>
@@ -604,7 +600,7 @@ export function DataSection() {
             <li>Progressi di tutte le carte (stabilità, scadenze, stato)</li>
             <li>Storico completo delle ripetizioni e dei tentativi di scrittura</li>
             <li>Sessioni di studio, anche quelle in pausa o interrotte</li>
-            <li>Piani giornalieri, metriche adattive e Learning Capacity</li>
+            <li>Piani giornalieri, metriche adattive e capacità di apprendimento</li>
             <li>Pause programmate e giornate speciali</li>
             <li>Risultati del test di posizionamento</li>
             <li>Coda di sincronizzazione, conflitti e registro delle modifiche</li>

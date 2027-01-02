@@ -726,6 +726,7 @@ export interface SessionState {
   results?: SessionResultSummary[];
   started_at?: number;
   time_limit_ms?: number | null;
+  undo?: UndoSnapshot | null;
 }
 
 export interface SessionView {
@@ -860,6 +861,16 @@ export interface SyncPushResponse {
   duplicates: number;
   results: SyncOpResult[];
   server_time: number;
+}
+
+export interface UndoSnapshot {
+  card_id: string;
+  direction: string;
+  history_id: string;
+  new_used: Record<string, number>;
+  progress?: CardProgress | null;
+  queue: QueueItem[];
+  version_after: number;
 }
 
 export interface User {

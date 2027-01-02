@@ -25,6 +25,21 @@ pub struct SessionState {
     pub time_limit_ms: Option<i64>,
     #[serde(default)]
     pub day_mode: String,
+    /// Fotografia di ciò che c'era prima dell'ultima risposta (un solo livello di «Annulla»).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub undo: Option<UndoSnapshot>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct UndoSnapshot {
+    pub history_id: String,
+    pub card_id: String,
+    pub direction: String,
+    /// `None` se la carta non aveva ancora progressi.
+    pub progress: Option<CardProgress>,
+    pub version_after: i64,
+    pub queue: Vec<QueueItem>,
+    pub new_used: HashMap<String, u32>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]

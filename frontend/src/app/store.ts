@@ -40,6 +40,14 @@ export interface Toast {
   id: number;
   message: string;
   kind: 'info' | 'success' | 'error';
+  /** Toast con la stessa chiave si sostituiscono invece di accumularsi. */
+  key?: string;
+  action?: ToastAction;
+}
+
+export interface ToastAction {
+  label: string;
+  run: () => void;
 }
 
 interface AppState {
@@ -48,6 +56,8 @@ interface AppState {
   online: boolean;
   session: SessionView | null;
   sessionIsLocal: boolean;
+  /** L'ultima risposta della sessione corrente si può annullare. */
+  canUndo: boolean;
   outboxCount: number;
   syncing: boolean;
   lastSyncAt: number | null;
@@ -58,16 +68,17 @@ interface AppState {
   refreshBootstrap: () => Promise<void>;
   completeOnboarding: (payload: api.OnboardingPayload, markDone?: boolean) => Promise<void>;
   markOnboardingDone: () => void;
-  updateSettings: (patch: Partial<UserSettings>) => Promise<void>;
+  updateSettings: (patch: Partial<UserSettings>, silent?: boolean) => Promise<void>;
   startSession: (opts: CreateSessionPayload) => Promise<SessionView>;
   answer: (rating: number, elapsedMs: number, opts?: { writingInput?: string }) => Promise<ReviewOutcome | null>;
+  undoAnswer: () => Promise<boolean>;
   pauseSession: () => Promise<void>;
   resumeSession: () => Promise<void>;
   finishSession: () => Promise<void>;
   abandonSession: () => Promise<void>;
   syncNow: (silent?: boolean) => Promise<void>;
   setOnline: (online: boolean) => void;
-  toast: (message: string, kind?: Toast['kind']) => void;
+  toast: (message: string, kind?: Toast['kind'], extra?: { key?: string; action?: ToastAction }) => void;
   dismissToast: (id: number) => void;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, name: string) => Promise<void>;
@@ -78,6 +89,13 @@ interface AppState {
 }
 
 let toastSeq = 1;
+let settingsSeq = 0;
+let settingsPending = 0;
+/** I salvataggi partono uno alla volta: il server riceve le modifiche nell'ordine in cui sono state fatte. */
+let settingsQueue: Promise<unknown> = Promise.resolve();
+
+/** Impostazioni da cui dipendono blocco dei mazzi, budget e piano calcolati dal server. */
+const PLAN_KEYS = ['skip_prerequisites', 'new_cards_per_day', 'adaptive_enabled', 'vocab_direction_mode', 'vocab_jp_it_share', 'daily_minutes'];
 
 function isOnboarded(boot: Bootstrap): boolean {
   try {
@@ -147,16 +165,23 @@ export const useStore = create<AppState>()((set, get) => ({
   online: typeof navigator === 'undefined' ? true : navigator.onLine,
   session: null,
   sessionIsLocal: false,
+  canUndo: false,
   outboxCount: 0,
   syncing: false,
   lastSyncAt: null,
   toasts: [],
   onboardingDone: false,
 
-  toast: (message, kind = 'info') => {
+  toast: (message, kind = 'info', extra) => {
     const id = toastSeq++;
-    set((s) => ({ toasts: [...s.toasts.slice(-2), { id, message, kind }] }));
-    setTimeout(() => get().dismissToast(id), 4200);
+    set((s) => {
+      // Stessa chiave: si tiene il primo «Annulla», che riporta al valore di partenza.
+      const previous = extra?.key ? s.toasts.find((t) => t.key === extra.key) : undefined;
+      const rest = s.toasts.filter((t) => t !== previous).slice(-2);
+      return { toasts: [...rest, { id, message, kind, key: extra?.key, action: previous?.action ?? extra?.action }] };
+    });
+    // Errori e toast con un'azione restano più a lungo: serve il tempo di leggere e reagire.
+    setTimeout(() => get().dismissToast(id), kind === 'error' || extra?.action ? 9000 : 4200);
   },
   dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
@@ -199,7 +224,8 @@ export const useStore = create<AppState>()((set, get) => ({
       } else if (boot.active_session && boot.active_session.status !== 'abandoned') {
         session = boot.active_session;
       }
-      set({ boot, online: true, ready: true, onboardingDone, session, sessionIsLocal });
+      const canUndo = sessionIsLocal ? !!local?.undo : !!session?.state.undo;
+      set({ boot, online: true, ready: true, onboardingDone, session, sessionIsLocal, canUndo });
       // Se ci sono operazioni in coda da una sessione offline, inviale.
       if (outbox.length > 0) get().syncNow(true);
     } catch (e) {
@@ -225,17 +251,22 @@ export const useStore = create<AppState>()((set, get) => ({
         onboardingDone: cached ? isOnboarded(cached) : false,
         session: local && local.status !== 'abandoned' ? localView(local) : cached?.active_session ?? null,
         sessionIsLocal: !!(local && local.status !== 'abandoned'),
+        canUndo: !!(local && local.status !== 'abandoned' && local.undo),
       });
     }
   },
 
   refreshBootstrap: async () => {
     try {
+      const seq = settingsSeq;
       const boot = await api.getBootstrap();
+      // Una lettura partita prima di un salvataggio non deve riportare indietro le impostazioni.
+      const local = get().boot;
+      if (local && (seq !== settingsSeq || settingsPending > 0)) boot.settings = local.settings;
       await cacheBootstrap(boot);
       set({ boot, online: true });
       if (!get().session && boot.active_session && boot.active_session.status !== 'abandoned') {
-        set({ session: boot.active_session, sessionIsLocal: false });
+        set({ session: boot.active_session, sessionIsLocal: false, canUndo: !!boot.active_session.state.undo });
       }
     } catch (e) {
       if (e instanceof NetworkError) {
@@ -271,7 +302,7 @@ export const useStore = create<AppState>()((set, get) => ({
           if (payload.skip_prerequisites != null) patch.skip_prerequisites = payload.skip_prerequisites;
           if (payload.new_cards_per_day) patch.new_cards_per_day = payload.new_cards_per_day;
           if (payload.display_name) boot.user.display_name = payload.display_name;
-          await get().updateSettings(patch);
+          await get().updateSettings(patch, true);
         }
         if (markDone) get().markOnboardingDone();
       } else {
@@ -280,19 +311,36 @@ export const useStore = create<AppState>()((set, get) => ({
     }
   },
 
-  updateSettings: async (patch) => {
+  updateSettings: async (patch, silent = false) => {
     const boot = get().boot;
     if (!boot) return;
     const next = { ...boot.settings, ...patch } as ResolvedUserSettings;
     const nextBoot = { ...boot, settings: next };
     set({ boot: nextBoot });
     await cacheBootstrap(nextBoot);
+    const keys = Object.keys(patch) as (keyof UserSettings)[];
+    const before = Object.fromEntries(keys.map((k) => [k, boot.settings[k as keyof ResolvedUserSettings]])) as Partial<UserSettings>;
+    const confirmSaved = () => {
+      if (silent) return;
+      get().toast('Impostazione salvata.', 'success', {
+        key: `settings:${keys.join(',')}`,
+        action: { label: 'Annulla', run: () => void get().updateSettings(before, true) },
+      });
+    };
+    const seq = ++settingsSeq;
+    settingsPending += 1;
+    const request = settingsQueue.then(() => api.putSettings(next));
+    settingsQueue = request.catch(() => undefined).then(() => void (settingsPending -= 1));
     try {
-      const res = await api.putSettings(next);
+      const res = await request;
+      // Una modifica più recente è già partita: la sua risposta è quella che conta.
+      if (seq !== settingsSeq) return confirmSaved();
       const updatedBoot = { ...nextBoot, settings: res.settings as ResolvedUserSettings };
       set({ boot: updatedBoot, online: true });
       await cacheBootstrap(updatedBoot);
+      if (keys.some((k) => PLAN_KEYS.includes(k))) await get().refreshBootstrap();
       if (res.conflict) get().toast('Impostazioni aggiornate: erano state modificate da un altro dispositivo.', 'info');
+      else confirmSaved();
     } catch (e) {
       if (e instanceof NetworkError) {
         set({ online: false });
@@ -309,7 +357,10 @@ export const useStore = create<AppState>()((set, get) => ({
         set({ outboxCount: ops.length });
         get().toast('Offline: impostazioni salvate e in attesa di sincronizzazione.', 'info');
       } else if (e instanceof ApiError) {
-        get().toast(e.message, 'error');
+        // Il server ha rifiutato: lo schermo torna a mostrare il valore reale.
+        const current = get().boot;
+        if (current) set({ boot: { ...current, settings: { ...current.settings, ...before } as ResolvedUserSettings } });
+        get().toast(`Impostazione non salvata: ${e.message}`, 'error');
       }
     }
   },
@@ -325,7 +376,7 @@ export const useStore = create<AppState>()((set, get) => ({
     if (state.online) {
       try {
         const session = await api.createSession(opts);
-        set({ session, sessionIsLocal: false, online: true });
+        set({ session, sessionIsLocal: false, online: true, canUndo: !!session.state.undo });
         await saveLocalSession(null);
         return session;
       } catch (e) {
@@ -374,7 +425,7 @@ export const useStore = create<AppState>()((set, get) => ({
     };
     await saveLocalSession(local);
     const view = localView(local);
-    set({ session: view, sessionIsLocal: true });
+    set({ session: view, sessionIsLocal: true, canUndo: false });
     return view;
   },
 
@@ -428,7 +479,7 @@ export const useStore = create<AppState>()((set, get) => ({
               : [...boot.progress, res.progress];
           nextBoot = { ...boot, progress };
         }
-        set({ session: nextSession, boot: nextBoot, online: true });
+        set({ session: nextSession, boot: nextBoot, online: true, canUndo: true });
         await cacheBootstrap(nextBoot);
         if (res.finished) {
           await saveLocalSession(null);
@@ -444,7 +495,7 @@ export const useStore = create<AppState>()((set, get) => ({
         set({ online: false });
         const local = viewToLocal(get().session!, session.id);
         await saveLocalSession(local);
-        set({ sessionIsLocal: true, session: localView(local) });
+        set({ sessionIsLocal: true, session: localView(local), canUndo: false });
         // riprova in locale
         return get().answer(rating, elapsedMs, opts);
       }
@@ -495,6 +546,17 @@ export const useStore = create<AppState>()((set, get) => ({
     };
     const ops = await addToOutbox(op);
 
+    localSession.undo = {
+      op_id: op.id,
+      card_id: current.card_id,
+      direction: isVocab(current.deck_slug) ? current.direction : 'default',
+      progress: prevProgress ?? null,
+      queue: localSession.queue.slice(),
+      new_used: { ...localSession.new_used },
+      answered: localSession.answered,
+      results: localSession.results.length,
+    };
+
     // Avanza la coda locale
     const queue = localSession.queue.slice();
     queue.shift();
@@ -528,9 +590,59 @@ export const useStore = create<AppState>()((set, get) => ({
       boot: bootCopy,
       session: localView(localSession),
       sessionIsLocal: true,
+      canUndo: true,
       outboxCount: ops.length,
     });
     return outcome;
+  },
+
+  undoAnswer: async () => {
+    const { session, boot, sessionIsLocal } = get();
+    if (!session || !boot || !get().canUndo) return false;
+
+    if (!sessionIsLocal) {
+      try {
+        const updated = await api.undoSession(session.id);
+        set({ session: updated, canUndo: false, online: true });
+        await get().refreshBootstrap();
+        return true;
+      } catch (e) {
+        if (e instanceof NetworkError) {
+          set({ online: false });
+          get().toast('Per annullare questa risposta serve la connessione.', 'error');
+          return false;
+        }
+        set({ canUndo: false });
+        get().toast(e instanceof Error ? e.message : 'Impossibile annullare', 'error');
+        return false;
+      }
+    }
+
+    const local = await getLocalSession();
+    const snap = local?.undo;
+    const ops = await getOutbox();
+    if (!local || !snap || !ops.some((o) => o.id === snap.op_id)) {
+      set({ canUndo: false });
+      get().toast('Risposta già sincronizzata: non si può più annullare.', 'info');
+      return false;
+    }
+    const remaining = ops.filter((o) => o.id !== snap.op_id);
+    await setOutbox(remaining);
+    const progress = boot.progress.filter((p) => !(p.card_id === snap.card_id && p.direction === snap.direction));
+    if (snap.progress) progress.push(snap.progress);
+    const nextBoot = { ...boot, progress };
+    await cacheBootstrap(nextBoot);
+    local.queue = snap.queue;
+    local.new_used = snap.new_used;
+    local.answered = snap.answered;
+    local.results = local.results.slice(0, snap.results);
+    local.status = 'active';
+    local.version += 1;
+    local.updated_at = Date.now();
+    delete local.undo;
+    await saveLocalSession(local);
+    set({ boot: nextBoot, session: localView(local), canUndo: false, outboxCount: remaining.length });
+    return true;
   },
 
   pauseSession: async () => {
@@ -582,10 +694,11 @@ export const useStore = create<AppState>()((set, get) => ({
       const local = await getLocalSession();
       if (local) {
         local.status = 'completed';
+        delete local.undo;
         local.updated_at = Date.now();
         await saveLocalSession(local);
       }
-      set({ session: { ...session, status: 'completed' } });
+      set({ session: { ...session, status: 'completed' }, canUndo: false });
       get().syncNow(true);
       return;
     }

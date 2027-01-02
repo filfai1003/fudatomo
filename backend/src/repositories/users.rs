@@ -113,3 +113,27 @@ where
         .await?;
     Ok(())
 }
+
+pub async fn upgrade_guest<'e, E>(
+    executor: E,
+    id: &str,
+    email: &str,
+    display_name: &str,
+    password_hash: &str,
+    now: i64,
+) -> ApiResult<()>
+where
+    E: Executor<'e, Database = Any>,
+{
+    sqlx::query(&crate::db::sql(
+        "UPDATE users SET email = ?, display_name = ?, password_hash = ?, is_guest = 0, updated_at = ? WHERE id = ? AND is_guest = 1",
+    ))
+    .bind(email)
+    .bind(display_name)
+    .bind(password_hash)
+    .bind(now)
+    .bind(id)
+    .execute(executor)
+    .await?;
+    Ok(())
+}

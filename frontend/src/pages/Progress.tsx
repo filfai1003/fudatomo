@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { onRovingKey } from '../utils/rovingKeys';
 import { Link } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { useStats } from '../hooks/useStats';
@@ -71,7 +72,7 @@ export function Progress() {
         </div>
       )}
 
-      <div className="seg-tabs" role="tablist" aria-label="Sezioni dei progressi">
+      <div className="seg-tabs" role="tablist" onKeyDown={onRovingKey} aria-label="Sezioni dei progressi">
         {(
           [
             ['overview', 'Panoramica'],
@@ -79,7 +80,7 @@ export function Progress() {
             ['consistency', 'Costanza'],
           ] as const
         ).map(([v, label]) => (
-          <button key={v} type="button" role="tab" aria-selected={tab === v} className={`seg-tab ${tab === v ? 'active' : ''}`} onClick={() => setTab(v)}>
+          <button key={v} type="button" role="tab" aria-selected={tab === v} tabIndex={tab === v ? 0 : -1} className={`seg-tab ${tab === v ? 'active' : ''}`} onClick={() => setTab(v)}>
             {label}
           </button>
         ))}
@@ -159,13 +160,14 @@ export function Progress() {
               : 'hiragana') as DeckCoverKind;
             const stat = deckRows.find((d) => d.slug === deck.slug);
             return (
-              <Link key={deck.slug} to={`/mazzi/${deck.slug}`} className="deck-banner">
+              <Link key={deck.slug} to={`/mazzi/${deck.slug}`} className={`deck-banner ${deck.unlocked ? '' : 'locked'}`}>
                 <DeckCover kind={kind} />
                 <span className="banner-body">
                   <span className="banner-top">
                     <span className="banner-name">{deckNames[deck.slug] ?? deck.name}</span>
                   </span>
                   <span className="banner-counts">
+                    {!deck.unlocked ? 'Bloccato · ' : ''}
                     {stat ? `${stat.learned_new} apprese · ${stat.known_existing + stat.placement} già note · ${stat.mature} mature` : 'Nessun dato ancora'}
                   </span>
                 </span>

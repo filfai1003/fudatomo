@@ -134,7 +134,35 @@ fn public_user(user: &User) -> PublicUser {
     PublicUser::from(user)
 }
 
-pub async fn register(pool: &Pool, config: &Config, req: &RegisterRequest) -> ApiResult<AuthResponse> {
+/// Trasforma un ospite in account registrato mantenendo id, progressi e impostazioni.
+async fn upgrade_guest(
+    pool: &Pool,
+    guest: &User,
+    email: &str,
+    password: &str,
+    display_name: &str,
+) -> ApiResult<User> {
+    let email = email.trim().to_lowercase();
+    if !email.contains('@') || email.len() < 5 {
+        return Err(ApiError::bad_request("Email non valida"));
+    }
+    if users::find_id_by_email(pool, &email).await?.is_some() {
+        return Err(ApiError::conflict("Esiste già un account con questa email"));
+    }
+    let hash = hash_password(password)?;
+    users::upgrade_guest(pool, &guest.id, &email, display_name, &hash, now_ms()).await?;
+    users::find_by_id(pool, &guest.id)
+        .await?
+        .ok_or_else(|| ApiError::internal("utente non trovato dopo l'aggiornamento"))
+}
+
+/// Registrazione. Con il token di un ospite (`guest_token`) l'account eredita i suoi dati.
+pub async fn register(
+    pool: &Pool,
+    config: &Config,
+    req: &RegisterRequest,
+    guest_token: Option<&str>,
+) -> ApiResult<AuthResponse> {
     let display_name = if req.display_name.trim().is_empty() {
         req.email
             .split('@')
@@ -144,7 +172,17 @@ pub async fn register(pool: &Pool, config: &Config, req: &RegisterRequest) -> Ap
     } else {
         req.display_name.trim().chars().take(60).collect()
     };
-    let user = register_user(pool, &req.email, &req.password, &display_name, false).await?;
+    let guest = match guest_token {
+        Some(t) => user_from_token(pool, t).await.ok().filter(|u| u.is_guest != 0),
+        None => None,
+    };
+    let user = match &guest {
+        Some(g) => upgrade_guest(pool, g, &req.email, &req.password, &display_name).await?,
+        None => register_user(pool, &req.email, &req.password, &display_name, false).await?,
+    };
+    if let (Some(_), Some(t)) = (&guest, guest_token) {
+        delete_auth_session(pool, t).await?;
+    }
     let token =
         create_auth_session(pool, config, &user.id, req.device_id.as_deref()).await?;
     if let Some(dev) = &req.device_id {

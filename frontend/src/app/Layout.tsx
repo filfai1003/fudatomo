@@ -71,9 +71,21 @@ export function ToastStack() {
         <div key={t.id} className={`toast ${t.kind}`} role={t.kind === 'error' ? 'alert' : 'status'}>
           {t.kind === 'success' ? <IconCheck size={18} /> : <IconInfo size={18} />}
           <span className="grow">{t.message}</span>
+          {t.action && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => {
+                t.action!.run();
+                dismiss(t.id);
+              }}
+            >
+              {t.action.label}
+            </button>
+          )}
           <button
             className="btn-ghost icon-btn"
-            style={{ width: 36, height: 36, border: 'none' }}
+            style={{ width: 44, height: 44, border: 'none' }}
             onClick={() => dismiss(t.id)}
             aria-label="Chiudi notifica"
           >
@@ -117,7 +129,15 @@ export function Layout({ children }: { children: ReactNode }) {
         <nav className="bottom-nav" aria-label="Navigazione inferiore">
           <div className="bottom-nav-inner">
             {tabItems.map(({ to, label, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                // «Altro» resta evidenziata anche nelle sezioni che si raggiungono da lì.
+                className={({ isActive }) =>
+                  `nav-item ${isActive || (to === '/altro' && /^\/(statistiche|piano|impostazioni)/.test(location.pathname)) ? 'active' : ''}`
+                }
+              >
                 <Icon size={21} />
                 <span>{label}</span>
               </NavLink>
@@ -125,7 +145,6 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </nav>
       </div>
-      <ToastStack />
     </div>
   );
 }

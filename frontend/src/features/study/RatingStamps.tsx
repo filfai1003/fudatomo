@@ -29,13 +29,14 @@ export function RatingStamps({ onRate, disabled, preview }: RatingStampsProps) {
             className={`rating-btn r${r}`}
             disabled={disabled}
             onClick={() => onRate(r)}
-            aria-label={`${ratingLabels[r].label}: ${ratingLabels[r].hint}`}
+            aria-label={`${ratingLabels[r].label}: ${ratingLabels[r].hint}. Prossimo ripasso: ${preview(r)}`}
           >
             <span className="rating-icon" aria-hidden="true">
               <Icon size={22} strokeWidth={2.6} />
             </span>
             <span className="rating-label">{ratingLabels[r].label}</span>
-            <small>{preview(r)}</small>
+            <span className="rating-hint">{ratingLabels[r].hint}</span>
+            <small>tra {preview(r)}</small>
           </button>
         );
       })}

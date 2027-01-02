@@ -168,7 +168,7 @@ pub fn compute_capacity(input: &CapacityInput) -> CapacityResult {
     let mut explanations = Vec::new();
     explanations.push(EngineDecision {
         kind: "capacity".into(),
-        title: format!("Learning Capacity {:.0}/100 — {}", capacity, band.label_it()),
+        title: format!("Capacità di apprendimento {:.0}/100 — {}", capacity, band.label_it()),
         detail: format!(
             "Accuratezza {:.0}%, ritenzione {:.0}%, velocità media {:.1} s, pressione del carico {:.2}x rispetto alla capacità giornaliera ({} ripetizioni stimate in {} minuti).",
             accuracy * 100.0,
@@ -336,7 +336,7 @@ pub fn compute_budget(
         kind: "budget".into(),
         title: format!("Nuove carte: {:.0}% del programma", multiplier * 100.0),
         detail: match band {
-            CapacityBand::Overload => "La Learning Capacity è sotto 40: riduciamo le nuove carte e diamo priorità alle ripetizioni per evitare sovraccarico.".into(),
+            CapacityBand::Overload => "La capacità di apprendimento è sotto 40: riduciamo le nuove carte e diamo priorità alle ripetizioni per evitare sovraccarico.".into(),
             CapacityBand::Moderate => "Carico moderato: riduciamo leggermente le nuove carte finché le prestazioni non si stabilizzano.".into(),
             CapacityBand::Optimal => "Carico nella zona ottimale: manteniamo il programma stabile.".into(),
             CapacityBand::HighHeadroom => {
@@ -350,7 +350,7 @@ pub fn compute_budget(
         impact: match day_mode {
             DayMode::Light => "Giornata leggera: budget dimezzato".into(),
             DayMode::Intensive => "Modalità intensiva: budget aumentato del 30%".into(),
-            _ => format!("Moltiplicatore applicato: {:.2}x", multiplier),
+            _ => format!("Nuove carte al {:.0}% del valore che hai impostato", multiplier * 100.0),
         },
     };
     if day_mode == DayMode::Light {
@@ -365,7 +365,7 @@ pub fn compute_budget(
             kind: "budget".into(),
             title: "Aumento sospeso in attesa di conferme".into(),
             detail: format!(
-                "L'aumento del carico richiede {} giorni consecutivi con Learning Capacity sopra 90 (attuali: {}).",
+                "L'aumento del carico richiede {} giorni consecutivi con capacità di apprendimento sopra 90 (attuali: {}).",
                 ESCALATION_STREAK, high_streak
             ),
             impact: "Budget invariato".into(),

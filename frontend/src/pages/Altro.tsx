@@ -12,7 +12,6 @@ import {
 
 /** «Altro»: hub delle sezioni secondarie (sostituisce le voci extra nella barra mobile). */
 export function Altro() {
-  const boot = useStore((s) => s.boot)!;
   const online = useStore((s) => s.online);
   const outboxCount = useStore((s) => s.outboxCount);
 
@@ -49,7 +48,7 @@ export function Altro() {
             <IconBrain size={20} />
           </span>
           <strong>Saturazione</strong>
-          <span>Come funziona la Learning Capacity</span>
+          <span>La tua capacità di apprendimento</span>
         </Link>
         <Link to="/impostazioni" className="hub-card">
           <span className="icon-disc gold" aria-hidden="true">
@@ -65,7 +64,7 @@ export function Altro() {
           <span className="grow">
             <strong>Sincronizzazione e offline</strong>
             <span>
-              {online ? 'Online' : 'Offline'} · {outboxCount} operazioni in coda · cache {boot.settings.offline_mode ? 'attiva' : 'disattivata'}
+              {online ? 'Online' : 'Offline'} · {outboxCount} in attesa di invio
             </span>
           </span>
           <IconChevronRight size={18} aria-hidden="true" />

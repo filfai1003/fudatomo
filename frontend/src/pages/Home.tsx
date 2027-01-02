@@ -7,7 +7,7 @@ import {
   IconCloud,
   IconRefresh,
   IconLock,
-  IconBell,
+  IconGear,
 } from '../components/ui/Icons';
 import { deckIcons, formatDateIt, greeting, todayISO } from '../utils/format';
 
@@ -47,8 +47,8 @@ export function Home() {
             <span>ふだともの</span>
           </span>
         </div>
-        <Link to="/impostazioni/aspetto" className="icon-btn" aria-label="Notifiche e promemoria">
-          <IconBell size={20} />
+        <Link to="/impostazioni" className="icon-btn" aria-label="Impostazioni" title="Impostazioni">
+          <IconGear size={20} />
         </Link>
       </header>
 
@@ -72,7 +72,7 @@ export function Home() {
               ? `${session!.remaining} ${session!.remaining === 1 ? 'carta rimasta' : 'carte rimaste'} · ${session!.answered} ${session!.answered === 1 ? 'completata' : 'completate'}`
               : cardsToday === 0
                 ? 'Nessuna carta in scadenza oggi'
-                : `${cardsToday} ${cardsToday === 1 ? 'carta da ripassare' : 'carte da ripassare'}`}
+                : `${cardsToday} ${cardsToday === 1 ? 'carta da studiare' : 'carte da studiare'}`}
           </span>
         </span>
         <span className="go" aria-hidden="true">›</span>
@@ -88,7 +88,7 @@ export function Home() {
             <span className="lbl">giorni attivi · ultimi 7</span>
           </span>
         </div>
-        <button className="mini-card" onClick={() => navigate('/piano-adattivo')} aria-label={`Piano adattivo: capacità ${capacity} su 100, ${plan.band_label}`}>
+        <button className="mini-card" onClick={() => navigate('/piano-adattivo')} aria-label={`Saturazione: capacità ${capacity} su 100, ${plan.band_label}`}>
           <span className="ring-mini" aria-hidden="true">
             <svg viewBox="0 0 52 52">
               <circle cx="26" cy="26" r={ringR} fill="none" stroke="rgba(247,181,141,0.18)" strokeWidth="5" />
@@ -107,7 +107,7 @@ export function Home() {
             <b>{capacity}%</b>
           </span>
           <span>
-            <span className="big" style={{ fontSize: '1.05rem' }}>Piano adattivo</span>
+            <span className="big" style={{ fontSize: '1.05rem' }}>Saturazione</span>
             <span className="lbl">{plan.band_label}</span>
           </span>
         </button>
@@ -152,7 +152,7 @@ export function Home() {
             return (
               <Link
                 key={deck.slug}
-                to={deck.unlocked ? `/mazzi/${deck.slug}` : '/mazzi'}
+                to={`/mazzi/${deck.slug}`}
                 className={`deck-tile ${deck.unlocked ? '' : 'locked'}`}
                 aria-label={`${deck.name}: ${deck.unlocked ? `${learned} apprese su ${total}` : deck.unlock_reason}`}
               >

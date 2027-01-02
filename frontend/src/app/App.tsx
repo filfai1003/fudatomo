@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
-import { Layout } from './Layout';
+import { Layout, ToastStack } from './Layout';
 import { useStore } from './store';
 import { Onboarding } from '../pages/Onboarding';
 import { Home } from '../pages/Home';
@@ -49,6 +49,27 @@ function ScrollToTop() {
     }
     window.scrollTo(0, 0);
   }, [location.key, navigationType]);
+  return null;
+}
+
+const PAGE_TITLES: Record<string, string> = {
+  mazzi: 'Mazzi',
+  studio: 'Studio',
+  progressi: 'Progressi',
+  statistiche: 'Statistiche',
+  piano: 'Piano di studio',
+  'piano-adattivo': 'Saturazione',
+  impostazioni: 'Impostazioni',
+  altro: 'Altro',
+  onboarding: 'Benvenuto',
+};
+
+function PageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const page = PAGE_TITLES[pathname.split('/')[1]];
+    document.title = page ? `${page} · Fudatomo` : 'Fudatomo';
+  }, [pathname]);
   return null;
 }
 
@@ -126,6 +147,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <PageTitle />
       <GlobalEffects />
       {!ready ? (
         <div className="loading-screen">
@@ -169,6 +191,7 @@ export default function App() {
           </Route>
         </Routes>
       )}
+      <ToastStack />
     </BrowserRouter>
   );
 }

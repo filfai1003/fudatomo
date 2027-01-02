@@ -4,13 +4,15 @@
 use crate::db::{now_ms, Pool};
 use crate::dto::sessions::{
     ActiveSessionResponse, AnswerRequest, AnswerResponse, AnswerSession, AnswerSessionSummary,
-    CreateSessionRequest, SessionResultSummary, SessionState, SessionView,
+    CreateSessionRequest, SessionResultSummary, SessionState, SessionView, UndoSnapshot,
 };
 use crate::engines::load::{self, DayMode};
 use crate::engines::session::{build_queue, requeue_item, Candidate, QueueConfig};
 use crate::error::{ApiError, ApiResult};
 use crate::models::{Card, CardProgress, StudySession, User};
-use crate::repositories::{cards, kana, metrics, progress, review_history, sessions};
+use crate::repositories::{
+    cards, change_log, kana, metrics, progress, review_history, sessions, writing_attempts,
+};
 use crate::services::deck::compute_deck_summaries;
 use crate::services::review::{apply_review, get_progress};
 use crate::services::settings::get_settings;
@@ -408,6 +410,7 @@ pub async fn create_session(
         started_at: now,
         time_limit_ms,
         day_mode: format!("{:?}", day_mode).to_lowercase(),
+        undo: None,
     };
     let plan_json = json!({
         "capacity": capacity.capacity,
@@ -531,6 +534,10 @@ pub async fn answer(
         ));
     }
 
+    let progress_before = get_progress(pool, user_id, &current.card_id, &current.direction).await?;
+    let queue_before = st.queue.clone();
+    let new_used_before = st.new_used.clone();
+
     let outcome = apply_review(
         pool,
         user_id,
@@ -568,6 +575,15 @@ pub async fn answer(
         }
     }
 
+    st.undo = Some(UndoSnapshot {
+        history_id: outcome.history_id.clone(),
+        card_id: current.card_id.clone(),
+        direction: current.direction.clone(),
+        progress: progress_before,
+        version_after: outcome.progress_version,
+        queue: queue_before,
+        new_used: new_used_before,
+    });
     st.answered += 1;
     st.results.push(SessionResultSummary {
         card_id: current.card_id.clone(),
@@ -629,12 +645,82 @@ pub async fn answer(
 async fn set_status(pool: &Pool, user_id: &str, id: &str, status: &str) -> ApiResult<SessionView> {
     let row = load_session(pool, user_id, id).await?;
     let now = now_ms();
-    let ended = if status == "completed" || status == "abandoned" {
-        Some(now)
+    if status == "completed" || status == "abandoned" {
+        // Chiusa la sessione, l'ultima risposta diventa definitiva.
+        let mut st: SessionState = serde_json::from_str(&row.state).unwrap_or_default();
+        st.undo = None;
+        let state = serde_json::to_string(&st)?;
+        sessions::update_state(pool, id, user_id, status, &state, now, Some(now), row.version + 1)
+            .await?;
     } else {
-        None
+        sessions::update_status(pool, id, user_id, status, now, None, row.version + 1).await?;
+    }
+    let row = load_session(pool, user_id, id).await?;
+    Ok(session_view(&row))
+}
+
+/// Annulla l'ultima risposta della sessione: progressi, storico, tentativo di
+/// scrittura e coda tornano come prima, in un'unica transazione.
+pub async fn undo(pool: &Pool, user_id: &str, id: &str) -> ApiResult<SessionView> {
+    let row = load_session(pool, user_id, id).await?;
+    let mut st: SessionState = serde_json::from_str(&row.state).unwrap_or_default();
+    let snap = match st.undo.take() {
+        Some(s) if row.status != "abandoned" => s,
+        _ => return Err(ApiError::conflict("Non c'è nessuna risposta da annullare")),
     };
-    sessions::update_status(pool, id, user_id, status, now, ended, row.version + 1).await?;
+    let current = get_progress(pool, user_id, &snap.card_id, &snap.direction)
+        .await?
+        .ok_or_else(|| ApiError::conflict("La carta è stata modificata: non posso annullare"))?;
+    if current.version != snap.version_after {
+        return Err(ApiError::conflict(
+            "La carta è stata ripassata altrove dopo questa risposta: non posso annullare",
+        ));
+    }
+
+    st.queue = snap.queue;
+    st.new_used = snap.new_used;
+    st.answered = st.answered.saturating_sub(1);
+    st.results.pop();
+
+    let now = now_ms();
+    let mut tx = pool.begin().await?;
+    match &snap.progress {
+        // La versione continua a crescere, così gli altri dispositivi vedono la modifica.
+        Some(before) => {
+            let mut restored = before.clone();
+            restored.version = current.version + 1;
+            restored.updated_at = now;
+            progress::update_after_review(&mut *tx, &restored).await?;
+        }
+        None => progress::delete(&mut *tx, &current.id, user_id).await?,
+    }
+    review_history::delete(&mut *tx, &snap.history_id, user_id).await?;
+    writing_attempts::delete(&mut *tx, &snap.history_id, user_id).await?;
+    change_log::insert(
+        &mut *tx,
+        &uuid::Uuid::new_v4().to_string(),
+        user_id,
+        "card_progress",
+        &current.id,
+        current.version + 1,
+        "review.undo",
+        now,
+        "",
+    )
+    .await?;
+    sessions::update_state(
+        &mut *tx,
+        &row.id,
+        user_id,
+        "active",
+        &serde_json::to_string(&st)?,
+        now,
+        None,
+        row.version + 1,
+    )
+    .await?;
+    tx.commit().await?;
+
     let row = load_session(pool, user_id, id).await?;
     Ok(session_view(&row))
 }

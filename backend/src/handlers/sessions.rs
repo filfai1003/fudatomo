@@ -62,6 +62,14 @@ pub async fn finish(
     Ok(Json(session_service::finish(&state.pool, &auth.user.id, &id).await?))
 }
 
+pub async fn undo(
+    State(state): State<AppState>,
+    auth: AuthUser,
+    Path(id): Path<String>,
+) -> ApiResult<Json<SessionView>> {
+    Ok(Json(session_service::undo(&state.pool, &auth.user.id, &id).await?))
+}
+
 pub async fn abandon(
     State(state): State<AppState>,
     auth: AuthUser,

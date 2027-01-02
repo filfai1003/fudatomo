@@ -112,3 +112,15 @@ where
     .await?;
     Ok(())
 }
+
+pub async fn delete<'e, E>(executor: E, id: &str, user_id: &str) -> ApiResult<()>
+where
+    E: Executor<'e, Database = Any>,
+{
+    sqlx::query(&crate::db::sql("DELETE FROM card_progress WHERE id = ? AND user_id = ?"))
+        .bind(id)
+        .bind(user_id)
+        .execute(executor)
+        .await?;
+    Ok(())
+}

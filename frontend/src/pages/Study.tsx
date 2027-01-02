@@ -8,6 +8,7 @@ import { useSessionTimer } from '../features/study/useSessionTimer';
 import { deckIcons, deckNames, directionLabels, formatDuration, nextIntervalPreview, ratingLabels } from '../utils/format';
 import { NumberStepper } from '../components/ui/NumberStepper';
 import { CardScene } from '../components/ui/Landscape';
+import { Modal } from '../components/ui/Modal';
 import {
   IconArrowLeft,
   IconCheck,
@@ -41,6 +42,8 @@ export function Study() {
   const abandonSession = useStore((s) => s.abandonSession);
   const checkWriting = useStore((s) => s.checkWriting);
   const toast = useStore((s) => s.toast);
+  const canUndo = useStore((s) => s.canUndo);
+  const undoAnswer = useStore((s) => s.undoAnswer);
 
   const unlocked = useMemo(() => boot.decks.filter((d) => d.unlocked), [boot.decks]);
   const initialDecks: string[] = (location.state as { decks?: string[] } | null)?.decks ?? unlocked.map((d) => d.slug);
@@ -68,6 +71,8 @@ export function Study() {
   const [kanaDiag, setKanaDiag] = useState<KanaDiagnosis | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
+  const [confirmAbandon, setConfirmAbandon] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const cardStartRef = useRef<number>(Date.now());
   const inputRef = useRef<HTMLInputElement>(null);
   const reviewKeyRef = useRef<string>('');
@@ -103,6 +108,9 @@ export function Study() {
     }
     return false;
   }, [card, current, writingOn, boot.settings.writing_decks]);
+
+  // La scrittura esiste solo per il vocabolario italiano → giapponese: altrove il controllo non compare.
+  const writingRelevant = !!current && isVocab(current.deck_slug) && current.direction === 'it_jp';
 
   const progressTotal = session ? Math.max(session.answered + session.remaining, 1) : 1;
   const progressPct = session ? Math.min(100, (session.answered / progressTotal) * 100) : 0;
@@ -235,12 +243,38 @@ export function Study() {
     navigate('/');
   };
 
+  const undoLast = useCallback(async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (await undoAnswer()) toast('Ultima risposta annullata.', 'success', { key: 'undo' });
+    } finally {
+      setBusy(false);
+    }
+  }, [busy, undoAnswer, toast]);
+
+  // Z (o Ctrl+Z a campo vuoto) annulla l'ultima risposta, anche dal riepilogo finale.
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'z' || e.altKey || e.shiftKey || confirmEnd || menuOpen || !canUndo) return;
+      const field = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement ? e.target : null;
+      // Dentro un campo con del testo, Ctrl+Z resta l'annulla del campo.
+      if (field && !((e.ctrlKey || e.metaKey) && field.value === '')) return;
+      e.preventDefault();
+      void undoLast();
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [canUndo, undoLast, confirmEnd, menuOpen]);
+
   // Scorciatoie da tastiera
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
-      if (!session || session.status !== 'active' || !current) return;
+      if (!session || session.status !== 'active' || !current || confirmEnd || menuOpen) return;
+      // Su un pulsante o un link, Invio e Spazio fanno solo ciò che il controllo promette.
+      if (!typing && (e.key === 'Enter' || e.key === ' ') && target?.closest('button, a')) return;
       if (typing) {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -262,7 +296,30 @@ export function Study() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [session, current, reveal, verifyKana, verifyWriting, writingEnabledForCard, doAnswer]);
+  }, [session, current, reveal, verifyKana, verifyWriting, writingEnabledForCard, doAnswer, confirmEnd, menuOpen]);
+
+  // Il menu si chiude con Esc o toccando fuori.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [menuOpen]);
+
+  const endSession = async () => {
+    const done = session?.answered ?? 0;
+    setConfirmEnd(false);
+    await finishSession();
+    toast(`Sessione terminata: ${done} ${done === 1 ? 'risposta salvata' : 'risposte salvate'}.`, 'success');
+    navigate('/');
+  };
 
   // ---------------- RENDER ----------------
 
@@ -311,6 +368,7 @@ export function Study() {
             {unlocked.map((d) => (
               <button
                 key={d.slug}
+                aria-pressed={selectedDecks.includes(d.slug)}
                 className={`chip ${selectedDecks.includes(d.slug) ? 'active' : ''}`}
                 onClick={() =>
                   setSelectedDecks((cur) => (cur.includes(d.slug) ? cur.filter((s) => s !== d.slug) : [...cur, d.slug]))
@@ -334,7 +392,7 @@ export function Study() {
                 ['limited', 'Tempo limitato'],
               ] as const
             ).map(([v, label]) => (
-              <button key={v} className={`chip ${mode === v ? 'active' : ''}`} onClick={() => setMode(v)}>
+              <button key={v} aria-pressed={mode === v} className={`chip ${mode === v ? 'active' : ''}`} onClick={() => setMode(v)}>
                 {label}
               </button>
             ))}
@@ -342,7 +400,7 @@ export function Study() {
           {mode === 'limited' && (
             <div className="chip-list" style={{ marginTop: 8 }}>
               {[5, 10, 15, 30, 45, 60].map((m) => (
-                <button key={m} className={`chip ${timeLimit === m ? 'active' : ''}`} onClick={() => setTimeLimit(m)}>
+                <button key={m} aria-pressed={timeLimit === m} className={`chip ${timeLimit === m ? 'active' : ''}`} onClick={() => setTimeLimit(m)}>
                   {m} min
                 </button>
               ))}
@@ -417,13 +475,32 @@ export function Study() {
         <button
           className="btn btn-outline btn-block"
           style={{ marginTop: 8 }}
-          onClick={async () => {
-            await abandonSession();
-            navigate('/');
-          }}
+          onClick={() => setConfirmAbandon(true)}
         >
           Abbandona sessione
         </button>
+        <button className="btn btn-ghost btn-block" style={{ marginTop: 8 }} onClick={() => navigate('/')}>
+          Torna alla Home (la sessione resta in pausa)
+        </button>
+        {confirmAbandon && (
+          <Modal title="Abbandonare la sessione?" onClose={() => setConfirmAbandon(false)}>
+            <p className="muted" style={{ fontSize: '0.92rem', textAlign: 'left' }}>
+              Le risposte già date restano salvate. Le {session.remaining} carte rimaste escono da questa sessione e non potrai riprenderla.
+            </p>
+            <div className="row" style={{ marginTop: 16 }}>
+              <button className="btn btn-outline grow" onClick={() => setConfirmAbandon(false)}>Tienila in pausa</button>
+              <button
+                className="btn btn-danger grow"
+                onClick={async () => {
+                  await abandonSession();
+                  navigate('/');
+                }}
+              >
+                Abbandona
+              </button>
+            </div>
+          </Modal>
+        )}
       </div>
     );
   }
@@ -493,6 +570,11 @@ export function Study() {
         >
           Nuova sessione
         </button>
+        {canUndo && (
+          <button className="btn btn-ghost btn-block" style={{ marginTop: 8 }} disabled={busy} onClick={() => void undoLast()}>
+            <IconRefresh size={16} /> Annulla ultima risposta
+          </button>
+        )}
       </div>
     );
   }
@@ -531,11 +613,11 @@ export function Study() {
   return (
     <div className="study">
       <div className="study-top">
-        <button className="icon-btn" onClick={() => void pauseAndLeave()} aria-label="Metti in pausa">
+        <button className="icon-btn" onClick={() => void pauseAndLeave()} aria-label="Metti in pausa e torna alla Home" title="Metti in pausa e torna alla Home">
           <IconArrowLeft size={20} />
         </button>
         <div className="study-title">
-          <span className="t">Ripasso (SRS)</span>
+          <h1 className="t" style={{ margin: 0 }}>Ripasso</h1>
           <div className="row-line">
             <div
               className="study-progress"
@@ -552,7 +634,7 @@ export function Study() {
             </span>
           </div>
         </div>
-        <div className="session-menu">
+        <div className="session-menu" ref={menuRef}>
           <button
             className="icon-btn"
             onClick={() => setMenuOpen((v) => !v)}
@@ -564,20 +646,22 @@ export function Study() {
           </button>
           {menuOpen && (
             <div className="session-pop" role="menu" aria-label="Opzioni sessione">
-              <button
-                type="button"
-                role="menuitemcheckbox"
-                aria-checked={writingOn}
-                className="toggle-row"
-                style={{ width: '100%', padding: '4px 0', textAlign: 'left' }}
-                onClick={() => setWritingOn((v) => !v)}
-              >
-                <span className="toggle-text">
-                  <strong style={{ fontSize: '0.9rem' }}>Scrittura</strong>
-                  <span>{writingOn ? 'attiva sulle prossime carte' : 'disattivata'}</span>
-                </span>
-                <span className={`switch ${writingOn ? 'on' : ''}`} aria-hidden="true" />
-              </button>
+              {writingRelevant && (
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={writingOn}
+                  className="toggle-row"
+                  style={{ width: '100%', padding: '4px 0', textAlign: 'left' }}
+                  onClick={() => setWritingOn((v) => !v)}
+                >
+                  <span className="toggle-text">
+                    <strong style={{ fontSize: '0.9rem' }}>Scrittura</strong>
+                    <span>{writingOn ? 'attiva in questa sessione' : 'disattivata'}</span>
+                  </span>
+                  <span className={`switch ${writingOn ? 'on' : ''}`} aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 role="menuitem"
@@ -630,7 +714,7 @@ export function Study() {
           <div className="grow">
             <span>Tempo disponibile esaurito. Puoi terminare la sessione: i progressi sono già salvati.</span>
             <div>
-              <button className="btn btn-outline btn-sm" style={{ marginTop: 6 }} onClick={() => finishSession().then(() => navigate('/'))}>
+              <button className="btn btn-outline btn-sm" style={{ marginTop: 6 }} onClick={() => endSession()}>
                 Termina sessione
               </button>
             </div>
@@ -650,6 +734,7 @@ export function Study() {
                 <div className="study-input-row">
                   <input
                     ref={inputRef}
+                    autoFocus={window.matchMedia('(pointer: fine)').matches}
                     className="input input-jp"
                     style={{ fontFamily: 'var(--font-sans)', fontSize: '1.15rem' }}
                     value={input}
@@ -664,7 +749,7 @@ export function Study() {
                     Verifica
                   </button>
                 </div>
-                {inputError && <p className="input-error">{inputError}</p>}
+                {inputError && <p className="input-error" role="alert">{inputError}</p>}
                 <button className="btn btn-ghost btn-sm" onClick={() => setReveal(true)}>
                   Mostra risposta
                 </button>
@@ -711,7 +796,7 @@ export function Study() {
                         Verifica
                       </button>
                     </div>
-                    {inputError && <p className="input-error">{inputError}</p>}
+                    {inputError && <p className="input-error" role="alert">{inputError}</p>}
                     <div className="row" style={{ justifyContent: 'center', gap: 8 }}>
                       <span className="tiny">Puoi scrivere in kana o in romaji; anche col kanji se lo conosci.</span>
                     </div>
@@ -843,60 +928,43 @@ export function Study() {
       </div>
 
       {/* Azioni */}
-      {reveal ? (
-        <>
-          <RatingStamps
-            onRate={(r) => void doAnswer(r)}
-            disabled={busy}
-            preview={(r) => nextIntervalPreview(progressForCard(), r)}
-          />
-          <div className="study-footer">
-            <button
-              className="btn btn-ghost btn-sm"
-              onClick={() => setWritingOn((v) => !v)}
-              aria-pressed={writingOn}
-              title="Attiva/disattiva la scrittura: si applica alle carte successive"
-            >
-              <IconPen size={15} /> Scrittura: {writingOn ? 'attiva' : 'disattiva'}
-            </button>
-            <span className="tiny">1–4 per valutare</span>
-          </div>
-        </>
-      ) : (
-        <div className="study-footer">
+      {reveal && (
+        <RatingStamps
+          onRate={(r) => void doAnswer(r)}
+          disabled={busy}
+          preview={(r) => nextIntervalPreview(progressForCard(), r)}
+        />
+      )}
+      <div className="study-footer">
+        {canUndo && (
+          <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void undoLast()} title="Tasto Z">
+            <IconRefresh size={15} /> Annulla ultima risposta
+          </button>
+        )}
+        {writingRelevant && (
           <button
             className="btn btn-ghost btn-sm"
             onClick={() => setWritingOn((v) => !v)}
             aria-pressed={writingOn}
-            title="Attiva/disattiva la scrittura: si applica alle carte successive"
+            title="Vale per questa sessione"
           >
             <IconPen size={15} /> Scrittura: {writingOn ? 'attiva' : 'disattiva'}
           </button>
-        </div>
-      )}
+        )}
+        <span className="tiny kbd-hint">{reveal ? 'Tasti 1–4 per valutare' : isKana || writingEnabledForCard ? 'Invio per verificare' : 'Invio o Spazio per scoprire'}</span>
+      </div>
 
       {confirmEnd && (
-        <div className="modal-backdrop" onClick={() => setConfirmEnd(false)} role="presentation">
-          <div className="modal" role="dialog" aria-modal="true" aria-label="Terminare la sessione?" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ fontSize: '1.2rem' }}>Terminare la sessione?</h2>
-            <p className="muted" style={{ marginTop: 8, fontSize: '0.92rem' }}>
-              I progressi delle carte già risposte sono salvati. Potrai riprendere la sessione più tardi oppure terminarla
-              ora; le carte rimaste non contano come completate.
-            </p>
-            <div className="row" style={{ marginTop: 16 }}>
-              <button className="btn btn-outline grow" onClick={() => setConfirmEnd(false)}>Continua a studiare</button>
-              <button
-                className="btn btn-primary grow"
-                onClick={async () => {
-                  setConfirmEnd(false);
-                  await finishSession();
-                }}
-              >
-                Termina ora
-              </button>
-            </div>
+        <Modal title="Terminare la sessione?" onClose={() => setConfirmEnd(false)}>
+          <p className="muted" style={{ fontSize: '0.92rem' }}>
+            Le carte già risposte sono salvate. Le {session.remaining} rimaste non contano come completate e questa
+            sessione non si potrà riprendere: per continuare più tardi scegli «Metti in pausa».
+          </p>
+          <div className="row" style={{ marginTop: 16 }}>
+            <button className="btn btn-outline grow" onClick={() => setConfirmEnd(false)}>Continua a studiare</button>
+            <button className="btn btn-primary grow" onClick={() => void endSession()}>Termina ora</button>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

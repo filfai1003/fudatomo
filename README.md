@@ -85,15 +85,17 @@ Vedi [`docs/DEPLOY.md`](docs/DEPLOY.md) per deploy su server, HTTPS, PWA e backu
 ## Test
 
 ```bash
-# Backend: 71 test unitari (motori, DTO, contenuti, placeholder SQL) + 18 test di integrazione (API, sessioni, sync, ownership, migrazioni, elimina dati)
-cd backend && cargo test
-
-# Frontend: 18 test (specchio TS del Memory Engine, conversione romaji, scrittura, coda offline, Known Word, direzioni)
-cd frontend && npm run check:dto   # contratto tipi TypeScript ↔ DTO Rust
-cd frontend && npm test
+cd backend && cargo test                 # unitari (motori, DTO, contenuti) e integrazione API
+cd frontend && npm test                  # unitari (motore, store, client API, componenti)
+cd frontend && npm run test:coverage     # come sopra, con copertura
+cd frontend && npm run check:dto         # contratto tipi TypeScript ↔ DTO Rust
+cd frontend && npm run test:e2e          # Playwright: app compilata + backend vero, database usa e getta
+cd frontend && npm run test:all          # tutto quanto sopra
 ```
 
-Copertura dei test richiesti: motore SRS, motore adattivo, combinazioni kana, riconoscimento errori kana, Known Word Detection, due direzioni del vocabolario, Writing Practice, sincronizzazione offline/online idempotente, risoluzione conflitti, persistenza/ripresa delle sessioni, migrazioni SQL, API REST. La verifica manuale/automatica dell'interfaccia è stata eseguita su viewport mobile (390×844) e desktop (1280×900) con Chromium; il flusso offline→online è stato verificato in un browser reale con service worker attivo.
+Per gli e2e serve Chromium di Playwright (`npx playwright install chromium`).
+
+Copertura dei test richiesti: motore SRS, motore adattivo, combinazioni kana, riconoscimento errori kana, Known Word Detection, due direzioni del vocabolario, Writing Practice, sincronizzazione offline/online idempotente, risoluzione conflitti, persistenza/ripresa delle sessioni, migrazioni SQL, API REST. Gli e2e coprono ogni pagina su viewport mobile (390×844), navigazione e studio anche su desktop (1280×800), e il flusso offline→online con service worker attivo.
 
 ---
 

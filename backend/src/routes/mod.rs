@@ -54,6 +54,7 @@ pub fn router(state: AppState) -> Router {
         .route("/sessions/{id}/answer", post(handlers::sessions::answer))
         .route("/sessions/{id}/pause", post(handlers::sessions::pause))
         .route("/sessions/{id}/resume", post(handlers::sessions::resume))
+        .route("/sessions/{id}/undo", post(handlers::sessions::undo))
         .route("/sessions/{id}/finish", post(handlers::sessions::finish))
         .route(
             "/sessions/{id}/abandon",

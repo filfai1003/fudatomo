@@ -40,6 +40,11 @@ export function HowItWorks() {
         <p className="muted" style={{ textAlign: 'center', fontSize: '0.92rem', marginTop: 2, maxWidth: '34ch', marginInline: 'auto' }}>
           {STATE_TEXT[cap.band] ?? plan.band_label}
         </p>
+        {boot.stats.total_reviews === 0 && (
+          <p className="tiny" style={{ textAlign: 'center', marginTop: 6 }}>
+            Stima iniziale: diventa personale dopo le prime ripetizioni.
+          </p>
+        )}
         <div className="summary-facts" style={{ marginTop: 14 }}>
           <div className="summary-fact">
             <span className="v">{cap.review_capacity}</span>

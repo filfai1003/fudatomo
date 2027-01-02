@@ -3154,3 +3154,22 @@ img.hero-landscape {
 @media (min-width: 980px) {
   .page .deck-cover-hero { margin-top: -94px; }
 }
+
+/* ---- Ergonomia (audit Norman) ---- */
+/* Bersagli tattili: l'area attiva dello switch è più grande del disegno. */
+.switch::before { content: ''; position: absolute; inset: -8px -4px; }
+.stepper-preset { min-height: 44px; }
+.section-title .link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin-block: -10px; }
+/* Le combinazioni sono informazioni, non pulsanti. */
+.chip.combo { cursor: default; border-radius: 8px; box-shadow: none; }
+.chip.combo.locked { border-style: dashed; }
+.chip.combo.locked:hover { background: transparent; }
+.rating-hint { font-size: 0.7rem; font-weight: 500; opacity: 0.9; }
+.toast .btn { flex-shrink: 0; }
+/* I suggerimenti da tastiera non servono su schermi touch. */
+@media (pointer: coarse) { .kbd-hint { display: none; } }
+.sidebar-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+/* I toast stanno in basso: in alto coprivano il titolo e il tasto Indietro. */
+.toast-stack { top: auto; bottom: calc(92px + var(--safe-bottom, 0px)); }
+/* In studio e onboarding i comandi stanno in basso: qui i toast scendono da sotto l'intestazione. */
+body:has(.study, .onboarding) .toast-stack { top: calc(76px + var(--safe-top, 0px)); bottom: auto; }
